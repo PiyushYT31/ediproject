@@ -73,15 +73,18 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
   const config = STATUS_CONFIG[job.status] || STATUS_CONFIG[JobStatus.PENDING];
   const Icon = config.icon;
 
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
   const updateStatus = async (newStatus: JobStatus) => {
     setLoading(true);
+    setErrorMsg(null);
     try {
       await updateDoc(doc(db, "jobs", job.id), {
         status: newStatus,
         updatedAt: Date.now(),
       });
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `jobs/${job.id}`);
+    } catch (err: any) {
+      setErrorMsg(err?.code === "permission-denied" ? "Not allowed to update this job." : "Could not update job status.");
     } finally {
       setLoading(false);
     }
@@ -89,6 +92,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
 
   const handleAddMaterials = async (materials: { itemId: string; name: string; quantity: number; pricePerUnit: number }[]) => {
     setLoading(true);
+    setErrorMsg(null);
     const materialCost = materials.reduce((sum, m) => sum + (m.pricePerUnit * m.quantity), 0);
     const newQuotedPrice = (job.quotedPrice || 0) + materialCost;
 
@@ -98,8 +102,8 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
         quotedPrice: newQuotedPrice,
         updatedAt: Date.now(),
       });
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `jobs/${job.id}`);
+    } catch (err: any) {
+      setErrorMsg(err?.code === "permission-denied" ? "Not allowed to add items to this job." : "Could not save items.");
     } finally {
       setLoading(false);
     }
@@ -193,6 +197,11 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
         )}
 
         {/* Total & Action Buttons */}
+        {errorMsg && (
+          <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+            {errorMsg}
+          </p>
+        )}
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">

@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, CheckCircle2, Loader2, ChevronRight, ChevronLeft, MapPin, Briefcase, Camera, Check } from "lucide-react";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
-import { doc, updateDoc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc } from "firebase/firestore";
+import { upsertUserRoleAndProfile } from "../lib/firestore";
 import { UserRole } from "../types";
 import { cn } from "../lib/utils";
 import LocationPicker from "./LocationPicker";
@@ -126,10 +127,16 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
       await setDoc(doc(db, "workers", auth.currentUser.uid), workerProfile);
       
       // Update user role and profile setup status in users collection
-      await updateDoc(doc(db, "users", auth.currentUser.uid), {
-        role: UserRole.WORKER,
-        profileSetupComplete: true,
-      });
+      await upsertUserRoleAndProfile(
+        auth.currentUser.uid,
+        {
+          role: UserRole.WORKER,
+          subRole: "worker",
+          profileSetupComplete: true,
+        },
+        workerProfile.displayName,
+        auth.currentUser.email
+      );
       
       setStep(4); // Success step
       setTimeout(() => {

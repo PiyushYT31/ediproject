@@ -39,9 +39,14 @@ export default function Layout({ children, activeTab, onTabChange, wide = false 
   const { t, language, setLanguage } = useI18n();
   const { user, userProfile } = useAuth();
   const { unreadCount, totalCartCount, setIsCartOpen } = useApp();
-  const { location, isLocating, detectLocation } = useLocation();
+  const { location, isLocating, setIsLocationModalOpen } = useLocation();
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+
+  const areaCityLabel =
+    location.area && location.area.toLowerCase() !== (location.city || "").toLowerCase()
+      ? `${location.area}, ${location.city}`
+      : location.city || "Pune";
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -70,16 +75,15 @@ export default function Layout({ children, activeTab, onTabChange, wide = false 
 
           {/* Quick Location Badge */}
           <button
-            onClick={detectLocation}
-            disabled={isLocating}
-            title="Detect my location"
-            className="hidden xs:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 hover:bg-slate-200/70 border border-slate-200 text-xs font-semibold text-slate-700 transition-all cursor-pointer group"
+            onClick={() => setIsLocationModalOpen(true)}
+            title="Change location"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#F5F5F5] hover:bg-[#E5E7EB]/60 border border-[#E5E7EB] text-xs font-semibold text-slate-800 transition-all cursor-pointer group min-w-0"
           >
-            <MapPin className={cn("w-3.5 h-3.5 text-indigo-600 shrink-0", isLocating && "animate-bounce")} />
-            <span className="truncate max-w-[120px] sm:max-w-[160px]">
-              {isLocating ? "Finding..." : location.city || "Pune"}
+            <MapPin className={cn("w-3.5 h-3.5 text-[#6E42E5] shrink-0", isLocating && "animate-bounce")} />
+            <span className="truncate max-w-[100px] sm:max-w-[180px]">
+              {isLocating ? "Detecting..." : areaCityLabel}
             </span>
-            <Navigation className="w-3 h-3 text-slate-400 group-hover:text-indigo-600 transition-colors" />
+            <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-[#6E42E5] transition-colors shrink-0" />
           </button>
 
           {/* Header Right Actions */}

@@ -25,6 +25,7 @@ import ServiceImage from "./ServiceImage";
 interface CategoryPageProps {
   categoryId: string;
   workers: WorkerProfile[];
+  searchQuery?: string;
   onBack: () => void;
   onSelectWorker: (worker: WorkerProfile) => void;
 }
@@ -32,6 +33,7 @@ interface CategoryPageProps {
 export default function CategoryPage({
   categoryId,
   workers,
+  searchQuery = "",
   onBack,
   onSelectWorker,
 }: CategoryPageProps) {
@@ -209,9 +211,16 @@ export default function CategoryPage({
         {/* CENTER COLUMN (50% on desktop, 100% on mobile) */}
         <div className="w-full lg:w-[50%] space-y-6">
           {subCategories.map((sub) => {
-            const groupServices = services.filter(
-              (s) => s.subCategory === sub.id
-            );
+            const q = searchQuery.trim().toLowerCase();
+            const groupServices = services.filter((s) => {
+              if (s.subCategory !== sub.id) return false;
+              if (!q) return true;
+              return (
+                s.title.toLowerCase().includes(q) ||
+                s.subCategory.toLowerCase().includes(q) ||
+                s.variants.some((v) => v.name.toLowerCase().includes(q))
+              );
+            });
             if (groupServices.length === 0) return null;
 
             return (

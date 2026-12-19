@@ -41,6 +41,7 @@ interface AppContextType {
     partOption?: "own" | "shop"
   ) => void;
   updateServiceQty: (cartItemId: string, delta: number) => void;
+  updateServicePartOption: (serviceId: string, partOption: "own" | "shop") => void;
   addShopPartToCart: (product: Product) => void;
   updateShopPartQty: (productId: string, delta: number) => void;
   clearCart: () => void;
@@ -144,6 +145,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const next = prev
         .map((i) => (i.id === cartItemId ? { ...i, quantity: i.quantity + delta } : i))
         .filter((i) => i.quantity > 0);
+      persistServiceCart(next);
+      return next;
+    });
+  };
+
+  const updateServicePartOption = (serviceId: string, partOption: "own" | "shop") => {
+    setServiceCart((prev) => {
+      const hasMatch = prev.some((i) => i.serviceId === serviceId);
+      if (!hasMatch) return prev;
+      const next = prev.map((i) =>
+        i.serviceId === serviceId ? { ...i, partOption } : i
+      );
       persistServiceCart(next);
       return next;
     });
@@ -299,6 +312,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setIsCartOpen,
         addServiceToCart,
         updateServiceQty,
+        updateServicePartOption,
         addShopPartToCart,
         updateShopPartQty,
         clearCart,

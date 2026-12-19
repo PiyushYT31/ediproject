@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, CheckCircle2, ShoppingBag, MapPin, IndianRupee, Loader2, Sparkles, CreditCard } from "lucide-react";
-import { Product, Order, OrderStatus } from "../types";
+import { Product, OrderStatus } from "../types";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "../context/LocationContext";
-import { db, handleFirestoreError, OperationType } from "../firebase";
-import { collection, doc, setDoc } from "firebase/firestore";
+import { createOrderDocument } from "../lib/firestore";
 import UPIPaymentModal from "./UPIPaymentModal";
 
 interface ProductPurchaseModalProps {
@@ -31,6 +30,7 @@ export default function ProductPurchaseModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showUPI, setShowUPI] = useState(false);
   const [createdOrderId, setCreatedOrderId] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const totalPrice = product.price * quantity;
 
@@ -39,28 +39,25 @@ export default function ProductPurchaseModal({
     if (!user) return;
 
     setIsSubmitting(true);
-    const orderId = doc(collection(db, "orders")).id;
-
-    const order: Order = {
-      id: orderId,
-      consumerId: user.uid,
-      artisanId: product.artisanId,
-      productId: product.id,
-      productTitle: product.title,
-      productImage: product.imageUrl,
-      quantity,
-      totalPrice,
-      status: OrderStatus.PENDING,
-      shippingAddress: shippingAddress.trim() || location.address || "Customer Address",
-      createdAt: Date.now(),
-    };
-
+    setErrorMsg(null);
     try {
-      await setDoc(doc(db, "orders", orderId), order);
-      setCreatedOrderId(orderId);
-      setShowUPI(true);
-    } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, "orders");
+      const result = await createOrderDocument({
+        consumerId: user.uid,
+        artisanId: product.artisanId,
+        productId: product.id,
+        productTitle: product.title,
+        productImage: product.imageUrl,
+        quantity,
+        totalPrice,
+        status: OrderStatus.PENDING,
+        shippingAddress: shippingAddress.trim() || location.address || "Customer Address",
+      });
+      if (result.ok && result.data) {
+        setCreatedOrderId(result.data);
+        setShowUPI(true);
+      } else {
+        setErrorMsg(result.error || "Could not place order.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -160,6 +157,12 @@ export default function ProductPurchaseModal({
                   <span className="text-xs font-bold text-indigo-950">Total bill</span>
                   <span className="text-xl font-black text-indigo-950">₹{totalPrice}</span>
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                    {errorMsg}
+                  </p>
+                )}
 
                 {/* Actions */}
                 <button

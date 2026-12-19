@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { X, CheckCircle2, Loader2, ChevronRight, Store, Check } from "lucide-react";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
-import { doc, updateDoc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc } from "firebase/firestore";
+import { upsertUserRoleAndProfile } from "../lib/firestore";
 import { UserRole } from "../types";
 import { cn } from "../lib/utils";
 import LocationPicker from "./LocationPicker";
@@ -114,10 +115,16 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
       await setDoc(doc(db, "vendors", auth.currentUser.uid), shopkeeperProfile);
       
       // Update user role
-      await updateDoc(doc(db, "users", auth.currentUser.uid), {
-        role: UserRole.VENDOR,
-        profileSetupComplete: true,
-      });
+      await upsertUserRoleAndProfile(
+        auth.currentUser.uid,
+        {
+          role: UserRole.VENDOR,
+          subRole: "vendor",
+          profileSetupComplete: true,
+        },
+        shopkeeperProfile.displayName,
+        auth.currentUser.email
+      );
       
       setStep(4);
       setTimeout(() => {

@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { X, CheckCircle2, Loader2, ChevronRight, Palette, Check } from "lucide-react";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
-import { doc, updateDoc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc } from "firebase/firestore";
+import { upsertUserRoleAndProfile } from "../lib/firestore";
 import { UserRole } from "../types";
 import { cn } from "../lib/utils";
 import LocationPicker from "./LocationPicker";
@@ -105,10 +106,16 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
       await setDoc(doc(db, "artisans", auth.currentUser.uid), artisanProfile);
       
       // Update user role
-      await updateDoc(doc(db, "users", auth.currentUser.uid), {
-        role: UserRole.ARTISAN,
-        profileSetupComplete: true,
-      });
+      await upsertUserRoleAndProfile(
+        auth.currentUser.uid,
+        {
+          role: UserRole.ARTISAN,
+          subRole: "artisan",
+          profileSetupComplete: true,
+        },
+        artisanProfile.displayName,
+        auth.currentUser.email
+      );
       
       setStep(4);
       setTimeout(() => {

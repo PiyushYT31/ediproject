@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, Navigation, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { useI18n } from '../lib/i18n';
-import { cn } from '../lib/utils';
+import React, { useState } from 'react';
+import { Navigation, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useLocation } from '../context/LocationContext';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -15,35 +14,38 @@ L.Icon.Default.mergeOptions({
 });
 
 interface GPSLocationPickerProps {
-  onLocationFound: (location: { lat: number, lng: number, address: string, state: string, city: string }) => void;
+  onLocationFound: (location: { lat: number, lng: number, address: string, area?: string, state: string, city: string }) => void;
   onFallback: () => void;
 }
 
 export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLocationPickerProps) {
-  const { t } = useI18n();
+  const { setLocation } = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [position, setPosition] = useState<{ lat: number, lng: number } | null>(null);
-  const [addressInfo, setAddressInfo] = useState<{ address: string, city: string, state: string } | null>(null);
+  const [addressInfo, setAddressInfo] = useState<{ address: string, area: string, city: string, state: string } | null>(null);
 
   const fetchAddress = async (lat: number, lng: number) => {
     try {
       const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
       const data = await response.json();
+      const addr = data?.address || {};
 
-      const city = data.address.city || data.address.town || data.address.village || data.address.county || "Unknown City";
-      const state = data.address.state || "Unknown State";
+      const city = addr.city || addr.town || addr.village || addr.county || "Pune";
+      const area = addr.suburb || addr.neighbourhood || addr.city_district || addr.road || city;
+      const state = addr.state || "Maharashtra";
+      const address = data?.display_name || `${area}, ${city}, ${state}`;
 
-      setAddressInfo({
-        address: data.display_name,
-        city,
-        state
-      });
+      setAddressInfo({ address, area, city, state });
+      setLocation({ latitude: lat, longitude: lng, area, city, state, address });
 
-      return { address: data.display_name, city, state };
+      return { address, area, city, state };
     } catch (err) {
       console.error("Reverse geocoding failed", err);
-      return { address: "Unknown Address", city: "Unknown City", state: "Unknown State" };
+      const fallback = { address: "Shivaji Nagar, Pune, Maharashtra", area: "Shivaji Nagar", city: "Pune", state: "Maharashtra" };
+      setAddressInfo(fallback);
+      setLocation({ latitude: lat, longitude: lng, ...fallback });
+      return fallback;
     }
   };
 
@@ -68,12 +70,13 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
           lat: latitude,
           lng: longitude,
           address: addrInfo.address,
+          area: addrInfo.area,
           state: addrInfo.state,
           city: addrInfo.city
         });
       },
-      (err) => {
-        setError("Turn on GPS permission.");
+      () => {
+        setError("Turn on GPS permission or pick your city below.");
         setLoading(false);
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -127,9 +130,18 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
       </div>
 
       {error && (
-        <div className="bg-red-50 text-red-600 p-3 rounded-xl flex items-center gap-2 text-sm font-medium">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          {error}
+        <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleDetectLocation}
+            className="px-2.5 py-1 rounded-lg bg-white border border-rose-200 hover:bg-rose-100 text-rose-700 font-bold shrink-0 cursor-pointer"
+          >
+            Try Again
+          </button>
         </div>
       )}
 

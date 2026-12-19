@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { doc, updateDoc } from "firebase/firestore";
+import { db } from "../firebase";
 import {
   ShoppingCart,
   Wrench,
@@ -10,12 +12,11 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from "lucide-react";
-import { collection, doc, setDoc } from "firebase/firestore";
-import { db } from "../firebase";
+import { createJob, createOrderDocument } from "../lib/firestore";
 import { useApp } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "../context/LocationContext";
-import { JobStatus } from "../types";
+import { JobStatus, OrderStatus, UserRole } from "../types";
 import UPIPaymentModal from "./UPIPaymentModal";
 
 interface CartPanelProps {
@@ -40,7 +41,7 @@ export default function CartPanel({
     combinedTotal,
     totalCartCount,
   } = useApp();
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const { location } = useLocation();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,6 +49,13 @@ export default function CartPanel({
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [checkoutOrderId, setCheckoutOrderId] = useState("cart_order");
   const [checkoutDone, setCheckoutDone] = useState(false);
+  const [pendingOrderIds, setPendingOrderIds] = useState<string[]>([]);
+  const [submittedCartKey, setSubmittedCartKey] = useState<string | null>(null);
+
+  const currentCartKey = JSON.stringify({
+    s: serviceCart.map((i) => `${i.id}:${i.quantity}`),
+    p: shopCart.map((i) => `${i.productId}:${i.quantity}`),
+  });
 
   const handleCheckout = async () => {
     if (totalCartCount === 0) return;
@@ -55,24 +63,32 @@ export default function CartPanel({
       setErrorMsg("Please sign in first to book.");
       return;
     }
+    if (serviceCart.length > 0 && role !== UserRole.CONSUMER) {
+      setErrorMsg("Switch to Customer mode in Profile to book services.");
+      return;
+    }
+
+    // Reuse already-created pending docs if user closed UPI modal without paying and retried unchanged cart
+    if (submittedCartKey === currentCartKey) {
+      setPaymentModalOpen(true);
+      return;
+    }
 
     setIsSubmitting(true);
     setErrorMsg(null);
     const now = Date.now();
-    const refId = `ws_${now}`;
-    setCheckoutOrderId(refId);
+    let activeRefId = `ws_${now}`;
+    const createdOrders: string[] = [];
 
     try {
       if (serviceCart.length > 0) {
-        const jobRef = doc(collection(db, "jobs"));
         const summaryText = serviceCart
           .map((item) => `${item.title} (${item.variantName}) x${item.quantity}`)
           .join(", ");
 
-        await setDoc(jobRef, {
-          id: jobRef.id,
+        const jobResult = await createJob({
           consumerId: user.uid,
-          workerId: defaultWorkerId,
+          workerId: defaultWorkerId === user.uid ? "pune_w_001" : defaultWorkerId,
           status: JobStatus.PENDING,
           category: serviceCart[0].category || "Plumber",
           description: summaryText,
@@ -84,39 +100,60 @@ export default function CartPanel({
             state: location.state || "Maharashtra",
           },
           quotedPrice: serviceTotal,
-          createdAt: now,
-          updatedAt: now,
         });
+
+        if (!jobResult.ok) {
+          setErrorMsg(jobResult.error || "Could not create service booking.");
+          return;
+        }
+        if (jobResult.data) {
+          activeRefId = jobResult.data;
+        }
       }
 
       for (const part of shopCart) {
-        const orderRef = doc(collection(db, "orders"));
-        await setDoc(orderRef, {
-          id: orderRef.id,
+        const orderResult = await createOrderDocument({
           consumerId: user.uid,
           artisanId: part.artisanId || "pune_v_001",
           productId: part.productId,
+          productTitle: part.title,
+          productImage: part.imageUrl,
           quantity: part.quantity,
           totalPrice: part.price * part.quantity,
-          status: "pending",
-          createdAt: now,
+          status: OrderStatus.PENDING,
+          shippingAddress: location.address || "Pune, Maharashtra",
         });
+
+        if (!orderResult.ok) {
+          setErrorMsg(orderResult.error || "Could not place local shop order.");
+          return;
+        }
+        if (orderResult.data) {
+          createdOrders.push(orderResult.data);
+          if (serviceCart.length === 0) {
+            activeRefId = orderResult.data;
+          }
+        }
       }
 
+      setCheckoutOrderId(activeRefId);
+      setPendingOrderIds(createdOrders);
+      setSubmittedCartKey(currentCartKey);
       setPaymentModalOpen(true);
-    } catch (err: any) {
-      if (err?.code === "permission-denied") {
-        setPaymentModalOpen(true);
-      } else {
-        setErrorMsg("Could not place order. Try again.");
-      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handlePaymentSuccess = () => {
+  const handlePaymentSuccess = async () => {
     setPaymentModalOpen(false);
+    await Promise.allSettled(
+      pendingOrderIds.map((oid) =>
+        updateDoc(doc(db, "orders", oid), { status: OrderStatus.CONFIRMED })
+      )
+    );
+    setPendingOrderIds([]);
+    setSubmittedCartKey(null);
     clearCart();
     setCheckoutDone(true);
     setTimeout(() => {

@@ -34,6 +34,7 @@ export default function VariantPickerModal({
     shopCart,
     addServiceToCart,
     updateServiceQty,
+    updateServicePartOption,
     addShopPartToCart,
     updateShopPartQty,
     totalCartCount,
@@ -303,7 +304,10 @@ export default function VariantPickerModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setPartChoice("own")}
+                    onClick={() => {
+                      setPartChoice("own");
+                      updateServicePartOption(service.id, "own");
+                    }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                       partChoice === "own"
                         ? "border-[#6E42E5] bg-[#6E42E5]/[0.05]"
@@ -335,7 +339,10 @@ export default function VariantPickerModal({
 
                   <button
                     type="button"
-                    onClick={() => setPartChoice("shop")}
+                    onClick={() => {
+                      setPartChoice("shop");
+                      updateServicePartOption(service.id, "shop");
+                    }}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                       partChoice === "shop"
                         ? "border-[#6E42E5] bg-[#6E42E5]/[0.05]"

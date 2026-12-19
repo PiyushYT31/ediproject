@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Package, Plus, Trash2, Edit3, Search, X, Loader2, Store, Tag, IndianRupee } from "lucide-react";
-import { InventoryItem } from "../types";
+import { Package, Plus, Trash2, Edit3, Search, X, Loader2, Store, ShoppingBag, Truck, CheckCircle2 } from "lucide-react";
+import { InventoryItem, Order, OrderStatus } from "../types";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
 import { 
   collection, 
@@ -18,6 +18,7 @@ import { MATERIAL_CATEGORIES } from "../constants";
 
 export default function VendorPortal() {
   const { t } = useI18n();
+  const [activeTab, setActiveTab] = useState<"stock" | "orders">("stock");
   const [searchQuery, setSearchQuery] = useState("");
   const [isAdding, setIsAdding] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryItem | null>(null);
@@ -29,7 +30,16 @@ export default function VendorPortal() {
     ) : null
   );
 
+  const [ordersValue, ordersLoading] = useCollection(
+    auth.currentUser ? query(
+      collection(db, "orders"),
+      where("artisanId", "==", auth.currentUser.uid)
+    ) : null
+  );
+
   const inventory = inventoryValue?.docs.map(doc => ({ id: doc.id, ...doc.data() } as InventoryItem)) || [];
+  const orders = (ordersValue?.docs.map(doc => ({ id: doc.id, ...doc.data() } as Order)) || [])
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
   const filteredInventory = inventory.filter(item => 
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -52,20 +62,58 @@ export default function VendorPortal() {
         <div>
           <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Store className="w-5 h-5 text-indigo-600" />
-            {t('inventory') || "Shop stock"}
+            {t('inventory') || "Shop dashboard"}
           </h2>
           <p className="text-xs text-slate-500 font-medium mt-0.5">
-            Manage shop items
+            Manage shop items and part orders
           </p>
         </div>
-        <button 
-          onClick={() => setIsAdding(true)}
-          className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+        {activeTab === "stock" && (
+          <button 
+            onClick={() => setIsAdding(true)}
+            className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> Add item
+          </button>
+        )}
+      </div>
+
+      {/* Tabs */}
+      <div className="flex bg-slate-200/60 p-1 rounded-2xl">
+        <button
+          onClick={() => setActiveTab("stock")}
+          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === "stock" ? "bg-white shadow-xs text-slate-900" : "text-slate-500 hover:text-slate-900"
+          }`}
         >
-          <Plus className="w-4 h-4" /> Add item
+          Shop stock ({inventory.length})
+        </button>
+        <button
+          onClick={() => setActiveTab("orders")}
+          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === "orders" ? "bg-white shadow-xs text-slate-900" : "text-slate-500 hover:text-slate-900"
+          }`}
+        >
+          Orders ({orders.length})
         </button>
       </div>
 
+      {activeTab === "orders" ? (
+        <div className="space-y-3">
+          {ordersLoading ? (
+            <div className="text-center py-12 text-xs text-slate-400 font-semibold">{t('loading')}</div>
+          ) : orders.length > 0 ? (
+            orders.map((order) => <VendorOrderItem key={order.id} order={order} />)
+          ) : (
+            <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
+              <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto" />
+              <p className="text-sm font-bold text-slate-700">No orders yet</p>
+              <p className="text-xs text-slate-400">Customer part orders show here.</p>
+            </div>
+          )}
+        </div>
+      ) : (
+      <>
       {/* Search Bar */}
       <div className="relative group">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" />
@@ -146,6 +194,82 @@ export default function VendorPortal() {
           />
         )}
       </AnimatePresence>
+      </>
+      )}
+    </div>
+  );
+}
+
+function VendorOrderItem({ order }: { key?: string | number; order: Order }) {
+  const [updating, setUpdating] = useState(false);
+
+  const handleUpdateStatus = async (nextStatus: OrderStatus) => {
+    setUpdating(true);
+    try {
+      await updateDoc(doc(db, "orders", order.id), { status: nextStatus });
+    } catch (e) {
+      console.error("Failed to update order status:", e);
+    } finally {
+      setUpdating(false);
+    }
+  };
+
+  return (
+    <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+            <ShoppingBag className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-slate-900 truncate">
+              {order.productTitle || `Item #${order.productId.slice(0, 6)}`}
+            </p>
+            <p className="text-xs text-slate-500">
+              Qty: {order.quantity || 1} • Total: <strong className="text-slate-900">₹{order.totalPrice}</strong>
+            </p>
+          </div>
+        </div>
+        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+          {order.status}
+        </span>
+      </div>
+
+      {order.shippingAddress && (
+        <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <span className="font-bold text-slate-500">Delivery:</span> {order.shippingAddress}
+        </p>
+      )}
+
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+        {order.status === OrderStatus.PENDING && (
+          <button
+            disabled={updating}
+            onClick={() => handleUpdateStatus(OrderStatus.CONFIRMED)}
+            className="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold cursor-pointer"
+          >
+            Accept order
+          </button>
+        )}
+        {order.status === OrderStatus.CONFIRMED && (
+          <button
+            disabled={updating}
+            onClick={() => handleUpdateStatus(OrderStatus.SHIPPED)}
+            className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
+          >
+            <Truck className="w-3.5 h-3.5" /> Sent out
+          </button>
+        )}
+        {order.status === OrderStatus.SHIPPED && (
+          <button
+            disabled={updating}
+            onClick={() => handleUpdateStatus(OrderStatus.DELIVERED)}
+            className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" /> Delivered
+          </button>
+        )}
+      </div>
     </div>
   );
 }

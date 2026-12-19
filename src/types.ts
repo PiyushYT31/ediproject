@@ -188,6 +188,8 @@ export interface JobRequest {
     city?: string;
   };
   quotedPrice?: number;
+  scheduledDate?: string;
+  scheduledTime?: string;
   materials?: {
     itemId: string;
     name: string;

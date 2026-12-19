@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Calendar, Clock, MapPin, IndianRupee, FileText, CheckCircle2, Loader2, Sparkles } from "lucide-react";
-import { WorkerProfile, JobStatus } from "../types";
+import { WorkerProfile, JobStatus, UserRole } from "../types";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "../context/LocationContext";
 import { useI18n } from "../lib/i18n";
-import { db, handleFirestoreError, OperationType } from "../firebase";
-import { collection, doc, setDoc } from "firebase/firestore";
+import { createJob } from "../lib/firestore";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -21,7 +20,7 @@ export default function BookingModal({
   worker,
   onSuccess,
 }: BookingModalProps) {
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const { location } = useLocation();
   const { t } = useI18n();
 
@@ -37,49 +36,56 @@ export default function BookingModal({
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isBooked, setIsBooked] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const estimatedPrice = worker.basePrice || worker.hourlyFee || 350;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+    setErrorMsg(null);
+
+    if (role !== UserRole.CONSUMER) {
+      setErrorMsg("Switch to Customer mode in Profile to book a worker.");
+      return;
+    }
+    if (worker.uid === user.uid) {
+      setErrorMsg("You cannot book your own profile.");
+      return;
+    }
 
     setIsSubmitting(true);
-    const docRef = doc(collection(db, "jobs"));
-
-    const newJobData = {
-      id: docRef.id,
-      consumerId: user.uid,
-      workerId: String(worker.uid || ""),
-      status: JobStatus.PENDING,
-      category: String(worker.category || "General"),
-      description:
-        description.trim() ||
-        `Scheduled booking with ${worker.displayName} for ${worker.category} service on ${date} at ${time}.`,
-      location: {
-        latitude: location.latitude || 19.0760,
-        longitude: location.longitude || 72.8777,
-        address: address.trim() || location.address || "Customer Location",
-        city: location.city || "Mumbai",
-        state: location.state || "Maharashtra",
-      },
-      quotedPrice: estimatedPrice,
-      scheduledDate: date,
-      scheduledTime: time,
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
-    };
-
     try {
-      await setDoc(docRef, newJobData);
-      setIsBooked(true);
-      setTimeout(() => {
-        setIsBooked(false);
-        onSuccess();
-        onClose();
-      }, 1800);
-    } catch (err) {
-      handleFirestoreError(err, OperationType.CREATE, "jobs");
+      const result = await createJob({
+        consumerId: user.uid,
+        workerId: String(worker.uid || ""),
+        status: JobStatus.PENDING,
+        category: String(worker.category || "General"),
+        description:
+          description.trim() ||
+          `Scheduled booking with ${worker.displayName} for ${worker.category} service on ${date} at ${time}.`,
+        location: {
+          latitude: location.latitude || 19.0760,
+          longitude: location.longitude || 72.8777,
+          address: address.trim() || location.address || "Customer Location",
+          city: location.city || "Pune",
+          state: location.state || "Maharashtra",
+        },
+        quotedPrice: estimatedPrice,
+        scheduledDate: date,
+        scheduledTime: time,
+      });
+
+      if (result.ok) {
+        setIsBooked(true);
+        setTimeout(() => {
+          setIsBooked(false);
+          onSuccess();
+          onClose();
+        }, 1800);
+      } else {
+        setErrorMsg(result.error || "Booking failed. Please try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -213,6 +219,12 @@ export default function BookingModal({
                     </span>
                   </div>
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
+                    {errorMsg}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button

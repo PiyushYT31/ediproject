@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { User, signOut as fbSignOut, deleteUser } from "firebase/auth";
-import { doc, getDoc, updateDoc, deleteDoc, onSnapshot } from "firebase/firestore";
-import { auth, db, handleFirestoreError, OperationType } from "../firebase";
+import { doc, getDoc, deleteDoc, onSnapshot } from "firebase/firestore";
+import { auth, db } from "../firebase";
+import { upsertUserRoleAndProfile } from "../lib/firestore";
 import { UserProfile, UserRole } from "../types";
 
 interface AuthContextType {
@@ -90,23 +91,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const updateRole = async (newRole: UserRole) => {
     if (!user) return;
-    try {
-      await updateDoc(doc(db, "users", user.uid), {
-        role: newRole,
-      });
+    const result = await upsertUserRoleAndProfile(
+      user.uid,
+      { role: newRole },
+      user.displayName || "WorkSphere User",
+      user.email
+    );
+    if (result.ok) {
       setUserProfile((prev) => (prev ? { ...prev, role: newRole } : null));
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, "users");
+    } else {
+      console.warn("Role update failed:", result.error);
     }
   };
 
   const updateUserProfile = async (updates: Partial<UserProfile>) => {
     if (!user) return;
-    try {
-      await updateDoc(doc(db, "users", user.uid), updates);
+    const result = await upsertUserRoleAndProfile(
+      user.uid,
+      updates,
+      user.displayName || "WorkSphere User",
+      user.email
+    );
+    if (result.ok) {
       setUserProfile((prev) => (prev ? { ...prev, ...updates } : null));
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, "users");
+    } else {
+      console.warn("Profile update failed:", result.error);
     }
   };
 

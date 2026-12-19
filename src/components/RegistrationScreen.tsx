@@ -14,8 +14,6 @@ import {
   ChevronRight, 
   Loader2, 
   AlertCircle, 
-  ExternalLink, 
-  Info, 
   Sparkles,
   CheckCircle2,
   ShoppingBag
@@ -27,11 +25,10 @@ import {
   loginWithEmail, 
   signInWithGoogle, 
   signInAnonymously, 
-  db, 
-  handleFirestoreError, 
-  OperationType 
+  db
 } from "../firebase";
 import { doc, setDoc, getDoc } from "firebase/firestore";
+import { sanitizeUserProfileForRules } from "../lib/firestore";
 import { UserRole, ProviderSubRole } from "../types";
 
 interface Props {
@@ -43,8 +40,6 @@ export default function RegistrationScreen({ onComplete }: Props) {
   const [isLogin, setIsLogin] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [emailAuthDisabled, setEmailAuthDisabled] = useState(false);
-  const [unauthorizedDomain, setUnauthorizedDomain] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   
   // 2-Login Architecture: "customer" (Buyer) vs "provider" (Seller)
@@ -119,8 +114,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
           ? (providerSubRole === ProviderSubRole.ARTISAN ? UserRole.ARTISAN : providerSubRole === ProviderSubRole.SHOPKEEPER ? UserRole.VENDOR : UserRole.WORKER)
           : UserRole.CONSUMER;
 
-        const profile: any = {
-          uid: user.uid,
+        const profile = sanitizeUserProfileForRules(user.uid, {
           displayName: formData.fullName,
           email: formData.email,
           phoneNumber: formData.phone,
@@ -129,16 +123,12 @@ export default function RegistrationScreen({ onComplete }: Props) {
           subRole: isProvider ? providerSubRole : undefined,
           profileSetupComplete: !isProvider,
           createdAt: Date.now(),
-        };
+        });
 
-        try {
-          await setDoc(doc(db, "users", user.uid), profile);
-        } catch (err) {
-          handleFirestoreError(err, OperationType.WRITE, `users/${user.uid}`);
-        }
+        await setDoc(doc(db, "users", user.uid), profile, { merge: true });
 
         // Customer lands immediately on discovery feed; Provider hits mandatory setup wizard
-        onComplete(isProvider, role, providerSubRole);
+        onComplete(isProvider, role, isProvider ? providerSubRole : undefined);
       }
     } catch (err: any) {
       if (err.code === "auth/email-already-in-use") {
@@ -170,22 +160,21 @@ export default function RegistrationScreen({ onComplete }: Props) {
         onComplete(!setupDone, role, subRole);
       } else {
         // New Google user default customer
-        const profile: any = {
-          uid: user.uid,
-          displayName: user.displayName || "User",
-          email: user.email,
+        const profile = sanitizeUserProfileForRules(user.uid, {
+          displayName: user.displayName || "WorkSphere User",
+          email: user.email || undefined,
+          photoURL: user.photoURL || undefined,
           role: UserRole.CONSUMER,
           accountType: "customer",
           profileSetupComplete: true,
           createdAt: Date.now(),
-        };
-        if (user.photoURL) profile.photoURL = user.photoURL;
-        await setDoc(doc(db, "users", user.uid), profile);
+        });
+        await setDoc(doc(db, "users", user.uid), profile, { merge: true });
         onComplete(false, UserRole.CONSUMER);
       }
     } catch (err: any) {
       if (err.code === "auth/unauthorized-domain") {
-        setUnauthorizedDomain(true);
+        setError("This domain is not allowed for Google sign-in.");
       } else if (err.code !== "auth/popup-closed-by-user") {
         setError(err.message || "Google sign-in error");
       }
@@ -199,15 +188,14 @@ export default function RegistrationScreen({ onComplete }: Props) {
     setError("");
     try {
       const user = await signInAnonymously();
-      const profile: any = {
-        uid: user.uid,
+      const profile = sanitizeUserProfileForRules(user.uid, {
         displayName: "Guest User",
         role: UserRole.CONSUMER,
         accountType: "customer",
         profileSetupComplete: true,
         createdAt: Date.now(),
-      };
-      await setDoc(doc(db, "users", user.uid), profile);
+      });
+      await setDoc(doc(db, "users", user.uid), profile, { merge: true });
       onComplete(false, UserRole.CONSUMER);
     } catch (err: any) {
       setError(err.message || "Guest sign-in failed.");

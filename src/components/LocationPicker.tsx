@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { INDIAN_STATES } from '../data/indianGeography';
 import { useI18n } from '../lib/i18n';
+import { useLocation } from '../context/LocationContext';
 import { MapPin } from 'lucide-react';
 import GPSLocationPicker from './GPSLocationPicker';
 
 export interface LocationData {
   state: string;
   city: string;
+  area?: string;
   latitude?: number;
   longitude?: number;
   address?: string;
@@ -16,7 +18,16 @@ interface LocationPickerProps {
   onLocationChange: (data: LocationData | string, city?: string) => void;
   initialState?: string;
   initialCity?: string;
+  defaultToManual?: boolean;
 }
+
+const POPULAR_AREAS: { label: string; area: string; city: string; state: string; lat: number; lng: number }[] = [
+  { label: "Shivaji Nagar, Pune", area: "Shivaji Nagar", city: "Pune", state: "Maharashtra", lat: 18.5314, lng: 73.8446 },
+  { label: "Kothrud, Pune", area: "Kothrud", city: "Pune", state: "Maharashtra", lat: 18.5074, lng: 73.8077 },
+  { label: "Baner, Pune", area: "Baner", city: "Pune", state: "Maharashtra", lat: 18.5590, lng: 73.7868 },
+  { label: "Andheri West, Mumbai", area: "Andheri West", city: "Mumbai", state: "Maharashtra", lat: 19.1363, lng: 72.8277 },
+  { label: "Koramangala, Bengaluru", area: "Koramangala", city: "Bengaluru", state: "Karnataka", lat: 12.9352, lng: 77.6245 },
+];
 
 // Approximate city coordinates for major Indian cities to provide realistic GPS coordinates when entered manually
 const CITY_COORDINATES: Record<string, { lat: number; lng: number }> = {
@@ -45,49 +56,90 @@ const CITY_COORDINATES: Record<string, { lat: number; lng: number }> = {
   Thiruvananthapuram: { lat: 8.5241, lng: 76.9366 },
 };
 
-export default function LocationPicker({ onLocationChange, initialState, initialCity }: LocationPickerProps) {
+export default function LocationPicker({ onLocationChange, initialState, initialCity, defaultToManual = false }: LocationPickerProps) {
   const { t } = useI18n();
+  const { setLocation } = useLocation();
   const [selectedState, setSelectedState] = useState(initialState || '');
   const [selectedCity, setSelectedCity] = useState(initialCity || '');
-  const [useGPS, setUseGPS] = useState(true);
+  const [customArea, setCustomArea] = useState('');
+  const [useGPS, setUseGPS] = useState(!defaultToManual);
 
   const onLocationChangeRef = useRef(onLocationChange);
+  const setLocationRef = useRef(setLocation);
+  const hasInteractedRef = useRef(false);
   useEffect(() => {
     onLocationChangeRef.current = onLocationChange;
+    setLocationRef.current = setLocation;
   });
 
   const availableCities = INDIAN_STATES.find(s => s.name === selectedState)?.cities || [];
 
   useEffect(() => {
+    if (!hasInteractedRef.current) return;
     if (selectedState && selectedCity && !useGPS) {
       const cityCoords = CITY_COORDINATES[selectedCity] || { lat: 19.0760, lng: 72.8777 };
+      const cleanArea = customArea.trim() || selectedCity;
       const locationData: LocationData = {
         state: selectedState,
         city: selectedCity,
+        area: cleanArea,
         latitude: cityCoords.lat,
         longitude: cityCoords.lng,
-        address: `${selectedCity}, ${selectedState}`,
+        address: customArea.trim() ? `${cleanArea}, ${selectedCity}, ${selectedState}` : `${selectedCity}, ${selectedState}`,
       };
       
+      setLocationRef.current({
+        latitude: cityCoords.lat,
+        longitude: cityCoords.lng,
+        area: cleanArea,
+        city: selectedCity,
+        state: selectedState,
+        address: locationData.address,
+      });
       // Call with object as first param, and support legacy (state, city) signature
       onLocationChangeRef.current(locationData, selectedCity);
     }
-  }, [selectedState, selectedCity, useGPS]);
+  }, [selectedState, selectedCity, customArea, useGPS]);
 
   const handleStateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    hasInteractedRef.current = true;
     setSelectedState(e.target.value);
     setSelectedCity('');
   };
 
-  const handleGPSLocationFound = (loc: { lat: number, lng: number, address: string, state: string, city: string }) => {
+  const handleGPSLocationFound = (loc: { lat: number, lng: number, address: string, area?: string, state: string, city: string }) => {
     const locationData: LocationData = {
       state: loc.state,
       city: loc.city,
+      area: loc.area || loc.city,
       latitude: loc.lat,
       longitude: loc.lng,
       address: loc.address,
     };
     onLocationChange(locationData, loc.city);
+  };
+
+  const handleQuickPick = (preset: (typeof POPULAR_AREAS)[number]) => {
+    setSelectedState(preset.state);
+    setSelectedCity(preset.city);
+    setCustomArea(preset.area);
+    const locationData: LocationData = {
+      state: preset.state,
+      city: preset.city,
+      area: preset.area,
+      latitude: preset.lat,
+      longitude: preset.lng,
+      address: `${preset.area}, ${preset.city}, ${preset.state}`,
+    };
+    setLocation({
+      latitude: preset.lat,
+      longitude: preset.lng,
+      area: preset.area,
+      city: preset.city,
+      state: preset.state,
+      address: locationData.address,
+    });
+    onLocationChange(locationData, preset.city);
   };
 
   if (useGPS) {
@@ -97,13 +149,27 @@ export default function LocationPicker({ onLocationChange, initialState, initial
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <label className="text-sm font-bold text-[#141414]/60 flex items-center gap-2">
-          <MapPin className="w-4 h-4" />
-          {t('selectState')}
+        <label className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-[#6E42E5]" />
+          Quick area pick
         </label>
-        <button onClick={() => setUseGPS(true)} className="text-xs font-bold text-[#141414] underline">
+        <button type="button" onClick={() => setUseGPS(true)} className="text-xs font-bold text-[#6E42E5] underline cursor-pointer">
           Use GPS
         </button>
+      </div>
+
+      {/* Quick City / Area Chips */}
+      <div className="flex flex-wrap gap-2">
+        {POPULAR_AREAS.map((preset) => (
+          <button
+            key={preset.label}
+            type="button"
+            onClick={() => handleQuickPick(preset)}
+            className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F5F5F5] hover:bg-[#6E42E5] text-slate-700 hover:text-white border border-[#E5E7EB] transition-colors cursor-pointer"
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
       
       <div className="space-y-2">
@@ -129,7 +195,10 @@ export default function LocationPicker({ onLocationChange, initialState, initial
           </label>
           <select
             value={selectedCity}
-            onChange={(e) => setSelectedCity(e.target.value)}
+            onChange={(e) => {
+              hasInteractedRef.current = true;
+              setSelectedCity(e.target.value);
+            }}
             className="w-full px-4 py-3 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
           >
             <option value="">-- {t('selectCity')} --</option>
@@ -139,6 +208,17 @@ export default function LocationPicker({ onLocationChange, initialState, initial
               </option>
             ))}
           </select>
+
+          <input
+            type="text"
+            value={customArea}
+            onChange={(e) => {
+              hasInteractedRef.current = true;
+              setCustomArea(e.target.value);
+            }}
+            placeholder="Area / locality (e.g. Kothrud)"
+            className="w-full px-4 py-2.5 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#6E42E5] transition-all font-medium text-sm"
+          />
         </div>
       )}
     </div>

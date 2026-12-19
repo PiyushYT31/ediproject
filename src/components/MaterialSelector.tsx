@@ -18,15 +18,22 @@ export default function MaterialSelector({ onClose, onAdd }: Props) {
   const [selectedMaterials, setSelectedMaterials] = useState<{ [id: string]: { item: InventoryItem; quantity: number } }>({});
   
   const [vendorsValue, loading] = useCollection(collection(db, "vendors"));
-  const vendors = vendorsValue?.docs.map(doc => doc.data() as HardwareVendor) || [];
+  const vendors = vendorsValue?.docs.map(doc => {
+    const data = doc.data() as HardwareVendor;
+    return { ...data, uid: data.uid || doc.id };
+  }) || [];
 
-  const allItems = vendors.flatMap(vendor => 
-    vendor.inventory.map(item => ({ ...item, vendorName: vendor.shopName }))
+  const allItems = vendors.flatMap(vendor =>
+    (vendor.inventory || []).map(item => ({
+      ...item,
+      vendorId: vendor.uid,
+      vendorName: vendor.shopName || "Local shop",
+    }))
   );
 
-  const filteredItems = allItems.filter(item => 
-    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    item.category.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredItems = allItems.filter(item =>
+    (item.name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (item.category || "").toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const updateQuantity = (item: InventoryItem, delta: number) => {
@@ -108,7 +115,7 @@ export default function MaterialSelector({ onClose, onAdd }: Props) {
             </div>
           ) : filteredItems.length > 0 ? (
             filteredItems.map((item) => (
-              <div key={item.id} className="bg-white p-4 rounded-2xl border border-[#141414]/5 flex items-center justify-between group hover:border-[#141414]/20 transition-all">
+              <div key={`${(item as any).vendorId || (item as any).vendorName}_${item.id}`} className="bg-white p-4 rounded-2xl border border-[#141414]/5 flex items-center justify-between group hover:border-[#141414]/20 transition-all">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="font-bold text-[#141414]">{item.name}</h3>
