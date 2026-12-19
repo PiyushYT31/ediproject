@@ -99,17 +99,15 @@ export default function BookingModal({
             {/* Header */}
             <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
               <div className="flex items-center gap-3">
-                <img
-                  src={worker.photoURL || `https://picsum.photos/seed/${worker.uid}/100`}
-                  alt={worker.displayName}
-                  className="w-11 h-11 rounded-2xl object-cover border border-slate-200"
-                />
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 flex items-center justify-center text-white font-black text-sm shadow-xs border border-white/20 select-none">
+                  {worker.displayName ? worker.displayName.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase() : "W"}
+                </div>
                 <div>
                   <h3 className="font-bold text-base text-slate-900">
                     Book {worker.displayName}
                   </h3>
                   <p className="text-xs text-indigo-600 font-semibold">
-                    {worker.category} Specialist
+                    {worker.category} work
                   </p>
                 </div>
               </div>
@@ -132,9 +130,9 @@ export default function BookingModal({
                   <CheckCircle2 className="w-10 h-10" />
                 </motion.div>
                 <div>
-                  <h3 className="text-2xl font-bold text-slate-900">Booking Confirmed!</h3>
+                  <h3 className="text-2xl font-bold text-slate-900">Booking sent!</h3>
                   <p className="text-sm text-slate-500 mt-1">
-                    Your request has been sent to {worker.displayName}. You can track it in the Jobs tab.
+                    Sent to {worker.displayName}. Check Jobs tab.
                   </p>
                 </div>
               </div>
@@ -158,7 +156,7 @@ export default function BookingModal({
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-indigo-600" />
-                      Preferred Time
+                      Pick time
                     </label>
                     <input
                       type="time"
@@ -174,14 +172,14 @@ export default function BookingModal({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-indigo-600" />
-                    Service Address
+                    Work address
                   </label>
                   <input
                     type="text"
                     required
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="House/flat no, street, locality..."
+                    placeholder="House no, area..."
                     className="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-white"
                   />
                 </div>
@@ -190,13 +188,13 @@ export default function BookingModal({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                    Describe the Problem / Requirement
+                    What work is needed?
                   </label>
                   <textarea
                     rows={3}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="e.g. Tap leaking in master bathroom, need new washer and pipe check."
+                    placeholder="e.g. Tap repair in kitchen"
                     className="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500 bg-white resize-none"
                   />
                 </div>
@@ -205,9 +203,9 @@ export default function BookingModal({
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                      Initial Base / Visit Fee
+                      Visit charge
                     </span>
-                    <p className="text-[11px] text-slate-400">Payable after service</p>
+                    <p className="text-[11px] text-slate-400">Pay after work</p>
                   </div>
                   <div className="text-right">
                     <span className="text-xl font-extrabold text-slate-900">
@@ -224,11 +222,11 @@ export default function BookingModal({
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" /> Confirming Booking...
+                      <Loader2 className="w-4 h-4 animate-spin" /> Booking...
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4" /> Confirm & Send Request
+                      <Sparkles className="w-4 h-4" /> Book now
                     </>
                   )}
                 </button>

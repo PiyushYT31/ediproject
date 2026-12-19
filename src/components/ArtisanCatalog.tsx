@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { 
   ShoppingBag, 
@@ -13,6 +13,7 @@ import { db } from '../firebase';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { Product } from '../types';
+import { PUNE_FALLBACK_PRODUCTS } from '../data/puneSampleData';
 import { useApp } from '../context/AppContext';
 import ProductPurchaseModal from './ProductPurchaseModal';
 
@@ -45,13 +46,13 @@ export default function ArtisanCatalog() {
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 p-6 sm:p-8 text-white shadow-xl shadow-indigo-950/20">
         <div className="relative z-10 space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-[11px] font-bold tracking-wide uppercase text-indigo-300 backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5" /> Direct Indian Artisan Marketplace
+            <Sparkles className="w-3.5 h-3.5" /> Local craft store
           </div>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-            Handcrafted Treasures,<br className="hidden sm:inline" /> Middleman-Free.
+            Handmade local crafts
           </h2>
           <p className="text-slate-300 text-xs sm:text-sm max-w-md font-medium leading-relaxed">
-            Support traditional Indian artisans directly. Verified authentic pottery, woodwork, textiles, and jewelry.
+            Buy direct from local makers.
           </p>
 
           {/* Search bar inside hero */}
@@ -61,7 +62,7 @@ export default function ArtisanCatalog() {
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search handcrafted items, pottery, shawls..."
+              placeholder="Search pots, sarees..."
               className="w-full pl-11 pr-4 py-3 bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-white/15 rounded-2xl focus:outline-none focus:border-indigo-400 transition-all text-xs font-medium placeholder:text-slate-400 text-white backdrop-blur-md"
             />
           </div>
@@ -75,14 +76,14 @@ export default function ArtisanCatalog() {
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            {t('categories') || "Craft Categories"}
+            {t('categories') || "Pick craft"}
           </h3>
           {selectedCategory && (
             <button
               onClick={() => setSelectedCategory(null)}
               className="text-xs font-bold text-indigo-600 hover:underline"
             >
-              Clear Filter
+              Show all
             </button>
           )}
         </div>
@@ -116,8 +117,8 @@ export default function ArtisanCatalog() {
         {filteredProducts.length === 0 && !productsLoading && (
           <div className="col-span-2 py-16 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
             <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-sm font-bold text-slate-700">No products found</p>
-            <p className="text-xs text-slate-400">Try adjusting your search or category filter.</p>
+            <p className="text-sm font-bold text-slate-700">No crafts found</p>
+            <p className="text-xs text-slate-400">Try another search.</p>
           </div>
         )}
       </div>
@@ -190,7 +191,7 @@ function ConsumerProductCard({
           }}
           className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
         >
-          Buy Directly <ArrowRight className="w-3 h-3" />
+          Buy now <ArrowRight className="w-3 h-3" />
         </button>
       </div>
     </motion.div>

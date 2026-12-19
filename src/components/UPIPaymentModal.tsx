@@ -69,8 +69,8 @@ export default function UPIPaymentModal({
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-xs font-bold text-slate-900">Direct UPI Settlement</h3>
-                  <p className="text-[10px] text-slate-400">Zero Commission / Direct Pay</p>
+                  <h3 className="text-xs font-bold text-slate-900">Pay by UPI</h3>
+                  <p className="text-[10px] text-slate-400">Direct bank pay</p>
                 </div>
               </div>
               <button
@@ -87,7 +87,7 @@ export default function UPIPaymentModal({
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="text-lg font-bold text-slate-900">Payment Settled!</h4>
+                  <h4 className="text-lg font-bold text-slate-900">Paid!</h4>
                   <p className="text-xs text-slate-500 mt-1">₹{amount} sent to {payeeName}</p>
                 </div>
               </div>
@@ -96,7 +96,7 @@ export default function UPIPaymentModal({
                 {/* Amount Display */}
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Amount to Pay
+                    Pay amount
                   </span>
                   <div className="text-3xl font-black text-slate-900 mt-0.5">
                     ₹{amount}
@@ -112,7 +112,7 @@ export default function UPIPaymentModal({
                     className="w-44 h-44 rounded-xl mx-auto mix-blend-multiply"
                   />
                   <p className="text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-wider flex items-center justify-center gap-1">
-                    <QrCode className="w-3 h-3" /> Scan with Any UPI App
+                    <QrCode className="w-3 h-3" /> Scan any UPI app
                   </p>
                 </div>
 
@@ -123,7 +123,7 @@ export default function UPIPaymentModal({
                   <button
                     onClick={handleCopyUPI}
                     className="p-1 hover:text-indigo-600 transition-colors cursor-pointer"
-                    title="Copy UPI ID"
+                    title="Copy UPI"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
@@ -135,7 +135,7 @@ export default function UPIPaymentModal({
                   className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
                 >
                   <Smartphone className="w-4 h-4" />
-                  Pay via GPay / PhonePe / Paytm
+                  Open UPI app
                   <ExternalLink className="w-3 h-3 ml-auto opacity-70" />
                 </a>
 
@@ -145,7 +145,7 @@ export default function UPIPaymentModal({
                   disabled={isProcessing}
                   className="w-full py-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-all cursor-pointer"
                 >
-                  {isProcessing ? "Confirming..." : "I have completed payment"}
+                  {isProcessing ? "Checking..." : "Payment done"}
                 </button>
               </div>
             )}

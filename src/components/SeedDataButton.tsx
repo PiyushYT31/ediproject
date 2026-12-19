@@ -11,7 +11,7 @@ export default function SeedDataButton() {
   const handleSeed = async () => {
     if (status === "loading") return;
     const confirmed = window.confirm(
-      "This will add sample workers, artisans, products, vendors and inventory to your Firebase database.\n\nProceed?"
+      "Add sample workers, shops and crafts?"
     );
     if (!confirmed) return;
 
@@ -42,22 +42,22 @@ export default function SeedDataButton() {
         {status === "loading" ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            Seeding Database…
+            Adding data…
           </>
         ) : status === "success" ? (
           <>
             <CheckCircle2 className="w-5 h-5" />
-            Data Seeded Successfully!
+            Sample data added!
           </>
         ) : status === "error" ? (
           <>
             <XCircle className="w-5 h-5" />
-            Seed Failed — Retry
+            Failed — Retry
           </>
         ) : (
           <>
             <Database className="w-5 h-5" />
-            Populate Sample Data
+            Add sample data
           </>
         )}
       </motion.button>
@@ -81,7 +81,7 @@ export default function SeedDataButton() {
               <span className={`text-xs font-bold uppercase tracking-widest ${
                 status === "success" ? "text-green-700" : "text-red-700"
               }`}>
-                {status === "success" ? "Seeded successfully" : "Error details"}
+                {status === "success" ? "Data added" : "Error info"}
               </span>
               {showDetails ? (
                 <ChevronUp className={`w-4 h-4 ${status === "success" ? "text-green-600" : "text-red-500"}`} />

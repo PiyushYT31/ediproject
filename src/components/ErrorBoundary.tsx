@@ -3,7 +3,7 @@ import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
 import { AlertTriangle } from "lucide-react";
 
 function ErrorFallback({ error, resetErrorBoundary }: { error: Error; resetErrorBoundary: () => void }) {
-  let errorMessage = "Something went wrong. Please try again later.";
+  let errorMessage = "Something went wrong.";
   
   try {
     // Check if it's a Firestore JSON error
@@ -25,7 +25,7 @@ function ErrorFallback({ error, resetErrorBoundary }: { error: Error; resetError
           <AlertTriangle className="w-8 h-8 text-red-500" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold tracking-tight">Application Error</h2>
+          <h2 className="text-2xl font-bold tracking-tight">App error</h2>
           <p className="text-[#141414]/60 text-sm leading-relaxed">
             {errorMessage}
           </p>
@@ -34,7 +34,7 @@ function ErrorFallback({ error, resetErrorBoundary }: { error: Error; resetError
           onClick={resetErrorBoundary}
           className="w-full py-4 bg-[#141414] text-white rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-all"
         >
-          Reload Application
+          Reload app
         </button>
       </div>
     </div>

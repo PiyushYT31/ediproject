@@ -160,7 +160,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
         <div className="bg-white px-8 py-6 flex items-center justify-between border-b border-[#141414]/10 shrink-0">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">{t('becomeWorker')}</h2>
-            <p className="text-[#141414]/50 font-medium text-sm mt-1">Complete your profile to get started</p>
+            <p className="text-[#141414]/50 font-medium text-sm mt-1">Fill your work details</p>
           </div>
           <button 
             onClick={onClose}
@@ -197,23 +197,23 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
                 currentPhotoURL={profilePhotoURL || auth.currentUser?.photoURL || undefined}
                 onUpload={setProfilePhotoURL}
                 size="md"
-                label="Profile Photo"
+                label="Your photo"
               />
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Profession</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Work type</label>
                 <select
                   value={formData.profession}
                   onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
                 >
-                  <option value="">Select your main profession</option>
+                  <option value="">Pick your work</option>
                   {WORKER_CATEGORIES.map(cat => <option key={cat} value={cat}>{t(cat)}</option>)}
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Years of Experience</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Years working</label>
                 <input
                   type="number"
                   min="0"
@@ -224,7 +224,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Skills</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Work skills</label>
                 <div className="flex flex-wrap gap-2">
                   {WORKER_SKILLS.slice(0, 10).map((skill) => (
                     <button
@@ -244,9 +244,9 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Service Description</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">About your work</label>
                 <textarea
-                  placeholder="Describe your work and experience..."
+                  placeholder="Write what work you do..."
                   value={formData.serviceDescription}
                   onChange={(e) => setFormData({ ...formData, serviceDescription: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[120px] resize-none"
@@ -259,7 +259,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Hourly Fee (₹)</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Hourly rate (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -269,7 +269,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Daily Charges (₹)</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Daily rate (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -281,7 +281,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Available Days</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Working days</label>
                 <div className="flex flex-wrap gap-2">
                   {DAYS_OF_WEEK.map((day) => (
                     <button
@@ -302,7 +302,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">From Time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Start time</label>
                   <input
                     type="time"
                     value={formData.availableTiming.from}
@@ -311,7 +311,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">To Time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">End time</label>
                   <input
                     type="time"
                     value={formData.availableTiming.to}
@@ -322,7 +322,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Max Travel Distance</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Travel distance</label>
                 <div className="grid grid-cols-2 gap-2">
                   {TRAVEL_DISTANCES.map((dist) => (
                     <button
@@ -369,10 +369,10 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">WhatsApp Number</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">WhatsApp number</label>
                 <input
                   type="tel"
-                  placeholder="For direct client communication"
+                  placeholder="10-digit number"
                   value={formData.whatsappNumber}
                   onChange={(e) => setFormData({ ...formData, whatsappNumber: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
@@ -380,10 +380,10 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Portfolio Image URL (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Work photo link (Optional)</label>
                 <input
                   type="url"
-                  placeholder="Link to an image of your work"
+                  placeholder="Photo link"
                   onChange={(e) => setFormData({ ...formData, portfolioUrls: [e.target.value] })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
                 />
@@ -402,7 +402,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               </motion.div>
               <div className="space-y-2">
                 <h3 className="text-3xl font-bold">{t('allSet')}</h3>
-                <p className="text-[#141414]/60 font-medium">Your worker profile is now live!</p>
+                <p className="text-[#141414]/60 font-medium">Profile is live!</p>
               </div>
             </div>
           )}
@@ -427,7 +427,7 @@ export default function WorkerProfileSetup({ onClose, onSuccess }: Props) {
               {loading ? (
                 <Loader2 className="w-6 h-6 animate-spin" />
               ) : step === totalSteps ? (
-                <>Complete Setup <Check className="w-5 h-5" /></>
+                <>Finish setup <Check className="w-5 h-5" /></>
               ) : (
                 <>Next <ChevronRight className="w-5 h-5" /></>
               )}

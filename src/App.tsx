@@ -8,6 +8,8 @@ import Layout from "./components/Layout";
 import CategoryGrid from "./components/CategoryGrid";
 import WorkerCard from "./components/WorkerCard";
 import WorkerDetails from "./components/WorkerDetails";
+import CategoryPage from "./components/CategoryPage";
+import { WORKER_CATEGORIES } from "@/src/constants";
 import JobCard from "./components/JobCard";
 import VendorPortal from "./components/VendorPortal";
 import ArtisanPortal from "./components/ArtisanPortal";
@@ -112,10 +114,40 @@ function WorkSphereApp() {
     return Boolean(localStorage.getItem("work_sphere_lang_selected"));
   });
 
+  const parseCategoryFromPath = (): string | null => {
+    if (typeof window === "undefined") return null;
+    const match = window.location.pathname.match(/^\/services\/([^/]+)/i);
+    if (!match) return null;
+    const slug = decodeURIComponent(match[1]).toLowerCase();
+    return WORKER_CATEGORIES.find((c) => c.toLowerCase() === slug) || null;
+  };
+
   const [discoveryMode, setDiscoveryMode] = useState<"workers" | "artisans" | "hardware">("workers");
   const [activeTab, setActiveTab] = useState("explore");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(() =>
+    parseCategoryFromPath()
+  );
+
+  const selectCategory = (category: string | null) => {
+    setSelectedCategory(category);
+    if (typeof window !== "undefined") {
+      const targetUrl = category
+        ? `/services/${encodeURIComponent(category.toLowerCase())}`
+        : "/";
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState(null, "", targetUrl);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setSelectedCategory(parseCategoryFromPath());
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
   const [minRating, setMinRating] = useState<number>(0);
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
@@ -267,7 +299,7 @@ function WorkSphereApp() {
 
   const handleSwitchToConsumer = async () => {
     if (!user) return;
-    if (window.confirm(t("roleSwitchWarning") || "Switch account to Consumer?")) {
+    if (window.confirm(t("roleSwitchWarning") || "Switch to Customer mode?")) {
       await updateRole(UserRole.CONSUMER);
       setPortalView("profile");
     }
@@ -284,7 +316,7 @@ function WorkSphereApp() {
             className="w-12 h-12 border-3 border-indigo-600 border-t-transparent rounded-full mx-auto"
           />
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-            Connecting to WorkSphere...
+            Opening app...
           </p>
         </div>
       </div>
@@ -345,7 +377,16 @@ function WorkSphereApp() {
   }
 
   return (
-    <Layout activeTab={activeTab} onTabChange={setActiveTab}>
+    <Layout
+      activeTab={activeTab}
+      onTabChange={(tab) => {
+        setActiveTab(tab);
+        if (tab === "explore" && selectedCategory && window.location.pathname === "/") {
+          selectCategory(null);
+        }
+      }}
+      wide={activeTab === "explore" && discoveryMode === "workers" && Boolean(selectedCategory)}
+    >
       <AnimatePresence mode="wait">
         {/* ===================== TAB 1: EXPLORE ===================== */}
         {activeTab === "explore" && (
@@ -365,10 +406,10 @@ function WorkSphereApp() {
                   </div>
                   <div>
                     <span className="text-xs font-bold block">
-                      Provider Dashboard Active
+                      Partner mode active
                     </span>
                     <span className="text-[10px] text-indigo-300 capitalize">
-                      {userProfile?.subRole || userProfile?.role} Account
+                      {userProfile?.subRole || userProfile?.role} account
                     </span>
                   </div>
                 </div>
@@ -382,7 +423,7 @@ function WorkSphereApp() {
                   }}
                   className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs"
                 >
-                  Open Dashboard →
+                  Open dashboard →
                 </button>
               </div>
             )}
@@ -398,7 +439,7 @@ function WorkSphereApp() {
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
-                Daily Workers
+                Daily workers
               </button>
               <button
                 onClick={() => {
@@ -412,7 +453,7 @@ function WorkSphereApp() {
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
-                Artisans & Crafts
+                Local crafts
               </button>
               <button
                 onClick={() => setDiscoveryMode("hardware")}
@@ -423,7 +464,7 @@ function WorkSphereApp() {
                     : "text-slate-600 hover:text-slate-900"
                 )}
               >
-                Local Hardware
+                Hardware shops
               </button>
             </div>
 
@@ -432,7 +473,7 @@ function WorkSphereApp() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" />
               <input
                 type="text"
-                placeholder={t("searchPlaceholder") || "Find verified plumbers, electricians, carpenters..."}
+                placeholder={t("searchPlaceholder") || "Search plumber, painter..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-24 py-3.5 bg-white border border-slate-200/90 rounded-2xl focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 text-xs sm:text-sm font-medium transition-all shadow-xs"
@@ -441,7 +482,7 @@ function WorkSphereApp() {
                 {/* Voice Search Button */}
                 <button
                   onClick={handleVoiceCommand}
-                  title="Search by voice"
+                  title="Voice search"
                   className={cn(
                     "p-2 rounded-xl transition-all cursor-pointer",
                     isListening
@@ -455,7 +496,7 @@ function WorkSphereApp() {
                 {/* Filter Modal Trigger */}
                 <button
                   onClick={() => setShowFilters(!showFilters)}
-                  title="Filter results"
+                  title="Filter"
                   className={cn(
                     "p-2 rounded-xl transition-all cursor-pointer",
                     showFilters || minRating > 0
@@ -478,7 +519,7 @@ function WorkSphereApp() {
                   className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3 overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">Filter By Minimum Rating</span>
+                    <span className="text-xs font-bold text-slate-800">Minimum rating</span>
                     {minRating > 0 && (
                       <button
                         onClick={() => setMinRating(0)}
@@ -500,7 +541,7 @@ function WorkSphereApp() {
                             : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
                         )}
                       >
-                        {rating === 0 ? "All Ratings" : (
+                        {rating === 0 ? "All" : (
                           <>
                             <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                             {rating}+
@@ -519,10 +560,10 @@ function WorkSphereApp() {
                 <div className="flex items-center justify-between px-1">
                   <div>
                     <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                      Local Hardware & Material Suppliers
+                      Hardware shops
                     </h2>
                     <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                      Direct contact with verified local stores for tools, pipes, cements, and electricals
+                      Call nearby hardware stores
                     </p>
                   </div>
                 </div>
@@ -530,7 +571,7 @@ function WorkSphereApp() {
                 <div className="space-y-3">
                   {vendorsLoading ? (
                     <div className="py-16 text-center text-xs font-bold text-slate-400">
-                      Loading local hardware shops...
+                      Loading shops...
                     </div>
                   ) : vendors.length > 0 ? (
                     vendors
@@ -548,12 +589,19 @@ function WorkSphereApp() {
                       ))
                   ) : (
                     <div className="py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
-                      <p className="text-sm font-bold text-slate-700">No hardware stores listed yet</p>
-                      <p className="text-xs text-slate-400">Local store owners can register via Provider Mode.</p>
+                      <p className="text-sm font-bold text-slate-700">No shops yet</p>
+                      <p className="text-xs text-slate-400">Shops will show here.</p>
                     </div>
                   )}
                 </div>
               </section>
+            ) : selectedCategory ? (
+              <CategoryPage
+                categoryId={selectedCategory}
+                workers={filteredWorkers}
+                onBack={() => selectCategory(null)}
+                onSelectWorker={(w) => setSelectedWorker(w)}
+              />
             ) : (
               /* ================= DAILY WORKERS VIEW ================= */
               <>
@@ -561,19 +609,19 @@ function WorkSphereApp() {
                 <section className="space-y-3">
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                      {t("categories") || "Service Categories"}
+                      {t("categories") || "Pick service"}
                     </h2>
                     {selectedCategory && (
                       <button
-                        onClick={() => setSelectedCategory(null)}
+                        onClick={() => selectCategory(null)}
                         className="text-xs font-bold text-indigo-600 hover:text-indigo-700 underline underline-offset-4 cursor-pointer"
                       >
-                        {t("clear") || "Show All"}
+                        {t("clear") || "Show all"}
                       </button>
                     )}
                   </div>
                   <CategoryGrid
-                    onSelect={(cat) => setSelectedCategory(selectedCategory === cat ? null : cat)}
+                    onSelect={(cat) => selectCategory(selectedCategory === cat ? null : cat)}
                     selectedCategory={selectedCategory}
                   />
                 </section>
@@ -584,11 +632,11 @@ function WorkSphereApp() {
                     <div>
                       <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                         {selectedCategory
-                          ? `${t(selectedCategory) || selectedCategory} Specialists`
-                          : t("recommended") || "Recommended Professionals"}
+                          ? `${t(selectedCategory) || selectedCategory} workers`
+                          : t("recommended") || "Top workers"}
                       </h2>
                       <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                        Ranked by rating, distance & fair dispatch
+                        Best rated nearby
                       </p>
                     </div>
 
@@ -599,11 +647,11 @@ function WorkSphereApp() {
                     >
                       {viewMode === "list" ? (
                         <>
-                          <MapIcon className="w-3.5 h-3.5 text-indigo-600" /> {t("mapView") || "Map View"}
+                          <MapIcon className="w-3.5 h-3.5 text-indigo-600" /> {t("mapView") || "Map view"}
                         </>
                       ) : (
                         <>
-                          <List className="w-3.5 h-3.5 text-indigo-600" /> {t("listView") || "List View"}
+                          <List className="w-3.5 h-3.5 text-indigo-600" /> {t("listView") || "List view"}
                         </>
                       )}
                     </button>
@@ -620,7 +668,7 @@ function WorkSphereApp() {
                     <div className="space-y-3">
                       {workersLoading ? (
                         <div className="py-16 text-center text-xs font-bold text-slate-400">
-                          Loading available providers...
+                          Loading workers...
                         </div>
                       ) : filteredWorkers.length > 0 ? (
                         filteredWorkers.map((worker) => (
@@ -634,10 +682,10 @@ function WorkSphereApp() {
                       ) : (
                         <div className="py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
                           <p className="text-sm font-bold text-slate-700">
-                            {t("noWorkers") || "No workers found matching your query"}
+                            {t("noWorkers") || "No workers found"}
                           </p>
                           <p className="text-xs text-slate-400">
-                            Try selecting another category or clearing filters.
+                            Try another service.
                           </p>
                         </div>
                       )}
@@ -673,10 +721,10 @@ function WorkSphereApp() {
             <div className="flex items-center justify-between px-1">
               <div>
                 <h2 className="text-lg font-black text-slate-900 tracking-tight">
-                  {t("nearbyWorkers") || "Nearby Service Providers"}
+                  {t("nearbyWorkers") || "Workers nearby"}
                 </h2>
                 <p className="text-xs text-slate-500 font-medium">
-                  Showing active professionals within 25 km of {userLocation.city || "your location"}
+                  Within 25 km of {userLocation.city || "you"}
                 </p>
               </div>
               <button
@@ -710,10 +758,10 @@ function WorkSphereApp() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-slate-800">
-                      {t("noWorkersNearby") || "No workers found in your immediate radius"}
+                      {t("noWorkersNearby") || "No workers nearby"}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-                      Try updating your location in Account Settings or browsing the Explore tab.
+                      Try changing your area.
                     </p>
                   </div>
                 </div>
@@ -735,13 +783,13 @@ function WorkSphereApp() {
               <div>
                 <h2 className="text-lg font-black text-slate-900 tracking-tight">
                   {userProfile?.role === UserRole.WORKER
-                    ? t("jobs") || "My Service Orders"
-                    : "My Orders & Bookings"}
+                    ? t("jobs") || "My jobs"
+                    : "Jobs & orders"}
                 </h2>
                 <p className="text-xs text-slate-500 font-medium">
                   {userProfile?.role === UserRole.WORKER
-                    ? "Manage assigned tasks and incoming hire requests"
-                    : "Track your booked technicians and handcrafted craft orders"}
+                    ? "Manage your jobs"
+                    : "Track jobs and orders"}
                 </p>
               </div>
 
@@ -756,7 +804,7 @@ function WorkSphereApp() {
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
-                    {t("myBookings") || "My Bookings"}
+                    {t("myBookings") || "My bookings"}
                   </button>
                   <button
                     onClick={() => setJobsView("assignments")}
@@ -767,7 +815,7 @@ function WorkSphereApp() {
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
-                    {t("workAssigned") || "Work Assigned"}
+                    {t("workAssigned") || "New jobs"}
                   </button>
                 </div>
               ) : (
@@ -781,7 +829,7 @@ function WorkSphereApp() {
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
-                    <span>Booked Services</span>
+                    <span>My bookings</span>
                     {jobs.filter((j) => j.consumerId === user?.uid).length > 0 && (
                       <span className="w-4 h-4 rounded-full bg-slate-900 text-white text-[10px] flex items-center justify-center font-bold">
                         {jobs.filter((j) => j.consumerId === user?.uid).length}
@@ -797,7 +845,7 @@ function WorkSphereApp() {
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
-                    <span>Artisan Orders</span>
+                    <span>Craft orders</span>
                     {consumerOrders.length > 0 && (
                       <span className="w-4 h-4 rounded-full bg-indigo-600 text-white text-[10px] flex items-center justify-center font-bold">
                         {consumerOrders.length}
@@ -811,7 +859,7 @@ function WorkSphereApp() {
             {/* Content Display based on role and active sub-tab */}
             {userProfile?.role === UserRole.WORKER || customerJobsSubTab === "services" ? (
               jobsLoading ? (
-                <div className="text-center py-16 text-xs text-slate-400">Loading your jobs...</div>
+                <div className="text-center py-16 text-xs text-slate-400">Loading jobs...</div>
               ) : (
                 <div className="space-y-3">
                   {(() => {
@@ -826,7 +874,7 @@ function WorkSphereApp() {
                           <JobCard
                             key={job.id}
                             job={job}
-                            workerName={worker?.displayName || t("unknownWorker") || "Service Provider"}
+                            workerName={worker?.displayName || t("unknownWorker") || "Worker"}
                             userRole={userProfile?.role || UserRole.CONSUMER}
                           />
                         );
@@ -836,12 +884,12 @@ function WorkSphereApp() {
                     return (
                       <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
                         <p className="font-bold text-base text-slate-800">
-                          {t("noJobsFound") || "No bookings found yet"}
+                          {t("noJobsFound") || "No jobs yet"}
                         </p>
                         <p className="text-xs text-slate-500 max-w-xs mx-auto">
                           {jobsView === "bookings"
-                            ? "You have not booked any services yet. Explore providers to request assistance."
-                            : "No client assignments have been scheduled yet."}
+                            ? "Book a worker to start."
+                            : "No new jobs yet."}
                         </p>
                       </div>
                     );
@@ -851,7 +899,7 @@ function WorkSphereApp() {
             ) : (
               /* Artisan Orders View */
               ordersLoading ? (
-                <div className="text-center py-16 text-xs text-slate-400">Loading your craft orders...</div>
+                <div className="text-center py-16 text-xs text-slate-400">Loading orders...</div>
               ) : (
                 <div className="space-y-3">
                   {consumerOrders.length > 0 ? (
@@ -861,7 +909,7 @@ function WorkSphereApp() {
                         <CustomerOrderCard
                           key={ord.id}
                           order={ord}
-                          artisanName={artisan?.displayName || "Local Artisan"}
+                          artisanName={artisan?.displayName || "Local artisan"}
                           onOpenChat={(artisanId, name) => {
                             setActiveChatTarget({
                               id: artisanId,
@@ -875,9 +923,9 @@ function WorkSphereApp() {
                     })
                   ) : (
                     <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-                      <p className="font-bold text-base text-slate-800">No craft orders placed yet</p>
+                      <p className="font-bold text-base text-slate-800">No craft orders</p>
                       <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                        Explore the Artisans & Crafts section in Explore to discover handmade pottery, textiles, and authentic regional crafts.
+                        Browse local crafts to order.
                       </p>
                     </div>
                   )}
@@ -933,18 +981,18 @@ function WorkSphereApp() {
                 {/* Options List */}
                 <div className="space-y-2.5">
                   <ProfileOption
-                    label={t("changeLanguage") || "Change Language"}
+                    label={t("changeLanguage") || "Change language"}
                     onClick={() => setHasSelectedLanguage(false)}
                   />
                   <ProfileOption
-                    label={t("accountSettings") || "Account & Location Settings"}
+                    label={t("accountSettings") || "Account & address"}
                     onClick={() => setShowAccountSettings(true)}
                   />
 
                   {/* Role Specific Portals */}
                   {userProfile?.role === UserRole.WORKER && (
                     <ProfileOption
-                      label="Worker Portal & Service Rates"
+                      label="Worker dashboard"
                       variant="accent"
                       onClick={() => setPortalView("worker")}
                     />
@@ -952,7 +1000,7 @@ function WorkSphereApp() {
 
                   {userProfile?.role === UserRole.VENDOR && (
                     <ProfileOption
-                      label={t("vendorPortalBtn") || "Vendor Store Portal"}
+                      label={t("vendorPortalBtn") || "Shop dashboard"}
                       variant="accent"
                       onClick={() => setPortalView("vendor")}
                     />
@@ -960,7 +1008,7 @@ function WorkSphereApp() {
 
                   {userProfile?.role === UserRole.ARTISAN && (
                     <ProfileOption
-                      label={t("artisanPortalBtn") || "Artisan Workshop Portal"}
+                      label={t("artisanPortalBtn") || "Craft dashboard"}
                       variant="accent"
                       onClick={() => setPortalView("artisan")}
                     />
@@ -970,7 +1018,7 @@ function WorkSphereApp() {
                   {userProfile?.role === UserRole.CONSUMER && (
                     <>
                       <ProfileOption
-                        label="Become a Verified Service Professional"
+                        label="Join as worker"
                         variant="accent"
                         onClick={() => {
                           setProfileSetupRole(UserRole.WORKER);
@@ -978,7 +1026,7 @@ function WorkSphereApp() {
                         }}
                       />
                       <ProfileOption
-                        label="Register Hardware / Materials Shop"
+                        label="Add hardware shop"
                         variant="accent"
                         onClick={() => {
                           setProfileSetupRole(UserRole.VENDOR);
@@ -986,7 +1034,7 @@ function WorkSphereApp() {
                         }}
                       />
                       <ProfileOption
-                        label="Open Artisan Store (Handcrafted Goods)"
+                        label="Sell local crafts"
                         variant="accent"
                         onClick={() => {
                           setProfileSetupRole(UserRole.ARTISAN);
@@ -999,7 +1047,7 @@ function WorkSphereApp() {
                   {/* Switch back to consumer */}
                   {userProfile?.role !== UserRole.CONSUMER && (
                     <ProfileOption
-                      label={t("switchToConsumer") || "Switch to Consumer Profile"}
+                      label={t("switchToConsumer") || "Customer mode"}
                       onClick={handleSwitchToConsumer}
                     />
                   )}

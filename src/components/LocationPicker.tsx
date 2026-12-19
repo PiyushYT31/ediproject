@@ -102,7 +102,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
           {t('selectState')}
         </label>
         <button onClick={() => setUseGPS(true)} className="text-xs font-bold text-[#141414] underline">
-          Use GPS instead
+          Use GPS
         </button>
       </div>
       

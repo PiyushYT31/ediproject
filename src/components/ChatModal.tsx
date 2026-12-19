@@ -112,16 +112,14 @@ export default function ChatModal({
             {/* Header */}
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <img
-                  src={workerPhoto || `https://picsum.photos/seed/${workerId}/100`}
-                  alt={workerName}
-                  className="w-10 h-10 rounded-xl object-cover border border-slate-700 bg-slate-800"
-                />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white font-black text-sm border border-indigo-400/40 select-none">
+                  {workerName ? workerName.split(" ").map(n => n[0]).slice(0, 2).join("").toUpperCase() : "W"}
+                </div>
                 <div>
                   <h3 className="font-bold text-sm text-white">{workerName}</h3>
                   <span className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Online on WorkSphere
+                    Online now
                   </span>
                 </div>
               </div>
@@ -129,14 +127,14 @@ export default function ChatModal({
               <div className="flex items-center gap-1">
                 <button
                   onClick={handleWhatsApp}
-                  title="Open WhatsApp"
+                  title="WhatsApp"
                   className="p-2 hover:bg-slate-800 rounded-xl transition-colors text-emerald-400"
                 >
                   <MessageSquare className="w-5 h-5" />
                 </button>
                 <button
                   onClick={handleCall}
-                  title="Call Phone"
+                  title="Call now"
                   className="p-2 hover:bg-slate-800 rounded-xl transition-colors text-slate-300"
                 >
                   <Phone className="w-5 h-5" />
@@ -159,10 +157,10 @@ export default function ChatModal({
                   </div>
                   <div>
                     <p className="text-sm font-bold text-slate-800">
-                      Chat with {workerName}
+                      Message {workerName}
                     </p>
                     <p className="text-xs text-slate-500 mt-1 max-w-xs">
-                      Send a message to discuss your service needs, timing, or materials.
+                      Ask about rate or time.
                     </p>
                   </div>
                 </div>
@@ -203,7 +201,7 @@ export default function ChatModal({
             >
               <input
                 type="text"
-                placeholder={`Message ${workerName}...`}
+                placeholder="Type message..."
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 className="flex-1 px-4 py-3 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl text-sm transition-all focus:outline-none"

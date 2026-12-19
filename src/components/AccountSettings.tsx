@@ -206,8 +206,8 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           <ChevronLeft className="w-5 h-5" />
         </button>
         <div className="flex-1">
-          <h1 className="text-lg font-bold tracking-tight">Account Settings</h1>
-          <p className="text-xs text-[#141414]/40 font-medium">Edit your personal details</p>
+          <h1 className="text-lg font-bold tracking-tight">Account settings</h1>
+          <p className="text-xs text-[#141414]/40 font-medium">Update your info</p>
         </div>
         <button
           onClick={handleSave}
@@ -252,24 +252,24 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
               className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-bold"
             >
               <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
-              Profile updated successfully!
+              Details saved!
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* ── Personal Info ───────────────────────────── */}
         <section className="space-y-4">
-          <SectionLabel icon={<User className="w-4 h-4" />} title="Personal Information" />
+          <SectionLabel icon={<User className="w-4 h-4" />} title="My details" />
 
           {/* Name — READ ONLY */}
-          <FieldGroup label="Full Name" hint="Name cannot be changed">
+          <FieldGroup label="Your name" hint="Fixed">
             <div className="w-full px-4 py-4 bg-[#141414]/5 border border-[#141414]/5 rounded-xl font-bold text-sm text-[#141414]/50 cursor-not-allowed select-none">
               {userProfile?.displayName || auth.currentUser?.displayName || "—"}
             </div>
           </FieldGroup>
 
           {/* Email — READ ONLY */}
-          <FieldGroup label="Email Address" hint="Email cannot be changed">
+          <FieldGroup label="Email ID" hint="Fixed">
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/25" />
               <div className="w-full pl-11 pr-4 py-4 bg-[#141414]/5 border border-[#141414]/5 rounded-xl font-medium text-sm text-[#141414]/50 cursor-not-allowed">
@@ -279,12 +279,12 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           </FieldGroup>
 
           {/* Phone */}
-          <FieldGroup label="Phone Number">
+          <FieldGroup label="Mobile number">
             <div className="relative">
               <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/30" />
               <input
                 type="tel"
-                placeholder="10-digit mobile number"
+                placeholder="10-digit number"
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
                 className="w-full pl-11 pr-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
@@ -295,14 +295,14 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
 
         {/* ── Location ────────────────────────────────── */}
         <section className="space-y-4">
-          <SectionLabel icon={<MapPin className="w-4 h-4" />} title="Location" />
+          <SectionLabel icon={<MapPin className="w-4 h-4" />} title="Your area" />
 
           {/* OpenStreetMap */}
           <div className="bg-white rounded-2xl border border-[#141414]/10 overflow-hidden shadow-sm">
             {/* Map controls bar */}
             <div className="px-4 py-3 border-b border-[#141414]/5 flex items-center justify-between">
               <p className="text-xs font-bold text-[#141414]/50 uppercase tracking-widest">
-                Pick Location on Map
+                Pin on map
               </p>
               <button
                 onClick={handleDetectGPS}
@@ -314,7 +314,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
                 ) : (
                   <Navigation className="w-3.5 h-3.5" />
                 )}
-                {gpsLoading ? "Detecting…" : "Use GPS"}
+                {gpsLoading ? "Finding…" : "Use GPS"}
               </button>
             </div>
 
@@ -338,7 +338,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
 
             <div className="px-4 py-2.5 bg-[#141414]/3">
               <p className="text-[10px] font-medium text-[#141414]/40">
-                📍 Tap anywhere on the map to set your location, or use GPS to auto-detect.
+                📍 Tap map or use GPS.
               </p>
             </div>
           </div>
@@ -359,11 +359,11 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           </AnimatePresence>
 
           {/* Address text */}
-          <FieldGroup label="Street / Area Address">
+          <FieldGroup label="Your address">
             <div className="relative">
               <Home className="absolute left-4 top-4 w-4 h-4 text-[#141414]/30" />
               <textarea
-                placeholder="Enter your street address or area"
+                placeholder="House no, area"
                 value={form.address}
                 onChange={(e) => update("address", e.target.value)}
                 rows={2}
@@ -380,7 +380,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
                 onChange={handleStateChange}
                 className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
               >
-                <option value="">Select State</option>
+                <option value="">Pick state</option>
                 {INDIAN_STATES.map((s) => (
                   <option key={s.name} value={s.name}>
                     {s.name}
@@ -396,7 +396,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
                 disabled={!form.state}
                 className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm disabled:opacity-40"
               >
-                <option value="">Select City</option>
+                <option value="">Pick city</option>
                 {availableCities.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -424,9 +424,9 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
         {/* Demo Data / Seeding */}
         <section className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3">
           <div>
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">Developer / Demo Tools</h3>
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">Sample data</h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              Populate Firestore with sample verified workers, artisans, products, and hardware vendors.
+              Add sample workers and shops.
             </p>
           </div>
           <SeedDataButton />
@@ -445,7 +445,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           ) : (
             <Save className="w-5 h-5" />
           )}
-          {saving ? "Saving changes…" : saved ? "All changes saved!" : "Save Changes"}
+          {saving ? "Saving…" : saved ? "Saved!" : "Save changes"}
         </button>
       </div>
     </motion.div>

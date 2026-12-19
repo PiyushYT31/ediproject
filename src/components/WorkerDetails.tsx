@@ -18,6 +18,36 @@ interface WorkerDetailsProps {
   userProfileRole?: string;
 }
 
+function getTradeGradient(category?: string) {
+  switch (category?.toLowerCase()) {
+    case "plumber":
+      return "from-blue-600 to-cyan-600";
+    case "electrician":
+      return "from-amber-500 to-orange-600";
+    case "carpenter":
+      return "from-amber-700 to-amber-900";
+    case "mason":
+      return "from-slate-600 to-stone-700";
+    case "painter":
+      return "from-purple-600 to-pink-600";
+    case "welder":
+      return "from-red-600 to-slate-800";
+    case "gardener":
+      return "from-emerald-600 to-teal-700";
+    case "mechanic":
+      return "from-indigo-600 to-blue-700";
+    default:
+      return "from-indigo-600 to-violet-700";
+  }
+}
+
+function getInitials(name?: string): string {
+  if (!name) return "W";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export default function WorkerDetails({
   worker,
   onClose,
@@ -103,35 +133,42 @@ export default function WorkerDetails({
           transition={{ type: "spring", damping: 28, stiffness: 300 }}
           className="relative z-10 bg-slate-50 w-full max-w-lg rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col max-h-[92vh] border border-slate-200"
         >
-          {/* Cover Hero */}
-          <div className="relative h-48 sm:h-60 shrink-0 bg-slate-800">
-            <img
-              src={worker.photoURL || `https://picsum.photos/seed/${worker.uid}/600/400`}
-              alt={worker.displayName}
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+          {/* Header Card (No Profile Picture) */}
+          <div className="relative p-6 shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 bg-slate-900/60 hover:bg-slate-900/80 backdrop-blur-md rounded-full text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent text-white">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 bg-indigo-600/90 backdrop-blur-md rounded-full text-[10px] font-extrabold uppercase tracking-wider">
-                  {t(worker.category) || worker.category}
-                </span>
-                {worker.isAvailable !== false && (
-                  <span className="px-2.5 py-0.5 bg-emerald-500/90 backdrop-blur-md rounded-full text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    Available Now
-                  </span>
+            <div className="flex items-center gap-4">
+              <div
+                className={cn(
+                  "w-16 h-16 rounded-2xl bg-gradient-to-br flex items-center justify-center text-white font-black text-2xl shadow-md border border-white/20 shrink-0 select-none",
+                  getTradeGradient(worker.category)
                 )}
+              >
+                {getInitials(worker.displayName)}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                {worker.displayName}
-              </h2>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <span className="px-2.5 py-0.5 bg-indigo-500/30 border border-indigo-400/30 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">
+                    {t(worker.category) || worker.category}
+                  </span>
+                  {worker.isAvailable !== false && (
+                    <span className="px-2.5 py-0.5 bg-emerald-500/20 border border-emerald-400/30 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Free now
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white truncate">
+                  {worker.displayName}
+                </h2>
+                <p className="text-xs text-slate-300 font-medium truncate mt-0.5">
+                  {worker.profession || worker.category} expert
+                </p>
+              </div>
             </div>
           </div>
 
@@ -164,7 +201,7 @@ export default function WorkerDetails({
                 <div className="flex items-center justify-center gap-1 text-sm font-extrabold text-indigo-600">
                   ₹{worker.basePrice || worker.hourlyFee || 299}
                 </div>
-                <div className="text-[10px] font-bold uppercase text-slate-400 mt-0.5">Base Rate</div>
+                <div className="text-[10px] font-bold uppercase text-slate-400 mt-0.5">Base rate</div>
               </div>
             </div>
 
@@ -175,24 +212,24 @@ export default function WorkerDetails({
                 className="py-3 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 text-indigo-600" />
-                Chat with Worker
+                Chat now
               </button>
               <button
                 onClick={handleCall}
                 className="py-3 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-emerald-600" />
-                Direct Call / WhatsApp
+                Call / WhatsApp
               </button>
             </div>
 
             {/* Bio / About */}
             <div className="space-y-1.5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                {t("about") || "About Worker"}
+                {t("about") || "About"}
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200/80">
-                <TranslatedText text={worker.bio || worker.serviceDescription || "Experienced professional delivering quality service in local community."} lang={language} />
+                <TranslatedText text={worker.bio || worker.serviceDescription || "Skilled local worker."} lang={language} />
               </p>
             </div>
 
@@ -200,7 +237,7 @@ export default function WorkerDetails({
             {worker.skills && worker.skills.length > 0 && (
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Skills & Expertise
+                  Work skills
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {worker.skills.map((skill) => (
@@ -219,14 +256,14 @@ export default function WorkerDetails({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Customer Reviews ({reviews.length})
+                  Reviews ({reviews.length})
                 </h3>
                 {currentUser && !showReviewForm && (
                   <button
                     onClick={() => setShowReviewForm(true)}
                     className="text-xs font-bold text-indigo-600 hover:text-indigo-700 underline underline-offset-4 cursor-pointer"
                   >
-                    Write a Review
+                    Add review
                   </button>
                 )}
               </div>
@@ -262,7 +299,7 @@ export default function WorkerDetails({
                     </div>
                     <textarea
                       required
-                      placeholder="Share your experience working with this professional..."
+                      placeholder="How was the work?"
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
                       className="w-full p-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-indigo-500 text-xs focus:bg-white transition-all min-h-[80px] resize-none focus:outline-none"
@@ -280,7 +317,7 @@ export default function WorkerDetails({
                         type="submit"
                         className="flex-[2] py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs"
                       >
-                        {isSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Submit Review"}
+                        {isSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Send review"}
                       </button>
                     </div>
                   </motion.form>
@@ -290,7 +327,7 @@ export default function WorkerDetails({
               {/* Reviews list */}
               <div className="space-y-2">
                 {loadingReviews ? (
-                  <div className="text-center py-4 text-xs text-slate-400">Loading reviews...</div>
+                  <div className="text-center py-4 text-xs text-slate-400">Loading...</div>
                 ) : reviews.length > 0 ? (
                   reviews.map((r) => (
                     <div key={r.id} className="p-3 bg-white rounded-2xl border border-slate-200/70 space-y-1">
@@ -309,7 +346,7 @@ export default function WorkerDetails({
                   ))
                 ) : (
                   <div className="p-4 bg-white rounded-2xl border border-dashed border-slate-200 text-center text-xs text-slate-400">
-                    No reviews yet. Be the first to review!
+                    No reviews yet.
                   </div>
                 )}
               </div>
@@ -320,15 +357,15 @@ export default function WorkerDetails({
           <div className="p-4 bg-white border-t border-slate-200 shrink-0">
             {!currentUser ? (
               <div className="text-center py-3 text-xs font-bold text-slate-500 bg-slate-100 rounded-xl">
-                Please sign in to book service providers
+                Sign in to book
               </div>
             ) : isSelf ? (
               <div className="text-center py-3 text-xs font-bold text-indigo-700 bg-indigo-50 rounded-xl">
-                This is your own provider profile
+                Your own profile
               </div>
             ) : !canBook ? (
               <div className="text-center py-3 text-xs font-bold text-amber-800 bg-amber-50 rounded-xl">
-                Only consumer accounts can book services
+                Customers only can book
               </div>
             ) : (
               <button
@@ -336,7 +373,7 @@ export default function WorkerDetails({
                 className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                Book Now (from ₹{worker.basePrice || 299})
+                Book now (₹{worker.basePrice || 299})
               </button>
             )}
           </div>

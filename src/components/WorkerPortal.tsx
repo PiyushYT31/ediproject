@@ -92,7 +92,7 @@ export default function WorkerPortal() {
       <div className="py-20 text-center space-y-3">
         <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
         <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-          Loading Worker Portal...
+          Loading...
         </p>
       </div>
     );
@@ -102,9 +102,9 @@ export default function WorkerPortal() {
     return (
       <div className="p-8 text-center bg-white rounded-3xl border border-slate-200 space-y-3">
         <Briefcase className="w-10 h-10 text-slate-300 mx-auto" />
-        <h3 className="font-bold text-slate-800">Worker Profile Not Found</h3>
+        <h3 className="font-bold text-slate-800">Profile not found</h3>
         <p className="text-xs text-slate-500">
-          Please complete your worker registration wizard to activate your dashboard.
+          Complete worker setup first.
         </p>
       </div>
     );
@@ -115,17 +115,15 @@ export default function WorkerPortal() {
       {/* Top Banner with Online/Offline Switch */}
       <div className="bg-slate-900 rounded-3xl p-6 text-white shadow-xl flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <img
-            src={profile.photoURL || `https://picsum.photos/seed/${profile.uid}/120`}
-            alt={profile.displayName}
-            className="w-14 h-14 rounded-2xl object-cover border-2 border-slate-700 bg-slate-800"
-          />
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 border-2 border-indigo-400/40 flex items-center justify-center text-white font-black text-xl shadow-xs select-none">
+            {profile.displayName ? profile.displayName.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase() : "WP"}
+          </div>
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-white">
               {profile.displayName}
             </h2>
             <p className="text-xs text-indigo-400 font-semibold">
-              {profile.category} • {profile.location?.city || "Local Provider"}
+              {profile.category} • {profile.location?.city || "Local worker"}
             </p>
           </div>
         </div>
@@ -140,7 +138,7 @@ export default function WorkerPortal() {
           }`}
         >
           <Power className="w-4 h-4" />
-          {profile.isAvailable !== false ? "Available (Online)" : "Offline"}
+          {profile.isAvailable !== false ? "Online" : "Offline"}
         </button>
       </div>
 
@@ -162,7 +160,7 @@ export default function WorkerPortal() {
             {profile.totalJobs || 0}
           </div>
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            Completed Jobs
+            Jobs done
           </span>
         </div>
 
@@ -171,7 +169,7 @@ export default function WorkerPortal() {
             ₹{profile.hourlyFee || profile.basePrice || 299}
           </div>
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            Hourly Rate
+            Hourly rate
           </span>
         </div>
       </div>
@@ -179,10 +177,10 @@ export default function WorkerPortal() {
       {/* Edit Service Details Form */}
       <form onSubmit={handleSave} className="bg-white p-6 rounded-3xl border border-slate-200 space-y-5 shadow-xs">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="font-extrabold text-base text-slate-900">Service Settings</h3>
+          <h3 className="font-extrabold text-base text-slate-900">Work settings</h3>
           {savedSuccess && (
             <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle2 className="w-4 h-4" /> Saved Successfully!
+              <CheckCircle2 className="w-4 h-4" /> Saved!
             </span>
           )}
         </div>
@@ -190,7 +188,7 @@ export default function WorkerPortal() {
         {/* Primary Profession */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-            Primary Trade Category
+            Work type
           </label>
           <select
             value={profile.category}
@@ -208,7 +206,7 @@ export default function WorkerPortal() {
         {/* Pricing Rates */}
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Hourly Charge (₹)</label>
+            <label className="text-xs font-bold text-slate-700">Hourly rate (₹)</label>
             <input
               type="number"
               min="0"
@@ -224,7 +222,7 @@ export default function WorkerPortal() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Daily Charge (₹)</label>
+            <label className="text-xs font-bold text-slate-700">Daily rate (₹)</label>
             <input
               type="number"
               min="0"
@@ -238,7 +236,7 @@ export default function WorkerPortal() {
         {/* Working Hours */}
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Available From</label>
+            <label className="text-xs font-bold text-slate-700">Start time</label>
             <input
               type="time"
               value={profile.availableTiming?.from || "09:00"}
@@ -255,7 +253,7 @@ export default function WorkerPortal() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Available To</label>
+            <label className="text-xs font-bold text-slate-700">End time</label>
             <input
               type="time"
               value={profile.availableTiming?.to || "18:00"}
@@ -275,19 +273,19 @@ export default function WorkerPortal() {
 
         {/* WhatsApp Phone */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700">WhatsApp / Call Number</label>
+          <label className="text-xs font-bold text-slate-700">Mobile number</label>
           <input
             type="tel"
             value={profile.whatsappNumber || ""}
             onChange={(e) => setProfile({ ...profile, whatsappNumber: e.target.value })}
-            placeholder="10-digit mobile number"
+            placeholder="10-digit number"
             className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-indigo-500"
           />
         </div>
 
         {/* Bio / Description */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700">Profile Bio & Experience</label>
+          <label className="text-xs font-bold text-slate-700">About your work</label>
           <textarea
             rows={3}
             value={profile.bio || profile.serviceDescription || ""}
@@ -310,11 +308,11 @@ export default function WorkerPortal() {
         >
           {saving ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" /> Saving Changes...
+              <Loader2 className="w-4 h-4 animate-spin" /> Saving...
             </>
           ) : (
             <>
-              <Save className="w-4 h-4" /> Save Profile Settings
+              <Save className="w-4 h-4" /> Save settings
             </>
           )}
         </button>

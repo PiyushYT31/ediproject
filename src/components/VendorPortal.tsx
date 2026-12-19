@@ -37,7 +37,7 @@ export default function VendorPortal() {
   );
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm(t('confirmDelete') || "Are you sure you want to delete this inventory item?")) return;
+    if (!window.confirm(t('confirmDelete') || "Delete this item?")) return;
     try {
       await deleteDoc(doc(db, "inventory", id));
     } catch (err) {
@@ -52,17 +52,17 @@ export default function VendorPortal() {
         <div>
           <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <Store className="w-5 h-5 text-indigo-600" />
-            {t('inventory') || "Shop Inventory"}
+            {t('inventory') || "Shop stock"}
           </h2>
           <p className="text-xs text-slate-500 font-medium mt-0.5">
-            Manage raw materials & hardware supplies available for workers & clients
+            Manage shop items
           </p>
         </div>
         <button 
           onClick={() => setIsAdding(true)}
           className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> Add Item
+          <Plus className="w-4 h-4" /> Add item
         </button>
       </div>
 
@@ -71,7 +71,7 @@ export default function VendorPortal() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" />
         <input
           type="text"
-          placeholder={t('searchInventory') || "Search materials by name or category..."}
+          placeholder={t('searchInventory') || "Search items..."}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200/90 rounded-2xl focus:outline-none focus:border-indigo-500 text-xs font-medium transition-all shadow-xs"
@@ -128,8 +128,8 @@ export default function VendorPortal() {
         ) : (
           <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
             <Package className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-sm font-bold text-slate-700">{t('noInventory') || "No items in inventory"}</p>
-            <p className="text-xs text-slate-400">Click '+ Add Item' above to list hardware materials in your store.</p>
+            <p className="text-sm font-bold text-slate-700">{t('noInventory') || "No items yet"}</p>
+            <p className="text-xs text-slate-400">Tap '+ Add item' to add.</p>
           </div>
         )}
       </div>
@@ -203,7 +203,7 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
       >
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
-            {item ? t('editItem') || "Edit Inventory Item" : t('addItem') || "Add New Material"}
+            {item ? t('editItem') || "Edit item" : t('addItem') || "Add item"}
           </h2>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-xl text-slate-400 hover:text-slate-700 transition-colors cursor-pointer">
             <X className="w-5 h-5" />
@@ -213,12 +213,12 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-              {t('itemName') || "Item / Material Name"}
+              {t('itemName') || "Item name"}
             </label>
             <input
               required
               type="text"
-              placeholder="e.g. PVC Pipe 1 inch, 10A Switch..."
+              placeholder="e.g. PVC Pipe 1 inch"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
@@ -228,7 +228,7 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                {t('price') || "Unit Price (₹)"}
+                {t('price') || "Price (₹)"}
               </label>
               <input
                 required
@@ -241,12 +241,12 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                {t('unit') || "Unit (e.g. kg, m, pc)"}
+                {t('unit') || "Unit"}
               </label>
               <input
                 required
                 type="text"
-                placeholder="piece / meter"
+                placeholder="piece / kg"
                 value={formData.unit}
                 onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
@@ -256,7 +256,7 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-              {t('category') || "Material Category"}
+              {t('category') || "Category"}
             </label>
             <select
               value={formData.category}
@@ -276,7 +276,7 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
             type="submit"
             className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (item ? t('updateItem') || "Save Changes" : t('addItem') || "Add to Inventory")}
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (item ? t('updateItem') || "Save item" : t('addItem') || "Add item")}
           </button>
         </form>
       </motion.div>

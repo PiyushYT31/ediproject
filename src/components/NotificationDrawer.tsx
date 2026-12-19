@@ -42,9 +42,9 @@ export default function NotificationDrawer({
                   <Bell className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-800">Notifications</h3>
+                  <h3 className="text-sm font-bold text-slate-800">Updates</h3>
                   <p className="text-[11px] text-slate-400 font-medium">
-                    {unreadCount > 0 ? `${unreadCount} unread updates` : "All caught up"}
+                    {unreadCount > 0 ? `${unreadCount} new` : "No new updates"}
                   </p>
                 </div>
               </div>
@@ -52,7 +52,7 @@ export default function NotificationDrawer({
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllNotificationsAsRead}
-                    title="Mark all as read"
+                    title="Read all"
                     className="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg hover:bg-white transition-colors"
                   >
                     <CheckCheck className="w-4 h-4" />
@@ -61,7 +61,7 @@ export default function NotificationDrawer({
                 {notifications.length > 0 && (
                   <button
                     onClick={clearNotifications}
-                    title="Clear all"
+                    title="Clear"
                     className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -84,9 +84,9 @@ export default function NotificationDrawer({
                     <Sparkles className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-700">No new notifications</p>
+                    <p className="text-sm font-semibold text-slate-700">No updates yet</p>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Job updates, orders, and messages will appear here.
+                      Job updates show here.
                     </p>
                   </div>
                 </div>

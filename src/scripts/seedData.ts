@@ -32,7 +32,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9876543210", reviewsCount: 289,
     profileSetupComplete: true, createdAt: daysAgo(200), role: UserRole.WORKER, phoneNumber: "9876543210",
-    photoURL: "https://i.pravatar.cc/150?img=11",
+    photoURL: "",
   },
   {
     id: "seed_worker_002",
@@ -53,7 +53,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9823456780", reviewsCount: 221,
     profileSetupComplete: true, createdAt: daysAgo(150), role: UserRole.WORKER, phoneNumber: "9823456780",
-    photoURL: "https://i.pravatar.cc/150?img=12",
+    photoURL: "",
   },
   {
     id: "seed_worker_003",
@@ -74,7 +74,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9900123456", reviewsCount: 398,
     profileSetupComplete: true, createdAt: daysAgo(300), role: UserRole.WORKER, phoneNumber: "9900123456",
-    photoURL: "https://i.pravatar.cc/150?img=13",
+    photoURL: "",
   },
   {
     id: "seed_worker_004",
@@ -95,7 +95,7 @@ export const WORKER_SEED = [
     isOnline: false, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9712345678", reviewsCount: 162,
     profileSetupComplete: true, createdAt: daysAgo(180), role: UserRole.WORKER, phoneNumber: "9712345678",
-    photoURL: "https://i.pravatar.cc/150?img=14",
+    photoURL: "",
   },
   {
     id: "seed_worker_005",
@@ -116,7 +116,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9444123456", reviewsCount: 178,
     profileSetupComplete: true, createdAt: daysAgo(120), role: UserRole.WORKER, phoneNumber: "9444123456",
-    photoURL: "https://i.pravatar.cc/150?img=15",
+    photoURL: "",
   },
   {
     id: "seed_worker_006",
@@ -137,7 +137,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: false,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9495123456", reviewsCount: 129,
     profileSetupComplete: true, createdAt: daysAgo(90), role: UserRole.WORKER, phoneNumber: "9495123456",
-    photoURL: "https://i.pravatar.cc/150?img=47",
+    photoURL: "",
   },
   {
     id: "seed_worker_007",
@@ -158,7 +158,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9866543210", reviewsCount: 244,
     profileSetupComplete: true, createdAt: daysAgo(250), role: UserRole.WORKER, phoneNumber: "9866543210",
-    photoURL: "https://i.pravatar.cc/150?img=16",
+    photoURL: "",
   },
   {
     id: "seed_worker_008",
@@ -179,7 +179,7 @@ export const WORKER_SEED = [
     isOnline: false, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9831234567", reviewsCount: 310,
     profileSetupComplete: true, createdAt: daysAgo(365), role: UserRole.WORKER, phoneNumber: "9831234567",
-    photoURL: "https://i.pravatar.cc/150?img=17",
+    photoURL: "",
   },
   {
     id: "seed_worker_009",
@@ -200,7 +200,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9811234567", reviewsCount: 387,
     profileSetupComplete: true, createdAt: daysAgo(400), role: UserRole.WORKER, phoneNumber: "9811234567",
-    photoURL: "https://i.pravatar.cc/150?img=18",
+    photoURL: "",
   },
   {
     id: "seed_worker_010",
@@ -221,7 +221,7 @@ export const WORKER_SEED = [
     isOnline: true, isAvailable: true, aadhaarVerified: true,
     portfolioUrls: [], videoUrls: [], whatsappNumber: "9414123456", reviewsCount: 138,
     profileSetupComplete: true, createdAt: daysAgo(100), role: UserRole.WORKER, phoneNumber: "9414123456",
-    photoURL: "https://i.pravatar.cc/150?img=19",
+    photoURL: "",
   },
 ];
 

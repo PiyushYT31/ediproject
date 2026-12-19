@@ -52,7 +52,7 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
     setError('');
 
     if (!navigator.geolocation) {
-      setError("Geolocation is not supported by your browser");
+      setError("GPS not supported");
       setLoading(false);
       return;
     }
@@ -73,7 +73,7 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
         });
       },
       (err) => {
-        setError("Could not get your location. Please ensure location permissions are granted.");
+        setError("Turn on GPS permission.");
         setLoading(false);
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -116,13 +116,13 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
           ) : (
             <Navigation className="w-5 h-5" />
           )}
-          Detect Current Location
+          Use current GPS
         </button>
         <button
           onClick={onFallback}
           className="w-full sm:w-auto px-6 py-4 border border-[#141414]/10 rounded-xl font-bold text-[#141414]/60 hover:text-[#141414] hover:border-[#141414]/30 transition-all text-sm"
         >
-          Enter Manually
+          Pick city
         </button>
       </div>
 

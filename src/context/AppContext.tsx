@@ -2,7 +2,15 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { collection, query, where, onSnapshot, or } from "firebase/firestore";
 import { db } from "../firebase";
-import { JobRequest, JobStatus } from "../types";
+import {
+  JobRequest,
+  JobStatus,
+  Product,
+  ServiceCartItem,
+  ServiceItem,
+  ServiceVariant,
+  ShopCartItem,
+} from "../types";
 
 export interface AppNotification {
   id: string;
@@ -23,6 +31,23 @@ interface AppContextType {
   markNotificationAsRead: (id: string) => void;
   markAllNotificationsAsRead: () => void;
   clearNotifications: () => void;
+  serviceCart: ServiceCartItem[];
+  shopCart: ShopCartItem[];
+  isCartOpen: boolean;
+  setIsCartOpen: (open: boolean) => void;
+  addServiceToCart: (
+    service: ServiceItem,
+    variant: ServiceVariant,
+    partOption?: "own" | "shop"
+  ) => void;
+  updateServiceQty: (cartItemId: string, delta: number) => void;
+  addShopPartToCart: (product: Product) => void;
+  updateShopPartQty: (productId: string, delta: number) => void;
+  clearCart: () => void;
+  serviceTotal: number;
+  shopTotal: number;
+  combinedTotal: number;
+  totalCartCount: number;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -41,6 +66,138 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+
+  const [serviceCart, setServiceCart] = useState<ServiceCartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem("worksphere_service_cart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [shopCart, setShopCart] = useState<ShopCartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem("worksphere_shop_cart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const persistServiceCart = (next: ServiceCartItem[]) => {
+    try {
+      localStorage.setItem("worksphere_service_cart", JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const persistShopCart = (next: ShopCartItem[]) => {
+    try {
+      localStorage.setItem("worksphere_shop_cart", JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const addServiceToCart = (
+    service: ServiceItem,
+    variant: ServiceVariant,
+    partOption?: "own" | "shop"
+  ) => {
+    const itemId = `${service.id}_${variant.id}`;
+    setServiceCart((prev) => {
+      const existing = prev.find((i) => i.id === itemId);
+      const next = existing
+        ? prev.map((i) =>
+            i.id === itemId
+              ? { ...i, quantity: i.quantity + 1, partOption: partOption || i.partOption }
+              : i
+          )
+        : [
+            ...prev,
+            {
+              id: itemId,
+              serviceId: service.id,
+              category: service.category,
+              subCategory: service.subCategory,
+              serviceType: service.serviceType,
+              title: service.title,
+              variantId: variant.id,
+              variantName: variant.name,
+              price: variant.price,
+              duration: variant.duration || service.duration,
+              quantity: 1,
+              partOption,
+            },
+          ];
+      persistServiceCart(next);
+      return next;
+    });
+  };
+
+  const updateServiceQty = (cartItemId: string, delta: number) => {
+    setServiceCart((prev) => {
+      const next = prev
+        .map((i) => (i.id === cartItemId ? { ...i, quantity: i.quantity + delta } : i))
+        .filter((i) => i.quantity > 0);
+      persistServiceCart(next);
+      return next;
+    });
+  };
+
+  const addShopPartToCart = (product: Product) => {
+    setShopCart((prev) => {
+      const existing = prev.find((i) => i.productId === product.id);
+      const next = existing
+        ? prev.map((i) =>
+            i.productId === product.id ? { ...i, quantity: i.quantity + 1 } : i
+          )
+        : [
+            ...prev,
+            {
+              id: product.id,
+              productId: product.id,
+              artisanId: product.artisanId,
+              title: product.title,
+              shopName: product.shopName,
+              price: product.price,
+              imageUrl: product.imageUrl,
+              partTag: product.partTag,
+              quantity: 1,
+            },
+          ];
+      persistShopCart(next);
+      return next;
+    });
+  };
+
+  const updateShopPartQty = (productId: string, delta: number) => {
+    setShopCart((prev) => {
+      const next = prev
+        .map((i) => (i.productId === productId ? { ...i, quantity: i.quantity + delta } : i))
+        .filter((i) => i.quantity > 0);
+      persistShopCart(next);
+      return next;
+    });
+  };
+
+  const clearCart = () => {
+    setServiceCart([]);
+    setShopCart([]);
+    persistServiceCart([]);
+    persistShopCart([]);
+  };
+
+  const serviceTotal = serviceCart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const shopTotal = shopCart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const combinedTotal = serviceTotal + shopTotal;
+  const totalCartCount =
+    serviceCart.reduce((sum, i) => sum + i.quantity, 0) +
+    shopCart.reduce((sum, i) => sum + i.quantity, 0);
 
   // Sync favorites
   const toggleFavorite = (id: string) => {
@@ -71,21 +228,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       snapshot.docs.forEach((doc) => {
         const job = doc.data() as JobRequest;
-        let title = "Job Update";
+        let title = "Job update";
         let message = "";
 
         if (job.status === JobStatus.ACCEPTED) {
-          title = "Job Accepted! ✅";
-          message = `Worker accepted booking for ${job.category}.`;
+          title = "Job accepted! ✅";
+          message = `${job.category} worker accepted.`;
         } else if (job.status === JobStatus.IN_PROGRESS) {
-          title = "Work in Progress 🔨";
-          message = `Your ${job.category} service is underway.`;
+          title = "Work started 🔨";
+          message = `${job.category} work ongoing.`;
         } else if (job.status === JobStatus.COMPLETED) {
-          title = "Job Completed 🎉";
-          message = `${job.category} job is marked as complete.`;
+          title = "Job done 🎉";
+          message = `${job.category} job done.`;
         } else if (job.status === JobStatus.PENDING) {
-          title = "New Booking Request 📋";
-          message = `Request placed for ${job.category}.`;
+          title = "New job request 📋";
+          message = `Booked ${job.category}.`;
         }
 
         if (message) {
@@ -136,6 +293,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         markNotificationAsRead,
         markAllNotificationsAsRead,
         clearNotifications,
+        serviceCart,
+        shopCart,
+        isCartOpen,
+        setIsCartOpen,
+        addServiceToCart,
+        updateServiceQty,
+        addShopPartToCart,
+        updateShopPartQty,
+        clearCart,
+        serviceTotal,
+        shopTotal,
+        combinedTotal,
+        totalCartCount,
       }}
     >
       {children}

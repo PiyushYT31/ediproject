@@ -55,15 +55,15 @@ export default function ArtisanPortal() {
       {/* Analytics Summary */}
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Sales</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total sales</span>
           <p className="text-xl font-black text-emerald-600 mt-1">₹{totalSales}</p>
         </div>
         <div className="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Orders</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Orders</span>
           <p className="text-xl font-black text-indigo-600 mt-1">{orders.length}</p>
         </div>
         <div className="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Listings</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Craft items</span>
           <p className="text-xl font-black text-slate-900 mt-1">{products.length}</p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export default function ArtisanPortal() {
             activeTab === 'products' ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500 hover:text-slate-900'
           }`}
         >
-          My Craft Listings ({products.length})
+          My crafts ({products.length})
         </button>
         <button 
           onClick={() => setActiveTab('orders')}
@@ -84,7 +84,7 @@ export default function ArtisanPortal() {
             activeTab === 'orders' ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500 hover:text-slate-900'
           }`}
         >
-          Customer Orders ({orders.length})
+          Orders ({orders.length})
         </button>
       </div>
 
@@ -92,12 +92,12 @@ export default function ArtisanPortal() {
       {activeTab === 'products' ? (
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
-            <h3 className="text-base font-extrabold text-slate-900">Craft Catalog</h3>
+            <h3 className="text-base font-extrabold text-slate-900">Your crafts</h3>
             <button 
               onClick={() => setIsAdding(true)}
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
             >
-              <Plus className="w-4 h-4" /> Add Craft Item
+              <Plus className="w-4 h-4" /> Add craft
             </button>
           </div>
 
@@ -108,8 +108,8 @@ export default function ArtisanPortal() {
             {products.length === 0 && !productsLoading && (
               <div className="col-span-2 py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
                 <Package className="w-10 h-10 text-slate-300 mx-auto" />
-                <p className="text-sm font-bold text-slate-700">No craft listings yet</p>
-                <p className="text-xs text-slate-400">Click '+ Add Craft Item' to list your handmade products.</p>
+                <p className="text-sm font-bold text-slate-700">No crafts yet</p>
+                <p className="text-xs text-slate-400">Tap '+ Add craft' to list.</p>
               </div>
             )}
           </div>
@@ -117,7 +117,7 @@ export default function ArtisanPortal() {
       ) : (
         /* Orders Tab */
         <div className="space-y-3">
-          <h3 className="text-base font-extrabold text-slate-900 px-1">Customer Orders</h3>
+          <h3 className="text-base font-extrabold text-slate-900 px-1">Orders</h3>
           <div className="space-y-3">
             {orders.map((order) => (
               <OrderListItem key={order.id} order={order} />
@@ -125,8 +125,8 @@ export default function ArtisanPortal() {
             {orders.length === 0 && !ordersLoading && (
               <div className="py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
                 <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto" />
-                <p className="text-sm font-bold text-slate-700">No orders received yet</p>
-                <p className="text-xs text-slate-400">When customers order your craft pieces, they will show up here.</p>
+                <p className="text-sm font-bold text-slate-700">No orders yet</p>
+                <p className="text-xs text-slate-400">New orders show here.</p>
               </div>
             )}
           </div>
@@ -141,7 +141,7 @@ export default function ArtisanPortal() {
 
 function ProductCard({ product }: { key?: string | number; product: Product }) {
   const handleDelete = async () => {
-    if (window.confirm('Delete this product from your craft store?')) {
+    if (window.confirm('Delete this craft?')) {
       await deleteDoc(doc(db, "products", product.id));
     }
   };
@@ -239,7 +239,7 @@ function OrderListItem({ order }: { key?: string | number; order: Order }) {
             onClick={() => handleUpdateStatus(OrderStatus.CONFIRMED)}
             className="px-3.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer"
           >
-            Confirm Order
+            Accept order
           </button>
         )}
         {order.status === OrderStatus.CONFIRMED && (
@@ -248,7 +248,7 @@ function OrderListItem({ order }: { key?: string | number; order: Order }) {
             onClick={() => handleUpdateStatus(OrderStatus.SHIPPED)}
             className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1 cursor-pointer"
           >
-            <Truck className="w-3.5 h-3.5" /> Mark Shipped
+            <Truck className="w-3.5 h-3.5" /> Sent out
           </button>
         )}
         {order.status === OrderStatus.SHIPPED && (
@@ -257,7 +257,7 @@ function OrderListItem({ order }: { key?: string | number; order: Order }) {
             onClick={() => handleUpdateStatus(OrderStatus.DELIVERED)}
             className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1 cursor-pointer"
           >
-            <CheckCircle2 className="w-3.5 h-3.5" /> Mark Delivered
+            <CheckCircle2 className="w-3.5 h-3.5" /> Delivered
           </button>
         )}
       </div>
@@ -332,7 +332,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
         className="relative z-10 bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl p-6 border border-slate-100"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">Add Handcrafted Item</h2>
+          <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">Add craft</h2>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-xl text-slate-400">
             <X className="w-5 h-5" />
           </button>
@@ -340,13 +340,13 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Craft Name</label>
+            <label className="text-xs font-bold text-slate-700">Craft name</label>
             <input
               required
               value={formData.title}
               onChange={e => setFormData({ ...formData, title: e.target.value })}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none"
-              placeholder="e.g. Clay Hand-painted Vase, Kashmiri Shawl..."
+              placeholder="e.g. Clay pot, Shawl"
             />
           </div>
 
@@ -364,7 +364,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">Stock Count</label>
+              <label className="text-xs font-bold text-slate-700">Stock left</label>
               <input
                 required
                 type="number"
@@ -378,7 +378,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Craft Category</label>
+            <label className="text-xs font-bold text-slate-700">Category</label>
             <select
               value={formData.category}
               onChange={e => setFormData({ ...formData, category: e.target.value })}
@@ -394,7 +394,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
 
           {/* Photo Upload */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">Craft Photo</label>
+            <label className="text-xs font-bold text-slate-700">Photo</label>
             <div
               onClick={() => fileInputRef.current?.click()}
               className="w-full h-32 border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-2xl flex flex-col items-center justify-center gap-1.5 cursor-pointer relative overflow-hidden bg-slate-50 transition-colors"
@@ -404,7 +404,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
               ) : (
                 <>
                   <Upload className="w-6 h-6 text-slate-400" />
-                  <p className="text-xs font-bold text-slate-600">Click to upload product image</p>
+                  <p className="text-xs font-bold text-slate-600">Add craft photo</p>
                   <p className="text-[10px] text-slate-400">JPG, PNG, WEBP</p>
                 </>
               )}
@@ -428,7 +428,7 @@ function AddProductModal({ onClose }: { onClose: () => void }) {
             disabled={uploadingImage}
             className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
           >
-            {uploadingImage ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</> : "Publish Craft Listing"}
+            {uploadingImage ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</> : "Publish craft"}
           </button>
         </form>
       </motion.div>

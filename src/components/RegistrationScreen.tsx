@@ -63,15 +63,15 @@ export default function RegistrationScreen({ onComplete }: Props) {
 
   const validate = (): string | null => {
     if (!isLogin) {
-      if (!formData.fullName.trim()) return t('errorNameRequired') || "Name is required";
-      if (!formData.email.trim()) return t('errorEmailRequired') || "Email is required";
-      if (!formData.phone.trim()) return t('errorPhoneRequired') || "Phone number is required";
-      if (formData.phone.length < 10) return t('errorPhoneInvalid') || "Enter a valid 10-digit phone number";
-      if (formData.password.length < 6) return t('errorPasswordShort') || "Password must be at least 6 characters";
-      if (formData.password !== formData.confirmPassword) return t('errorPasswordMismatch') || "Passwords do not match";
+      if (!formData.fullName.trim()) return t('errorNameRequired') || "Enter name";
+      if (!formData.email.trim()) return t('errorEmailRequired') || "Enter email";
+      if (!formData.phone.trim()) return t('errorPhoneRequired') || "Enter mobile number";
+      if (formData.phone.length < 10) return t('errorPhoneInvalid') || "Enter 10-digit number";
+      if (formData.password.length < 6) return t('errorPasswordShort') || "Min 6 letters";
+      if (formData.password !== formData.confirmPassword) return t('errorPasswordMismatch') || "Passwords don't match";
     } else {
-      if (!formData.email.trim()) return t('errorEmailRequired') || "Email is required";
-      if (!formData.password.trim()) return t('errorPasswordRequired') || "Password is required";
+      if (!formData.email.trim()) return t('errorEmailRequired') || "Enter email";
+      if (!formData.password.trim()) return t('errorPasswordRequired') || "Enter password";
     }
     return null;
   };
@@ -238,7 +238,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
               Work<span className="text-indigo-600">Sphere</span> India
             </h1>
             <p className="text-slate-500 font-medium text-xs sm:text-sm">
-              {isLogin ? "Sign in to access your dashboard" : "Join the decentralized hyperlocal marketplace"}
+              {isLogin ? "Sign in now" : "Find work or book help"}
             </p>
           </div>
 
@@ -261,7 +261,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
           {!isLogin && (
             <div className="space-y-3">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block px-1">
-                Select Account Type
+                Choose account type
               </label>
               
               <div className="grid grid-cols-2 gap-3">
@@ -284,7 +284,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900">Customer</h4>
                   <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                    Hire labor, buy local crafts, shop supplies
+                    Book workers & shop
                   </p>
                   {accountType === "customer" && (
                     <CheckCircle2 className="w-4 h-4 text-indigo-600 absolute top-3 right-3" />
@@ -308,9 +308,9 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   )}>
                     <Briefcase className="w-5 h-5" />
                   </div>
-                  <h4 className="font-extrabold text-sm text-slate-900">Provider</h4>
+                  <h4 className="font-extrabold text-sm text-slate-900">Worker / Shop</h4>
                   <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                    Offer services, crafts, or hardware supplies
+                    Offer work or sell
                   </p>
                   {accountType === "provider" && (
                     <CheckCircle2 className="w-4 h-4 text-indigo-600 absolute top-3 right-3" />
@@ -328,7 +328,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                     className="p-4 bg-indigo-50/60 rounded-2xl border border-indigo-100 space-y-3"
                   >
                     <span className="text-xs font-bold text-indigo-950 block">
-                      Choose Your Provider Category:
+                      What do you do?
                     </span>
                     <div className="grid grid-cols-3 gap-2">
                       {/* Daily Wage Worker */}
@@ -343,7 +343,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                         )}
                       >
                         <Wrench className="w-4 h-4" />
-                        <span>Daily Worker</span>
+                        <span>Daily worker</span>
                       </button>
 
                       {/* Artisan */}
@@ -387,7 +387,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
             {!isLogin && (
               <>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600">Full Name</label>
+                  <label className="text-xs font-bold text-slate-600">Your name</label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -401,12 +401,12 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600">Mobile Phone Number</label>
+                  <label className="text-xs font-bold text-slate-600">Mobile number</label>
                   <div className="relative">
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
                       type="tel"
-                      placeholder="10-digit mobile number"
+                      placeholder="10-digit number"
                       value={formData.phone}
                       onChange={(e) => updateField("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
                       className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
@@ -417,7 +417,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
             )}
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-600">Email Address</label>
+              <label className="text-xs font-bold text-slate-600">Email ID</label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
@@ -436,7 +436,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder={isLogin ? "Your password" : "Min. 6 characters"}
+                  placeholder={isLogin ? "Password" : "Min 6 letters"}
                   value={formData.password}
                   onChange={(e) => updateField("password", e.target.value)}
                   className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
@@ -453,12 +453,12 @@ export default function RegistrationScreen({ onComplete }: Props) {
 
             {!isLogin && (
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-600">Confirm Password</label>
+                <label className="text-xs font-bold text-slate-600">Re-enter password</label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
                     type={showPassword ? "text" : "password"}
-                    placeholder="Re-type password"
+                    placeholder="Type again"
                     value={formData.confirmPassword}
                     onChange={(e) => updateField("confirmPassword", e.target.value)}
                     className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
@@ -477,7 +477,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  {isLogin ? "Sign In to Account" : "Create Account & Continue"}
+                  {isLogin ? "Sign in" : "Create account"}
                   <ChevronRight className="w-4 h-4" />
                 </>
               )}
@@ -497,7 +497,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                 </svg>
-                Continue with Google
+                Google sign in
               </button>
 
               <button
@@ -506,7 +506,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 disabled={loading}
                 className="text-center text-xs font-semibold text-slate-400 hover:text-slate-600 py-1 transition-colors cursor-pointer"
               >
-                Browse as Guest (Buyer View)
+                Guest login
               </button>
             </div>
           </div>
@@ -521,8 +521,8 @@ export default function RegistrationScreen({ onComplete }: Props) {
               className="text-xs font-bold text-indigo-600 hover:text-indigo-700 underline underline-offset-4 cursor-pointer"
             >
               {isLogin
-                ? "Don't have an account? Sign up"
-                : "Already have an account? Sign in"}
+                ? "New user? Sign up"
+                : "Have account? Sign in"}
             </button>
           </div>
         </motion.div>

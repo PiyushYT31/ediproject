@@ -137,8 +137,8 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
       >
         <div className="bg-white px-8 py-6 flex items-center justify-between border-b border-[#141414]/10 shrink-0">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Become an Artisan</h2>
-            <p className="text-[#141414]/50 font-medium text-sm mt-1">Set up your catalog profile</p>
+            <h2 className="text-2xl font-bold tracking-tight">Sell local crafts</h2>
+            <p className="text-[#141414]/50 font-medium text-sm mt-1">Fill your craft details</p>
           </div>
           <button onClick={onClose} className="p-2 bg-[#141414]/5 hover:bg-[#141414]/10 rounded-full transition-colors">
             <X className="w-5 h-5" />
@@ -170,23 +170,23 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
                 currentPhotoURL={profilePhotoURL || auth.currentUser?.photoURL || undefined}
                 onUpload={setProfilePhotoURL}
                 size="md"
-                label="Profile Photo"
+                label="Your photo"
               />
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Craft Category</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Craft type</label>
                 <select
                   value={formData.craftCategory}
                   onChange={(e) => setFormData({ ...formData, craftCategory: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
                 >
-                  <option value="">Select your main craft</option>
+                  <option value="">Pick your craft</option>
                   {ARTISAN_CRAFT_CATEGORIES.map(cat => <option key={cat} value={cat}>{t(cat.toLowerCase()) || cat}</option>)}
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Years of Experience</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Years making crafts</label>
                 <input
                   type="number"
                   min="0"
@@ -197,9 +197,9 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Artisan Biography</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">About your craft</label>
                 <textarea
-                  placeholder="Tell customers about your journey and craft..."
+                  placeholder="Write about your craft..."
                   value={formData.artisanBio}
                   onChange={(e) => setFormData({ ...formData, artisanBio: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[120px] resize-none"
@@ -211,9 +211,9 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
           {step === 2 && (
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">What do you make?</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Items you make</label>
                 <textarea
-                  placeholder="E.g. Hand-painted ceramic vases, custom wooden tables..."
+                  placeholder="e.g. Clay pots, wooden boxes"
                   value={formData.handmadeProducts}
                   onChange={(e) => setFormData({ ...formData, handmadeProducts: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[100px] resize-none"
@@ -221,10 +221,10 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Materials Used (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Materials used (Optional)</label>
                 <input
                   type="text"
-                  placeholder="E.g. Teak wood, Terracotta clay"
+                  placeholder="e.g. Clay, teak wood"
                   value={formData.materialUsed}
                   onChange={(e) => setFormData({ ...formData, materialUsed: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
@@ -233,7 +233,7 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Production Time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Making time</label>
                   <input
                     type="text"
                     placeholder="e.g. 3-5 days"
@@ -243,7 +243,7 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Custom Orders</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Custom orders</label>
                   <div className="flex items-center h-[54px] px-4 bg-white border border-[#141414]/10 rounded-xl">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input 
@@ -252,7 +252,7 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
                         onChange={(e) => setFormData({ ...formData, customOrdersAvailable: e.target.checked })}
                         className="w-5 h-5 accent-[#141414]"
                       />
-                      <span className="text-sm font-bold">Available</span>
+                      <span className="text-sm font-bold">Yes</span>
                     </label>
                   </div>
                 </div>
@@ -286,9 +286,9 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Workshop Address</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Workshop address</label>
                 <textarea
-                  placeholder="Where do you work?"
+                  placeholder="Where is your workshop?"
                   value={formData.workshopAddress}
                   onChange={(e) => setFormData({ ...formData, workshopAddress: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[80px] resize-none"
@@ -296,10 +296,10 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Workshop Image URL (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Workshop photo link (Optional)</label>
                 <input
                   type="url"
-                  placeholder="https://example.com/workshop.jpg"
+                  placeholder="Photo link"
                   value={formData.workshopPhotoUrl}
                   onChange={(e) => setFormData({ ...formData, workshopPhotoUrl: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
@@ -318,8 +318,8 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
                 <CheckCircle2 className="w-12 h-12" />
               </motion.div>
               <div className="space-y-2">
-                <h3 className="text-3xl font-bold">Store Published!</h3>
-                <p className="text-[#141414]/60 font-medium">You can now add your handmade products to the catalog.</p>
+                <h3 className="text-3xl font-bold">Store is live!</h3>
+                <p className="text-[#141414]/60 font-medium">Add your craft items now.</p>
               </div>
             </div>
           )}
@@ -343,7 +343,7 @@ export default function ArtisanProfileSetup({ onClose, onSuccess }: Props) {
               {loading ? (
                 <Loader2 className="w-6 h-6 animate-spin" />
               ) : step === totalSteps ? (
-                <>Publish Store <Check className="w-5 h-5" /></>
+                <>Publish store <Check className="w-5 h-5" /></>
               ) : (
                 <>Next <ChevronRight className="w-5 h-5" /></>
               )}

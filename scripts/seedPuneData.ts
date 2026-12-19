@@ -408,7 +408,7 @@ async function runSeed() {
       email: faker.internet.email({ firstName, lastName }).toLowerCase(),
       phoneNumber: `+9197${faker.string.numeric(8)}`,
       whatsappNumber: `97${faker.string.numeric(8)}`,
-      photoURL: `https://i.pravatar.cc/150?img=${(i % 70) + 10}`,
+      photoURL: "",
       role: "worker",
       accountType: "provider",
       subRole: "worker",

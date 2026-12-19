@@ -84,7 +84,7 @@ export default function ProductPurchaseModal({
                   <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <ShoppingBag className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">Direct Artisan Checkout</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Buy craft</h3>
                 </div>
                 <button
                   onClick={onClose}
@@ -143,21 +143,21 @@ export default function ProductPurchaseModal({
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-indigo-600" />
-                    Delivery Address
+                    Delivery address
                   </label>
                   <textarea
                     rows={2}
                     required
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
-                    placeholder="Enter complete shipping address..."
+                    placeholder="House no, area..."
                     className="w-full p-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500 bg-white resize-none"
                   />
                 </div>
 
                 {/* Total */}
                 <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-950">Total Payable</span>
+                  <span className="text-xs font-bold text-indigo-950">Total bill</span>
                   <span className="text-xl font-black text-indigo-950">₹{totalPrice}</span>
                 </div>
 
@@ -169,11 +169,11 @@ export default function ProductPurchaseModal({
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" /> Processing Order...
+                      <Loader2 className="w-4 h-4 animate-spin" /> Placing order...
                     </>
                   ) : (
                     <>
-                      <CreditCard className="w-4 h-4" /> Proceed to UPI Payment (₹{totalPrice})
+                      <CreditCard className="w-4 h-4" /> Pay ₹{totalPrice} now
                     </>
                   )}
                 </button>

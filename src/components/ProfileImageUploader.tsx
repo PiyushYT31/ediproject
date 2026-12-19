@@ -19,7 +19,7 @@ export default function ProfileImageUploader({
   currentPhotoURL,
   onUpload,
   size = "md",
-  label = "Profile Photo",
+  label = "Your photo",
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -54,13 +54,13 @@ export default function ProfileImageUploader({
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image file.");
+      setError("Pick an image file.");
       return;
     }
 
     // Validate file size
     if (file.size > MAX_SIZE_BYTES) {
-      setError(`Image must be under ${MAX_SIZE_MB}MB. Selected: ${(file.size / 1024 / 1024).toFixed(1)}MB`);
+      setError(`Max ${MAX_SIZE_MB}MB only`);
       return;
     }
 
@@ -70,7 +70,7 @@ export default function ProfileImageUploader({
 
     // Upload to Firebase Storage
     if (!auth.currentUser) {
-      setError("Not authenticated. Please log in.");
+      setError("Please sign in.");
       return;
     }
 
@@ -85,7 +85,7 @@ export default function ProfileImageUploader({
       onUpload(downloadURL);
     } catch (err: any) {
       console.error("Upload error:", err);
-      setError("Upload failed. Please try again.");
+      setError("Upload failed.");
       setPreview(null);
     } finally {
       setUploading(false);
@@ -168,9 +168,9 @@ export default function ProfileImageUploader({
           disabled={uploading}
           className="text-xs font-bold text-[#141414]/60 hover:text-[#141414] transition-colors disabled:opacity-40"
         >
-          {uploading ? "Uploading..." : displayPhoto ? "Change Photo" : "Upload Photo"}
+          {uploading ? "Uploading..." : displayPhoto ? "Change photo" : "Add photo"}
         </button>
-        <p className="text-[10px] text-[#141414]/30 mt-0.5 font-medium">Max {MAX_SIZE_MB}MB · JPG, PNG, WEBP</p>
+        <p className="text-[10px] text-[#141414]/30 mt-0.5 font-medium">Max {MAX_SIZE_MB}MB image</p>
       </div>
 
       {/* Error message */}

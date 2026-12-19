@@ -38,56 +38,56 @@ export interface UserProfile {
 
 export interface WorkerProfile extends UserProfile {
   category: string;
-  profession: string;
-  yearsOfExperience: number;
-  skills: string[];
-  languagesSpoken: string[];
-  serviceDescription: string;
-  hourlyFee: number;
-  dailyCharges: number;
-  emergencyCharges: number;
-  availableTiming: { from: string; to: string };
-  availableDays: string[];
-  maxTravelDistance: string;
-  isOnline: boolean;
-  portfolioUrls: string[];
-  videoUrls: string[];
-  aadhaarVerified: boolean;
+  profession?: string;
+  yearsOfExperience?: number;
+  skills?: string[];
+  languagesSpoken?: string[];
+  serviceDescription?: string;
+  hourlyFee?: number;
+  dailyCharges?: number;
+  emergencyCharges?: number;
+  availableTiming?: { from: string; to: string };
+  availableDays?: string[];
+  maxTravelDistance?: string;
+  isOnline?: boolean;
+  portfolioUrls?: string[];
+  videoUrls?: string[];
+  aadhaarVerified?: boolean;
   skillCertificateUrl?: string;
   whatsappNumber?: string;
-  rating: number;
-  totalJobs: number;
-  completionRate: number;
+  rating?: number;
+  totalJobs?: number;
+  completionRate?: number;
   basePrice: number;
-  bio: string;
-  isAvailable: boolean;
+  bio?: string;
+  isAvailable?: boolean;
   reviewsCount?: number;
 }
 
 export interface ShopkeeperProfile extends UserProfile {
   shopName: string;
-  ownerName: string;
-  shopCategory: string;
-  shopDescription: string;
-  shopAddress: string;
-  landmark: string;
-  pincode: string;
+  ownerName?: string;
+  shopCategory?: string;
+  shopDescription?: string;
+  shopAddress?: string;
+  landmark?: string;
+  pincode?: string;
   gstNumber?: string;
-  openingTime: string;
-  closingTime: string;
-  weeklyOff: string;
-  contactNumber: string;
-  whatsappNumber: string;
+  openingTime?: string;
+  closingTime?: string;
+  weeklyOff?: string;
+  contactNumber?: string;
+  whatsappNumber?: string;
   shopLogoUrl?: string;
-  shopPhotoUrls: string[];
-  homeDelivery: boolean;
-  pickupAvailable: boolean;
-  cashOnDelivery: boolean;
-  onlinePayment: boolean;
+  shopPhotoUrls?: string[];
+  homeDelivery?: boolean;
+  pickupAvailable?: boolean;
+  cashOnDelivery?: boolean;
+  onlinePayment?: boolean;
   shopLicenseUrl?: string;
-  aadhaarVerified: boolean;
-  isPublished: boolean;
-  inventory: InventoryItem[];
+  aadhaarVerified?: boolean;
+  isPublished?: boolean;
+  inventory?: InventoryItem[];
 }
 
 // Keep backward compat alias
@@ -96,24 +96,26 @@ export type HardwareVendor = ShopkeeperProfile;
 export interface ArtisanProfile extends UserProfile {
   artisanBio: string;
   craftCategory: string;
-  specialty: string;
-  yearsOfExperience: number;
-  handmadeProducts: string;
-  productDescription: string;
-  materialUsed: string;
-  customOrdersAvailable: boolean;
-  price: number;
-  stockAvailable: number;
-  productionTime: string;
-  deliveryAvailable: boolean;
-  shippingCharges: number;
-  workshopAddress: string;
-  workshopPhotoUrls: string[];
-  videoUrls: string[];
+  specialty?: string;
+  yearsOfExperience?: number;
+  handmadeProducts?: string;
+  productDescription?: string;
+  materialUsed?: string;
+  customOrdersAvailable?: boolean;
+  price?: number;
+  stockAvailable?: number;
+  productionTime?: string;
+  deliveryAvailable?: boolean;
+  shippingCharges?: number;
+  workshopAddress?: string;
+  workshopPhotoUrls?: string[];
+  portfolioUrls?: string[];
+  videoUrls?: string[];
   handicraftCertificateUrl?: string;
-  isPublished: boolean;
-  rating: number;
+  isPublished?: boolean;
+  rating?: number;
   galleryUrls?: string[];
+  whatsappNumber?: string;
 }
 
 export interface Product {
@@ -124,6 +126,8 @@ export interface Product {
   price: number;
   imageUrl: string;
   category: string;
+  partTag?: string;
+  shopName?: string;
   stock: number;
   createdAt: number;
 }
@@ -200,4 +204,57 @@ export enum JobStatus {
   IN_PROGRESS = "in_progress",
   COMPLETED = "completed",
   CANCELLED = "cancelled",
+}
+
+export interface ServiceVariant {
+  id: string;
+  name: string;
+  price: number;
+  duration?: string;
+  note?: string;
+  partTag?: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  category: string;
+  subCategory: string;
+  serviceType: "repair" | "install";
+  title: string;
+  subtitle?: string;
+  bullets?: string[];
+  imageUrl?: string;
+  rating: number;
+  reviewCount: number;
+  duration: string;
+  startsAt: number;
+  partTag: string;
+  variants: ServiceVariant[];
+}
+
+export interface ServiceCartItem {
+  id: string;
+  serviceId: string;
+  category: string;
+  subCategory: string;
+  serviceType: "repair" | "install";
+  title: string;
+  variantId: string;
+  variantName: string;
+  price: number;
+  duration: string;
+  quantity: number;
+  partOption?: "own" | "shop";
+}
+
+export interface ShopCartItem {
+  id: string;
+  productId: string;
+  artisanId: string;
+  title: string;
+  shopName?: string;
+  price: number;
+  imageUrl: string;
+  partTag?: string;
+  quantity: number;
 }

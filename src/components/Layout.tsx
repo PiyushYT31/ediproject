@@ -11,7 +11,8 @@ import {
   CalendarDays,
   Sparkles,
   ChevronDown,
-  Navigation
+  Navigation,
+  ShoppingCart
 } from "lucide-react";
 import { cn } from "../lib/utils";
 import { useI18n, Language } from "../lib/i18n";
@@ -19,11 +20,13 @@ import { useAuth } from "../context/AuthContext";
 import { useApp } from "../context/AppContext";
 import { useLocation } from "../context/LocationContext";
 import NotificationDrawer from "./NotificationDrawer";
+import CartSidebar from "./CartSidebar";
 
 interface LayoutProps {
   children: React.ReactNode;
   activeTab: string;
   onTabChange: (tab: string) => void;
+  wide?: boolean;
 }
 
 const LANGUAGES: { code: Language; name: string; native: string }[] = [
@@ -32,10 +35,10 @@ const LANGUAGES: { code: Language; name: string; native: string }[] = [
   { code: 'mr', name: 'Marathi', native: 'मराठी' },
 ];
 
-export default function Layout({ children, activeTab, onTabChange }: LayoutProps) {
+export default function Layout({ children, activeTab, onTabChange, wide = false }: LayoutProps) {
   const { t, language, setLanguage } = useI18n();
   const { user, userProfile } = useAuth();
-  const { unreadCount } = useApp();
+  const { unreadCount, totalCartCount, setIsCartOpen } = useApp();
   const { location, isLocating, detectLocation } = useLocation();
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -43,8 +46,8 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-indigo-500 selection:text-white">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] shadow-xs">
+        <div className={cn(wide ? "max-w-7xl" : "max-w-3xl", "mx-auto px-4 py-2.5 flex items-center justify-between gap-3 transition-all")}>
           {/* Logo & Brand */}
           <div className="flex items-center gap-2.5">
             <button
@@ -69,12 +72,12 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
           <button
             onClick={detectLocation}
             disabled={isLocating}
-            title="Click to detect current GPS location"
+            title="Detect my location"
             className="hidden xs:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/80 hover:bg-slate-200/70 border border-slate-200 text-xs font-semibold text-slate-700 transition-all cursor-pointer group"
           >
             <MapPin className={cn("w-3.5 h-3.5 text-indigo-600 shrink-0", isLocating && "animate-bounce")} />
             <span className="truncate max-w-[120px] sm:max-w-[160px]">
-              {isLocating ? "Locating..." : location.city || "Mumbai"}
+              {isLocating ? "Finding..." : location.city || "Pune"}
             </span>
             <Navigation className="w-3 h-3 text-slate-400 group-hover:text-indigo-600 transition-colors" />
           </button>
@@ -103,7 +106,7 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
                       className="absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50 p-1"
                     >
                       <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                        Select Language
+                        Pick language
                       </div>
                       {LANGUAGES.map((lang) => (
                         <button
@@ -130,12 +133,29 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
               </AnimatePresence>
             </div>
 
+            {/* Cart Button */}
+            <div className="relative">
+              <button
+                onClick={() => setIsCartOpen(true)}
+                className="relative p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/60 text-slate-700 transition-all cursor-pointer"
+                title="Cart"
+                aria-label="Open cart"
+              >
+                <ShoppingCart className="w-4 h-4" />
+                {totalCartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-indigo-600 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-xs">
+                    {totalCartCount > 9 ? "9+" : totalCartCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
             {/* Notification Bell */}
             <div className="relative">
               <button
                 onClick={() => setShowNotifications(true)}
                 className="relative p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/60 text-slate-700 transition-all cursor-pointer"
-                title="Notifications"
+                title="Updates"
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
@@ -168,7 +188,7 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-3xl mx-auto pb-24">
+      <main className={cn("flex-1 w-full mx-auto pb-24", wide ? "max-w-7xl" : "max-w-3xl")}>
         {children}
       </main>
 
@@ -217,6 +237,8 @@ export default function Layout({ children, activeTab, onTabChange }: LayoutProps
           setShowNotifications(false);
         }}
       />
+
+      <CartSidebar />
     </div>
   );
 }

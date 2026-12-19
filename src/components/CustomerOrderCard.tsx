@@ -22,19 +22,19 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
         return {
           bg: "bg-amber-50 text-amber-700 border-amber-200/80",
           icon: Clock,
-          label: "Order Placed",
+          label: "Order placed",
         };
       case OrderStatus.CONFIRMED:
         return {
           bg: "bg-blue-50 text-blue-700 border-blue-200/80",
           icon: CheckCircle,
-          label: "Confirmed by Artisan",
+          label: "Confirmed",
         };
       case OrderStatus.SHIPPED:
         return {
           bg: "bg-purple-50 text-purple-700 border-purple-200/80",
           icon: Truck,
-          label: "Dispatched / In Transit",
+          label: "On the way",
         };
       case OrderStatus.DELIVERED:
         return {
@@ -122,7 +122,7 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
           <span className="font-bold text-slate-800">{order.quantity} item(s)</span>
         </div>
         <div className="text-right">
-          <span className="text-slate-400 font-medium block text-[11px]">Total Paid</span>
+          <span className="text-slate-400 font-medium block text-[11px]">Total bill</span>
           <span className="font-black text-slate-900 text-sm text-indigo-600">
             ₹{order.totalPrice.toLocaleString("en-IN")}
           </span>
@@ -145,7 +145,7 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
             className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100/80 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            Chat with Artisan
+            Chat now
           </button>
         </div>
       )}

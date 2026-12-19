@@ -13,6 +13,36 @@ interface WorkerCardProps {
   onClick?: () => void;
 }
 
+function getTradeGradient(category?: string) {
+  switch (category?.toLowerCase()) {
+    case "plumber":
+      return "from-blue-600 to-cyan-600";
+    case "electrician":
+      return "from-amber-500 to-orange-600";
+    case "carpenter":
+      return "from-amber-700 to-amber-900";
+    case "mason":
+      return "from-slate-600 to-stone-700";
+    case "painter":
+      return "from-purple-600 to-pink-600";
+    case "welder":
+      return "from-red-600 to-slate-800";
+    case "gardener":
+      return "from-emerald-600 to-teal-700";
+    case "mechanic":
+      return "from-indigo-600 to-blue-700";
+    default:
+      return "from-indigo-600 to-violet-700";
+  }
+}
+
+function getInitials(name?: string): string {
+  if (!name) return "W";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export default function WorkerCard({ worker, distance, onClick }: WorkerCardProps) {
   const { t } = useI18n();
   const { isFavorite, toggleFavorite } = useApp();
@@ -26,23 +56,25 @@ export default function WorkerCard({ worker, distance, onClick }: WorkerCardProp
       className="group relative bg-white border border-slate-200/90 hover:border-indigo-500/40 rounded-2xl p-4 cursor-pointer hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-200"
     >
       <div className="flex gap-4 items-start">
-        {/* Worker Avatar with Status */}
+        {/* Worker Initials Avatar with Online Status */}
         <div className="relative shrink-0">
-          <img
-            src={worker.photoURL || `https://picsum.photos/seed/${worker.uid}/200`}
-            alt={worker.displayName}
-            className="w-20 h-20 rounded-2xl object-cover bg-slate-100 border border-slate-100 shadow-xs"
-            referrerPolicy="no-referrer"
-          />
+          <div
+            className={cn(
+              "w-16 h-16 rounded-2xl bg-gradient-to-br flex items-center justify-center text-white font-black text-xl shadow-xs border border-white/20 select-none",
+              getTradeGradient(worker.category)
+            )}
+          >
+            {getInitials(worker.displayName)}
+          </div>
           {worker.isAvailable !== false ? (
             <span
-              title="Available now"
-              className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full shadow-xs"
+              title="Free now"
+              className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full shadow-xs"
             />
           ) : (
             <span
-              title="Busy / Offline"
-              className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 border-2 border-white rounded-full shadow-xs"
+              title="Busy now"
+              className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-amber-400 border-2 border-white rounded-full shadow-xs"
             />
           )}
         </div>
@@ -55,7 +87,7 @@ export default function WorkerCard({ worker, distance, onClick }: WorkerCardProp
                 {worker.displayName}
               </h3>
               {worker.aadhaarVerified && (
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" title="Aadhaar Verified" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" title="ID verified" />
               )}
             </div>
 
@@ -66,7 +98,7 @@ export default function WorkerCard({ worker, distance, onClick }: WorkerCardProp
                 toggleFavorite(worker.uid);
               }}
               className="p-1 text-slate-300 hover:text-rose-500 transition-colors"
-              title={favorited ? "Remove from favorites" : "Add to favorites"}
+              title={favorited ? "Remove saved" : "Save worker"}
             >
               <Heart
                 className={cn("w-4 h-4 transition-all", favorited && "fill-rose-500 text-rose-500 scale-110")}
@@ -109,7 +141,7 @@ export default function WorkerCard({ worker, distance, onClick }: WorkerCardProp
       {/* Footer Info & Quick Action */}
       <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between">
         <div className="flex items-baseline gap-1">
-          <span className="text-xs text-slate-400 font-medium">Starts from</span>
+          <span className="text-xs text-slate-400 font-medium">Starts at</span>
           <span className="text-base font-extrabold text-slate-900">
             ₹{worker.basePrice || worker.hourlyFee || 299}
           </span>
@@ -117,7 +149,7 @@ export default function WorkerCard({ worker, distance, onClick }: WorkerCardProp
         </div>
 
         <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
-          View Profile <ArrowRight className="w-3.5 h-3.5" />
+          View & book <ArrowRight className="w-3.5 h-3.5" />
         </span>
       </div>
     </motion.div>

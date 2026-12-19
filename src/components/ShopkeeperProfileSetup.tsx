@@ -146,8 +146,8 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
       >
         <div className="bg-white px-8 py-6 flex items-center justify-between border-b border-[#141414]/10 shrink-0">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Setup Shop Profile</h2>
-            <p className="text-[#141414]/50 font-medium text-sm mt-1">Complete your profile to start selling</p>
+            <h2 className="text-2xl font-bold tracking-tight">Add your shop</h2>
+            <p className="text-[#141414]/50 font-medium text-sm mt-1">Fill your shop details</p>
           </div>
           <button onClick={onClose} className="p-2 bg-[#141414]/5 hover:bg-[#141414]/10 rounded-full transition-colors">
             <X className="w-5 h-5" />
@@ -179,14 +179,14 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                 currentPhotoURL={profilePhotoURL || auth.currentUser?.photoURL || undefined}
                 onUpload={setProfilePhotoURL}
                 size="md"
-                label="Profile Photo"
+                label="Shop photo"
               />
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop Name</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop name</label>
                 <input
                   type="text"
-                  placeholder="e.g. Agarwal Hardware"
+                  placeholder="e.g. Ganesh Hardware"
                   value={formData.shopName}
                   onChange={(e) => setFormData({ ...formData, shopName: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
@@ -194,10 +194,10 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Owner Name</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Owner name</label>
                 <input
                   type="text"
-                  placeholder="Your full name"
+                  placeholder="Your name"
                   value={formData.ownerName}
                   onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
@@ -205,21 +205,21 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop Category</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop type</label>
                 <select
                   value={formData.shopCategory}
                   onChange={(e) => setFormData({ ...formData, shopCategory: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
                 >
-                  <option value="">Select a category</option>
+                  <option value="">Pick shop type</option>
                   {SHOPKEEPER_CATEGORIES.map(cat => <option key={cat} value={cat}>{t(cat)}</option>)}
                 </select>
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop Description</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Items you sell</label>
                 <textarea
-                  placeholder="What does your shop sell?"
+                  placeholder="e.g. Pipes, cement, switches..."
                   value={formData.shopDescription}
                   onChange={(e) => setFormData({ ...formData, shopDescription: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[100px] resize-none"
@@ -254,9 +254,9 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Full Shop Address</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop address</label>
                 <textarea
-                  placeholder="Complete address including street, area, locality..."
+                  placeholder="Shop no, street, area..."
                   value={formData.shopAddress}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -270,7 +270,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                 <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Landmark (Optional)</label>
                 <input
                   type="text"
-                  placeholder="Near temple, bus stand..."
+                  placeholder="Near bus stop, temple..."
                   value={formData.landmark}
                   onChange={(e) => setFormData(prev => ({ ...prev, landmark: e.target.value }))}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
@@ -289,7 +289,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Contact Number</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Mobile number</label>
                   <input
                     type="tel"
                     placeholder="10-digit number"
@@ -306,7 +306,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Opening Time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Open time</label>
                   <input
                     type="time"
                     value={formData.openingTime}
@@ -315,7 +315,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Closing Time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Close time</label>
                   <input
                     type="time"
                     value={formData.closingTime}
@@ -326,7 +326,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
 
               <div className="space-y-4">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Services Available</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Options</label>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#141414]/10 cursor-pointer">
                     <input 
@@ -335,7 +335,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                       onChange={(e) => setFormData({ ...formData, homeDelivery: e.target.checked })}
                       className="w-5 h-5 accent-[#141414]"
                     />
-                    <span className="text-sm font-bold">Home Delivery</span>
+                    <span className="text-sm font-bold">Home delivery</span>
                   </label>
                   <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#141414]/10 cursor-pointer">
                     <input 
@@ -344,13 +344,13 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                       onChange={(e) => setFormData({ ...formData, onlinePayment: e.target.checked })}
                       className="w-5 h-5 accent-[#141414]"
                     />
-                    <span className="text-sm font-bold">Online Payment</span>
+                    <span className="text-sm font-bold">UPI payment</span>
                   </label>
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">GST Number (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">GST number (Optional)</label>
                 <input
                   type="text"
                   value={formData.gstNumber}
@@ -360,10 +360,10 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop Logo URL (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop logo link (Optional)</label>
                 <input
                   type="url"
-                  placeholder="https://example.com/logo.png"
+                  placeholder="Logo link"
                   value={formData.shopLogoUrl}
                   onChange={(e) => setFormData({ ...formData, shopLogoUrl: e.target.value })}
                   className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
@@ -382,8 +382,8 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                 <CheckCircle2 className="w-12 h-12" />
               </motion.div>
               <div className="space-y-2">
-                <h3 className="text-3xl font-bold">Shop Registered!</h3>
-                <p className="text-[#141414]/60 font-medium">You can now start adding items to your inventory.</p>
+                <h3 className="text-3xl font-bold">Shop saved!</h3>
+                <p className="text-[#141414]/60 font-medium">Add your shop items now.</p>
               </div>
             </div>
           )}
@@ -407,7 +407,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               {loading ? (
                 <Loader2 className="w-6 h-6 animate-spin" />
               ) : step === totalSteps ? (
-                <>Publish Shop <Check className="w-5 h-5" /></>
+                <>Save shop <Check className="w-5 h-5" /></>
               ) : (
                 <>Next <ChevronRight className="w-5 h-5" /></>
               )}

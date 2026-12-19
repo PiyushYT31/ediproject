@@ -46,13 +46,13 @@ export default function ShopkeeperCard({ shop, distance, onContact }: Shopkeeper
           </div>
 
           <p className="text-xs text-slate-500 mt-0.5 font-medium truncate">
-            Proprietor: {shop.ownerName || "Store Owner"}
+            Owner: {shop.ownerName || "Shop owner"}
           </p>
 
           <div className="mt-2 flex items-center gap-3 text-xs text-slate-500">
             <div className="flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span className="truncate max-w-[160px]">{shop.shopAddress || shop.location?.city || "Local Market"}</span>
+              <span className="truncate max-w-[160px]">{shop.shopAddress || shop.location?.city || "Local market"}</span>
             </div>
             {shop.homeDelivery && (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
@@ -72,17 +72,17 @@ export default function ShopkeeperCard({ shop, distance, onContact }: Shopkeeper
         <div className="flex items-center gap-1.5">
           <button
             onClick={handleWhatsApp}
-            title="Chat on WhatsApp"
+            title="WhatsApp"
             className="p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-600 rounded-xl transition-colors cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />
           </button>
           <button
             onClick={handleCall}
-            title="Call Shop"
+            title="Call shop"
             className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
           >
-            <Phone className="w-3.5 h-3.5" /> Call Shop
+            <Phone className="w-3.5 h-3.5" /> Call shop
           </button>
         </div>
       </div>

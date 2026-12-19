@@ -42,7 +42,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
       icon: Clock,
       color: "text-amber-600",
       bg: "bg-amber-50 border-amber-200/60",
-      label: t('Pending') || "Pending Request",
+      label: t('Pending') || "Waiting",
     },
     [JobStatus.ACCEPTED]: {
       icon: CheckCircle2,
@@ -54,13 +54,13 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
       icon: AlertCircle,
       color: "text-indigo-600",
       bg: "bg-indigo-50 border-indigo-200/60",
-      label: t('In Progress') || "In Progress",
+      label: t('In Progress') || "Work started",
     },
     [JobStatus.COMPLETED]: {
       icon: CheckCircle2,
       color: "text-emerald-600",
       bg: "bg-emerald-50 border-emerald-200/60",
-      label: t('Completed') || "Completed",
+      label: t('Completed') || "Job done",
     },
     [JobStatus.CANCELLED]: {
       icon: XCircle,
@@ -171,7 +171,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
             <div className="flex items-center gap-1.5 text-slate-400">
               <Package className="w-3.5 h-3.5" />
               <span className="text-[10px] font-bold uppercase tracking-wider">
-                {t('materialsRequested') || "Materials Added"}
+                {t('materialsRequested') || "Items added"}
               </span>
             </div>
             <div className="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
@@ -185,7 +185,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                 </div>
               ))}
               <div className="flex items-center justify-between pt-2 border-t border-slate-200/70 text-xs font-bold text-slate-600">
-                <span>Materials Total</span>
+                <span>Items total</span>
                 <span>₹{materialsTotal}</span>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              {t('totalQuote') || "Total Amount"}
+              {t('totalQuote') || "Total bill"}
             </p>
             <div className="flex items-center text-lg font-extrabold text-slate-900">
               ₹{job.quotedPrice || 350}
@@ -211,7 +211,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                 className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
               >
                 <CreditCard className="w-3.5 h-3.5" />
-                Pay via UPI
+                Pay UPI
               </button>
             )}
 
@@ -230,7 +230,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
               <>
                 <button 
                   onClick={() => setShowMaterialSelector(true)}
-                  title="Add hardware materials from vendors"
+                  title="Add items"
                   className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
@@ -240,7 +240,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                   onClick={() => updateStatus(JobStatus.IN_PROGRESS)}
                   className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
                 >
-                  {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : (t('startWork') || "Start Work")}
+                  {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : (t('startWork') || "Start work")}
                 </button>
               </>
             )}
@@ -251,7 +251,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                 onClick={() => updateStatus(JobStatus.COMPLETED)}
                 className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
               >
-                {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : (t('markCompleted') || "Mark Done")}
+                {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : (t('markCompleted') || "Job done")}
               </button>
             )}
 
