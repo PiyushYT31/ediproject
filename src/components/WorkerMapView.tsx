@@ -35,7 +35,7 @@ export default function WorkerMapView({ workers, center = [20.5937, 78.9629], on
       : center;
 
   return (
-    <div className="w-full h-[calc(100vh-220px)] min-h-[420px] rounded-3xl overflow-hidden border border-slate-200 shadow-sm relative z-0">
+    <div className="w-full h-[calc(100vh-220px)] min-h-[420px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm relative z-0">
       <MapContainer
         center={mapCenter}
         zoom={mappableWorkers.length > 0 ? 6 : 5}
@@ -53,33 +53,22 @@ export default function WorkerMapView({ workers, center = [20.5937, 78.9629], on
             position={[worker.location!.latitude, worker.location!.longitude]}
           >
             <Popup>
-              <div className="p-1 space-y-1.5" style={{ minWidth: 140 }}>
-                <p style={{ fontWeight: 800, fontSize: 14, margin: 0, color: "#0f172a" }}>
+              <div className="p-1 space-y-1.5 min-w-[145px]">
+                <p className="font-extrabold text-sm m-0 text-slate-900 dark:text-white">
                   {worker.displayName}
                 </p>
-                <p style={{ fontWeight: 600, fontSize: 12, margin: 0, color: "#4f46e5" }}>
+                <p className="font-semibold text-xs m-0 text-indigo-600 dark:text-violet-400">
                   {worker.profession || worker.category}
                 </p>
                 {worker.basePrice ? (
-                  <p style={{ fontSize: 11, fontWeight: 700, margin: 0, color: "#10b981" }}>
+                  <p className="text-[11px] font-bold m-0 text-emerald-600 dark:text-emerald-400">
                     Starts at ₹{worker.basePrice}
                   </p>
                 ) : null}
                 {onSelectWorker && (
                   <button
                     onClick={() => onSelectWorker(worker)}
-                    style={{
-                      marginTop: 6,
-                      width: "100%",
-                      padding: "4px 8px",
-                      background: "#4f46e5",
-                      color: "white",
-                      border: "none",
-                      borderRadius: 6,
-                      fontSize: 11,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
+                    className="mt-1.5 w-full px-2 py-1.5 bg-[#6E42E5] hover:bg-[#5B32CF] text-white rounded-md text-[11px] font-bold cursor-pointer transition-colors"
                   >
                     Book now
                   </button>
@@ -91,8 +80,8 @@ export default function WorkerMapView({ workers, center = [20.5937, 78.9629], on
       </MapContainer>
 
       {/* Legend */}
-      <div className="absolute bottom-4 left-4 z-[1000] bg-white/95 backdrop-blur-md rounded-2xl px-3.5 py-2 shadow-lg border border-slate-200">
-        <p className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+      <div className="absolute bottom-4 left-4 z-[1000] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl px-3.5 py-2 shadow-lg border border-slate-200 dark:border-slate-700">
+        <p className="text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           {mappableWorkers.length} workers nearby
         </p>

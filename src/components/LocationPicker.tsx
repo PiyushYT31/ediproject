@@ -149,11 +149,11 @@ export default function LocationPicker({ onLocationChange, initialState, initial
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <label className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-[#6E42E5]" />
+        <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-[#6E42E5] dark:text-violet-400" />
           Quick area pick
         </label>
-        <button type="button" onClick={() => setUseGPS(true)} className="text-xs font-bold text-[#6E42E5] underline cursor-pointer">
+        <button type="button" onClick={() => setUseGPS(true)} className="text-xs font-bold text-[#6E42E5] dark:text-violet-400 underline cursor-pointer">
           Use GPS
         </button>
       </div>
@@ -165,7 +165,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
             key={preset.label}
             type="button"
             onClick={() => handleQuickPick(preset)}
-            className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F5F5F5] hover:bg-[#6E42E5] text-slate-700 hover:text-white border border-[#E5E7EB] transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F5F5F5] dark:bg-slate-800 hover:bg-[#6E42E5] text-slate-700 dark:text-slate-200 hover:text-white border border-[#E5E7EB] dark:border-slate-700 transition-colors cursor-pointer"
           >
             {preset.label}
           </button>
@@ -176,7 +176,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
         <select
           value={selectedState}
           onChange={handleStateChange}
-          className="w-full px-4 py-3 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+          className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
         >
           <option value="">-- {t('selectState')} --</option>
           {INDIAN_STATES.map((state) => (
@@ -189,7 +189,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
 
       {selectedState && (
         <div className="space-y-2">
-          <label className="text-sm font-bold text-[#141414]/60 flex items-center gap-2">
+          <label className="text-sm font-bold text-[#141414]/60 dark:text-slate-300 flex items-center gap-2">
             <MapPin className="w-4 h-4" />
             {t('selectCity')}
           </label>
@@ -199,7 +199,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
               hasInteractedRef.current = true;
               setSelectedCity(e.target.value);
             }}
-            className="w-full px-4 py-3 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+            className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
           >
             <option value="">-- {t('selectCity')} --</option>
             {availableCities.map((city) => (
@@ -217,7 +217,7 @@ export default function LocationPicker({ onLocationChange, initialState, initial
               setCustomArea(e.target.value);
             }}
             placeholder="Area / locality (e.g. Kothrud)"
-            className="w-full px-4 py-2.5 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#6E42E5] transition-all font-medium text-sm"
+            className="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#6E42E5] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
           />
         </div>
       )}

@@ -87,7 +87,7 @@ export default function ServiceImage({
     return (
       <div
         className={cn(
-          "aspect-square overflow-hidden bg-[#F5F5F5] border border-[#E5E7EB]",
+          "aspect-square overflow-hidden bg-[#F5F5F5] dark:bg-slate-800 border border-[#E5E7EB] dark:border-slate-700",
           size === "sm" ? "rounded-xl" : "rounded-2xl",
           className
         )}
@@ -106,20 +106,20 @@ export default function ServiceImage({
     <div
       title={`Add image: ${expectedPath}`}
       className={cn(
-        "aspect-square bg-[#F5F5F5] border border-[#E5E7EB] flex flex-col items-center justify-center text-center select-none overflow-hidden",
+        "aspect-square bg-[#F5F5F5] dark:bg-slate-800 border border-[#E5E7EB] dark:border-slate-700 flex flex-col items-center justify-center text-center select-none overflow-hidden",
         size === "sm" ? "rounded-xl p-1" : "rounded-2xl p-2",
         className
       )}
     >
       <Icon
         className={cn(
-          "text-[#6E42E5] shrink-0",
+          "text-[#6E42E5] dark:text-violet-400 shrink-0",
           size === "sm" ? "w-4 h-4" : "w-6 h-6"
         )}
       />
       <span
         className={cn(
-          "font-mono font-semibold text-slate-500 max-w-full",
+          "font-mono font-semibold text-slate-500 dark:text-slate-400 max-w-full",
           size === "sm"
             ? "text-[7px] leading-none truncate mt-0.5 px-0.5"
             : "text-[9px] leading-tight break-all line-clamp-2 mt-1.5"

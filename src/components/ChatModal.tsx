@@ -107,7 +107,7 @@ export default function ChatModal({
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            className="relative z-10 w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[600px] max-h-[90vh] border border-slate-100"
+            className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[600px] max-h-[90vh] border border-slate-100 dark:border-slate-800"
           >
             {/* Header */}
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
@@ -149,17 +149,17 @@ export default function ChatModal({
             </div>
 
             {/* Messages Body */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/80">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/80 dark:bg-slate-950/60">
               {messages.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-violet-950 text-indigo-600 dark:text-violet-400 flex items-center justify-center">
                     <MessageSquare className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-800">
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
                       Message {workerName}
                     </p>
-                    <p className="text-xs text-slate-500 mt-1 max-w-xs">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
                       Ask about rate or time.
                     </p>
                   </div>
@@ -176,7 +176,7 @@ export default function ChatModal({
                         className={`max-w-[78%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-xs ${
                           isMe
                             ? "bg-indigo-600 text-white rounded-br-xs"
-                            : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
+                            : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 rounded-bl-xs"
                         }`}
                       >
                         {msg.text}
@@ -197,14 +197,14 @@ export default function ChatModal({
             {/* Input Footer */}
             <form
               onSubmit={handleSend}
-              className="p-3 bg-white border-t border-slate-100 flex items-center gap-2"
+              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2"
             >
               <input
                 type="text"
                 placeholder="Type message..."
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                className="flex-1 px-4 py-3 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl text-sm transition-all focus:outline-none"
+                className="flex-1 px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl text-sm transition-all focus:outline-none"
               />
               <button
                 type="submit"

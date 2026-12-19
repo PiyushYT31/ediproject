@@ -103,7 +103,7 @@ export default function ProfileImageUploader({
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">{label}</p>
 
       <div className="relative group">
         {/* Avatar circle */}
@@ -112,7 +112,7 @@ export default function ProfileImageUploader({
           whileTap={{ scale: 0.97 }}
           onClick={() => !uploading && fileInputRef.current?.click()}
           className={cn(
-            "relative rounded-2xl overflow-hidden cursor-pointer border-2 border-[#141414]/10 bg-[#141414]/5 flex items-center justify-center transition-all hover:border-[#141414]/40",
+            "relative rounded-2xl overflow-hidden cursor-pointer border-2 border-[#141414]/10 dark:border-slate-700 bg-[#141414]/5 dark:bg-slate-800 flex items-center justify-center transition-all hover:border-[#141414]/40 dark:hover:border-slate-500",
             sizeClasses[size]
           )}
         >
@@ -123,7 +123,7 @@ export default function ProfileImageUploader({
               className="w-full h-full object-cover"
             />
           ) : (
-            <User className={cn("text-[#141414]/20", iconSizes[size])} />
+            <User className={cn("text-[#141414]/20 dark:text-slate-500", iconSizes[size])} />
           )}
 
           {/* Overlay on hover */}
@@ -137,7 +137,7 @@ export default function ProfileImageUploader({
 
           {/* Upload indicator badge */}
           {!uploading && (
-            <div className="absolute bottom-1 right-1 w-6 h-6 bg-[#141414] rounded-full flex items-center justify-center shadow-md">
+            <div className="absolute bottom-1 right-1 w-6 h-6 bg-[#141414] dark:bg-indigo-600 rounded-full flex items-center justify-center shadow-md">
               <Camera className="w-3 h-3 text-white" />
             </div>
           )}
@@ -166,11 +166,11 @@ export default function ProfileImageUploader({
         <button
           onClick={() => !uploading && fileInputRef.current?.click()}
           disabled={uploading}
-          className="text-xs font-bold text-[#141414]/60 hover:text-[#141414] transition-colors disabled:opacity-40"
+          className="text-xs font-bold text-[#141414]/60 dark:text-slate-300 hover:text-[#141414] dark:hover:text-white transition-colors disabled:opacity-40"
         >
           {uploading ? "Uploading..." : displayPhoto ? "Change photo" : "Add photo"}
         </button>
-        <p className="text-[10px] text-[#141414]/30 mt-0.5 font-medium">Max {MAX_SIZE_MB}MB image</p>
+        <p className="text-[10px] text-[#141414]/30 dark:text-slate-500 mt-0.5 font-medium">Max {MAX_SIZE_MB}MB image</p>
       </div>
 
       {/* Error message */}
@@ -180,7 +180,7 @@ export default function ProfileImageUploader({
             initial={{ opacity: 0, y: -5, height: 0 }}
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -5, height: 0 }}
-            className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl text-xs font-medium w-full max-w-xs"
+            className="flex items-center gap-2 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-3 py-2 rounded-xl text-xs font-medium w-full max-w-xs"
           >
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{error}</span>

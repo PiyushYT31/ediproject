@@ -143,31 +143,31 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141414]/80 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141414]/80 dark:bg-black/80 backdrop-blur-sm overflow-y-auto"
     >
       <motion.div
         initial={{ scale: 0.95, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 20 }}
-        className="w-full max-w-2xl bg-[#F5F5F0] rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl bg-[#F5F5F0] dark:bg-slate-950 text-[#141414] dark:text-slate-100 rounded-[2.5rem] overflow-hidden shadow-2xl border border-transparent dark:border-slate-800 flex flex-col max-h-[90vh]"
       >
-        <div className="bg-white px-8 py-6 flex items-center justify-between border-b border-[#141414]/10 shrink-0">
+        <div className="bg-white dark:bg-slate-900 px-8 py-6 flex items-center justify-between border-b border-[#141414]/10 dark:border-slate-800 shrink-0">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Add your shop</h2>
-            <p className="text-[#141414]/50 font-medium text-sm mt-1">Fill your shop details</p>
+            <h2 className="text-2xl font-bold tracking-tight text-[#141414] dark:text-slate-100">Add your shop</h2>
+            <p className="text-[#141414]/50 dark:text-slate-400 font-medium text-sm mt-1">Fill your shop details</p>
           </div>
-          <button onClick={onClose} className="p-2 bg-[#141414]/5 hover:bg-[#141414]/10 rounded-full transition-colors">
+          <button onClick={onClose} className="p-2 bg-[#141414]/5 dark:bg-slate-800 hover:bg-[#141414]/10 dark:hover:bg-slate-700 text-[#141414] dark:text-slate-200 rounded-full transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {step <= totalSteps && (
-          <div className="bg-white px-8 py-4 shrink-0">
+          <div className="bg-white dark:bg-slate-900 px-8 py-4 shrink-0">
             <div className="flex items-center gap-2">
               {[1, 2, 3].map((s) => (
-                <div key={s} className="flex-1 h-2 rounded-full bg-[#141414]/10 overflow-hidden">
+                <div key={s} className="flex-1 h-2 rounded-full bg-[#141414]/10 dark:bg-slate-800 overflow-hidden">
                   <motion.div 
-                    className="h-full bg-[#141414]"
+                    className="h-full bg-[#141414] dark:bg-indigo-500"
                     initial={{ width: "0%" }}
                     animate={{ width: step >= s ? "100%" : "0%" }}
                     transition={{ duration: 0.3 }}
@@ -190,33 +190,33 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               />
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop name</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Shop name</label>
                 <input
                   type="text"
                   placeholder="e.g. Ganesh Hardware"
                   value={formData.shopName}
                   onChange={(e) => setFormData({ ...formData, shopName: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-bold text-sm"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Owner name</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Owner name</label>
                 <input
                   type="text"
                   placeholder="Your name"
                   value={formData.ownerName}
                   onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-bold text-sm"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop type</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Shop type</label>
                 <select
                   value={formData.shopCategory}
                   onChange={(e) => setFormData({ ...formData, shopCategory: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 transition-all font-bold text-sm"
                 >
                   <option value="">Pick shop type</option>
                   {SHOPKEEPER_CATEGORIES.map(cat => <option key={cat} value={cat}>{t(cat)}</option>)}
@@ -224,12 +224,12 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Items you sell</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Items you sell</label>
                 <textarea
                   placeholder="e.g. Pipes, cement, switches..."
                   value={formData.shopDescription}
                   onChange={(e) => setFormData({ ...formData, shopDescription: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[100px] resize-none"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-medium text-sm min-h-[100px] resize-none"
                 />
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop address</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Shop address</label>
                 <textarea
                   placeholder="Shop no, street, area..."
                   value={formData.shopAddress}
@@ -269,40 +269,40 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                     const val = e.target.value;
                     setFormData(prev => ({ ...prev, shopAddress: val }));
                   }}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm min-h-[100px] resize-y"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-medium text-sm min-h-[100px] resize-y"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Landmark (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Landmark (Optional)</label>
                 <input
                   type="text"
                   placeholder="Near bus stop, temple..."
                   value={formData.landmark}
                   onChange={(e) => setFormData(prev => ({ ...prev, landmark: e.target.value }))}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-medium text-sm"
                 />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Pincode</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Pincode</label>
                   <input
                     type="text"
                     placeholder="6-digit pincode"
                     value={formData.pincode}
                     onChange={(e) => setFormData(prev => ({ ...prev, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) }))}
-                    className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                    className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-bold text-sm"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Mobile number</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Mobile number</label>
                   <input
                     type="tel"
                     placeholder="10-digit number"
                     value={formData.contactNumber}
                     onChange={(e) => setFormData(prev => ({ ...prev, contactNumber: e.target.value.replace(/\D/g, '').slice(0, 10) }))}
-                    className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                    className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-bold text-sm"
                   />
                 </div>
               </div>
@@ -313,67 +313,67 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Open time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Open time</label>
                   <input
                     type="time"
                     value={formData.openingTime}
                     onChange={(e) => setFormData({ ...formData, openingTime: e.target.value })}
-                    className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                    className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 transition-all font-bold text-sm"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Close time</label>
+                  <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Close time</label>
                   <input
                     type="time"
                     value={formData.closingTime}
                     onChange={(e) => setFormData({ ...formData, closingTime: e.target.value })}
-                    className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm"
+                    className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 transition-all font-bold text-sm"
                   />
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Options</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Options</label>
                 <div className="grid grid-cols-2 gap-3">
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#141414]/10 cursor-pointer">
+                  <label className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-[#141414]/10 dark:border-slate-700 cursor-pointer">
                     <input 
                       type="checkbox" 
                       checked={formData.homeDelivery}
                       onChange={(e) => setFormData({ ...formData, homeDelivery: e.target.checked })}
-                      className="w-5 h-5 accent-[#141414]"
+                      className="w-5 h-5 accent-[#141414] dark:accent-indigo-500"
                     />
-                    <span className="text-sm font-bold">Home delivery</span>
+                    <span className="text-sm font-bold text-[#141414] dark:text-slate-200">Home delivery</span>
                   </label>
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#141414]/10 cursor-pointer">
+                  <label className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-[#141414]/10 dark:border-slate-700 cursor-pointer">
                     <input 
                       type="checkbox" 
                       checked={formData.onlinePayment}
                       onChange={(e) => setFormData({ ...formData, onlinePayment: e.target.checked })}
-                      className="w-5 h-5 accent-[#141414]"
+                      className="w-5 h-5 accent-[#141414] dark:accent-indigo-500"
                     />
-                    <span className="text-sm font-bold">UPI payment</span>
+                    <span className="text-sm font-bold text-[#141414] dark:text-slate-200">UPI payment</span>
                   </label>
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">GST number (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">GST number (Optional)</label>
                 <input
                   type="text"
                   value={formData.gstNumber}
                   onChange={(e) => setFormData({ ...formData, gstNumber: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-bold text-sm uppercase"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 transition-all font-bold text-sm uppercase"
                 />
               </div>
               
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">Shop logo link (Optional)</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">Shop logo link (Optional)</label>
                 <input
                   type="url"
                   placeholder="Logo link"
                   value={formData.shopLogoUrl}
                   onChange={(e) => setFormData({ ...formData, shopLogoUrl: e.target.value })}
-                  className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+                  className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-indigo-500 text-[#141414] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all font-medium text-sm"
                 />
               </div>
             </div>
@@ -389,19 +389,19 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
                 <CheckCircle2 className="w-12 h-12" />
               </motion.div>
               <div className="space-y-2">
-                <h3 className="text-3xl font-bold">Shop saved!</h3>
-                <p className="text-[#141414]/60 font-medium">Add your shop items now.</p>
+                <h3 className="text-3xl font-bold text-[#141414] dark:text-slate-100">Shop saved!</h3>
+                <p className="text-[#141414]/60 dark:text-slate-400 font-medium">Add your shop items now.</p>
               </div>
             </div>
           )}
         </div>
 
         {step <= totalSteps && (
-          <div className="bg-white px-8 py-5 flex items-center gap-4 border-t border-[#141414]/10 shrink-0">
+          <div className="bg-white dark:bg-slate-900 px-8 py-5 flex items-center gap-4 border-t border-[#141414]/10 dark:border-slate-800 shrink-0">
             {step > 1 && (
               <button
                 onClick={handleBack}
-                className="px-6 py-4 rounded-xl font-bold text-[#141414]/60 hover:bg-[#141414]/5 transition-colors"
+                className="px-6 py-4 rounded-xl font-bold text-[#141414]/60 dark:text-slate-300 hover:bg-[#141414]/5 dark:hover:bg-slate-800 transition-colors"
               >
                 Back
               </button>
@@ -409,7 +409,7 @@ export default function ShopkeeperProfileSetup({ onClose, onSuccess }: Props) {
             <button
               onClick={step === totalSteps ? handleSubmit : handleNext}
               disabled={!validateStep(step) || loading}
-              className="flex-1 py-4 bg-[#141414] text-white rounded-2xl font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-[#141414]/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:hover:scale-100 ml-auto"
+              className="flex-1 py-4 bg-[#141414] dark:bg-indigo-600 text-white rounded-2xl font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-[#141414]/20 dark:shadow-indigo-950/40 flex items-center justify-center gap-2 disabled:opacity-50 disabled:hover:scale-100 ml-auto"
             >
               {loading ? (
                 <Loader2 className="w-6 h-6 animate-spin" />

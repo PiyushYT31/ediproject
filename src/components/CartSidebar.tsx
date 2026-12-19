@@ -32,19 +32,19 @@ export default function CartSidebar({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="relative z-10 w-full max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col border-l border-[#E5E7EB]"
+            className="relative z-10 w-full max-w-md bg-[#FFFFFF] dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-[#E5E7EB] dark:border-slate-800"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between bg-[#F5F5F5]">
+            <div className="px-5 py-4 border-b border-[#E5E7EB] dark:border-slate-800 flex items-center justify-between bg-[#F5F5F5] dark:bg-slate-950/60">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[#6E42E5] text-white flex items-center justify-center shadow-xs">
                   <ShoppingCart className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-base font-extrabold text-slate-900">
+                  <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                     Your cart
                   </h2>
-                  <p className="text-xs text-slate-500 font-medium">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                     {totalCartCount} {totalCartCount === 1 ? "item" : "items"} added
                   </p>
                 </div>
@@ -53,7 +53,7 @@ export default function CartSidebar({
                 {totalCartCount > 0 && (
                   <button
                     onClick={clearCart}
-                    className="text-xs font-bold text-slate-600 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer flex items-center gap-1"
+                    className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer flex items-center gap-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Clear
@@ -61,7 +61,7 @@ export default function CartSidebar({
                 )}
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:bg-[#E5E7EB]/50 text-slate-700 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-[#FFFFFF] dark:bg-slate-800 border border-[#E5E7EB] dark:border-slate-700 hover:bg-[#E5E7EB]/50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                   aria-label="Close cart"
                 >
                   <X className="w-4 h-4" />

@@ -210,7 +210,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-50 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto">
       <div className="min-h-screen flex flex-col items-center justify-start p-4 sm:p-6 py-10">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -222,10 +222,10 @@ export default function RegistrationScreen({ onComplete }: Props) {
             <div className="w-14 h-14 bg-gradient-to-tr from-indigo-600 to-sky-400 text-white rounded-2xl flex items-center justify-center mx-auto shadow-xl shadow-indigo-500/20 mb-3">
               <Sparkles className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-              Work<span className="text-indigo-600">Sphere</span> India
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+              Work<span className="text-indigo-600 dark:text-violet-400">Sphere</span> India
             </h1>
-            <p className="text-slate-500 font-medium text-xs sm:text-sm">
+            <p className="text-slate-500 dark:text-slate-400 font-medium text-xs sm:text-sm">
               {isLogin ? "Sign in now" : "Find work or book help"}
             </p>
           </div>
@@ -237,7 +237,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 initial={{ opacity: 0, y: -10, height: 0 }}
                 animate={{ opacity: 1, y: 0, height: "auto" }}
                 exit={{ opacity: 0, y: -10, height: 0 }}
-                className="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold"
+                className="bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 px-4 py-3 rounded-2xl flex items-center gap-3 text-xs font-semibold"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
@@ -260,22 +260,22 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   className={cn(
                     "p-4 rounded-2xl border-2 text-left transition-all cursor-pointer relative",
                     accountType === "customer"
-                      ? "bg-white border-indigo-600 shadow-md shadow-indigo-600/10 text-slate-900 ring-2 ring-indigo-600/20"
-                      : "bg-white border-slate-200/90 hover:border-slate-300 text-slate-600"
+                      ? "bg-white dark:bg-slate-900 border-indigo-600 dark:border-violet-500 shadow-md shadow-indigo-600/10 text-slate-900 dark:text-white ring-2 ring-indigo-600/20"
+                      : "bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-300"
                   )}
                 >
                   <div className={cn(
                     "w-9 h-9 rounded-xl flex items-center justify-center mb-2.5",
-                    accountType === "customer" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500"
+                    accountType === "customer" ? "bg-indigo-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                   )}>
                     <ShoppingBag className="w-5 h-5" />
                   </div>
-                  <h4 className="font-extrabold text-sm text-slate-900">Customer</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Customer</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                     Book workers & shop
                   </p>
                   {accountType === "customer" && (
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 absolute top-3 right-3" />
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-violet-400 absolute top-3 right-3" />
                   )}
                 </button>
 
@@ -286,22 +286,22 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   className={cn(
                     "p-4 rounded-2xl border-2 text-left transition-all cursor-pointer relative",
                     accountType === "provider"
-                      ? "bg-white border-indigo-600 shadow-md shadow-indigo-600/10 text-slate-900 ring-2 ring-indigo-600/20"
-                      : "bg-white border-slate-200/90 hover:border-slate-300 text-slate-600"
+                      ? "bg-white dark:bg-slate-900 border-indigo-600 dark:border-violet-500 shadow-md shadow-indigo-600/10 text-slate-900 dark:text-white ring-2 ring-indigo-600/20"
+                      : "bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-300"
                   )}
                 >
                   <div className={cn(
                     "w-9 h-9 rounded-xl flex items-center justify-center mb-2.5",
-                    accountType === "provider" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500"
+                    accountType === "provider" ? "bg-indigo-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                   )}>
                     <Briefcase className="w-5 h-5" />
                   </div>
-                  <h4 className="font-extrabold text-sm text-slate-900">Worker / Shop</h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">Worker / Shop</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
                     Offer work or sell
                   </p>
                   {accountType === "provider" && (
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 absolute top-3 right-3" />
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-violet-400 absolute top-3 right-3" />
                   )}
                 </button>
               </div>
@@ -313,9 +313,9 @@ export default function RegistrationScreen({ onComplete }: Props) {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-4 bg-indigo-50/60 rounded-2xl border border-indigo-100 space-y-3"
+                    className="p-4 bg-indigo-50/60 dark:bg-slate-900 rounded-2xl border border-indigo-100 dark:border-slate-800 space-y-3"
                   >
-                    <span className="text-xs font-bold text-indigo-950 block">
+                    <span className="text-xs font-bold text-indigo-950 dark:text-slate-200 block">
                       What do you do?
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -327,7 +327,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                           "p-2.5 rounded-xl border text-center transition-all cursor-pointer text-xs font-bold flex flex-col items-center gap-1.5",
                           providerSubRole === ProviderSubRole.WORKER
                             ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-indigo-300"
+                            : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-300"
                         )}
                       >
                         <Wrench className="w-4 h-4" />
@@ -342,7 +342,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                           "p-2.5 rounded-xl border text-center transition-all cursor-pointer text-xs font-bold flex flex-col items-center gap-1.5",
                           providerSubRole === ProviderSubRole.ARTISAN
                             ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-indigo-300"
+                            : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-300"
                         )}
                       >
                         <Palette className="w-4 h-4" />
@@ -357,7 +357,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                           "p-2.5 rounded-xl border text-center transition-all cursor-pointer text-xs font-bold flex flex-col items-center gap-1.5",
                           providerSubRole === ProviderSubRole.SHOPKEEPER
                             ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                            : "bg-white text-slate-700 border-slate-200 hover:border-indigo-300"
+                            : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-300"
                         )}
                       >
                         <Store className="w-4 h-4" />
@@ -371,11 +371,11 @@ export default function RegistrationScreen({ onComplete }: Props) {
           )}
 
           {/* Form Fields */}
-          <div className="space-y-3.5 bg-white p-6 rounded-3xl border border-slate-200/90 shadow-xs">
+          <div className="space-y-3.5 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
             {!isLogin && (
               <>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600">Your name</label>
+                  <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Your name</label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -383,13 +383,13 @@ export default function RegistrationScreen({ onComplete }: Props) {
                       placeholder="e.g. Ramesh Kumar"
                       value={formData.fullName}
                       onChange={(e) => updateField("fullName", e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
+                      className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600">Mobile number</label>
+                  <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Mobile number</label>
                   <div className="relative">
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -397,7 +397,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                       placeholder="10-digit number"
                       value={formData.phone}
                       onChange={(e) => updateField("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
+                      className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -405,7 +405,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
             )}
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-600">Email ID</label>
+              <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Email ID</label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
@@ -413,13 +413,13 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   placeholder="name@example.com"
                   value={formData.email}
                   onChange={(e) => updateField("email", e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-600">Password</label>
+              <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Password</label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
@@ -427,12 +427,12 @@ export default function RegistrationScreen({ onComplete }: Props) {
                   placeholder={isLogin ? "Password" : "Min 6 letters"}
                   value={formData.password}
                   onChange={(e) => updateField("password", e.target.value)}
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -441,7 +441,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
 
             {!isLogin && (
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-600">Re-enter password</label>
+                <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Re-enter password</label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
@@ -449,7 +449,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                     placeholder="Type again"
                     value={formData.confirmPassword}
                     onChange={(e) => updateField("confirmPassword", e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white"
+                    className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-indigo-500 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -477,7 +477,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -492,7 +492,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 type="button"
                 onClick={handleGuestSignIn}
                 disabled={loading}
-                className="text-center text-xs font-semibold text-slate-400 hover:text-slate-600 py-1 transition-colors cursor-pointer"
+                className="text-center text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 py-1 transition-colors cursor-pointer"
               >
                 Guest login
               </button>
@@ -506,7 +506,7 @@ export default function RegistrationScreen({ onComplete }: Props) {
                 setIsLogin(!isLogin);
                 setError("");
               }}
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-700 underline underline-offset-4 cursor-pointer"
+              className="text-xs font-bold text-indigo-600 dark:text-violet-400 hover:text-indigo-700 underline underline-offset-4 cursor-pointer"
             >
               {isLogin
                 ? "New user? Sign up"

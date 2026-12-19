@@ -95,7 +95,7 @@ export default function ArtisanCatalog() {
               className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                 selectedCategory === cat 
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/30' 
-                : 'bg-white text-slate-700 border-slate-200/90 hover:border-indigo-500/40'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-800 hover:border-indigo-500/40'
               }`}
             >
               {t(cat) || cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -115,9 +115,9 @@ export default function ArtisanCatalog() {
         ))}
 
         {filteredProducts.length === 0 && !productsLoading && (
-          <div className="col-span-2 py-16 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
-            <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-sm font-bold text-slate-700">No crafts found</p>
+          <div className="col-span-2 py-16 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <ShoppingBag className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No crafts found</p>
             <p className="text-xs text-slate-400">Try another search.</p>
           </div>
         )}
@@ -150,10 +150,10 @@ function ConsumerProductCard({
   return (
     <motion.div 
       whileHover={{ y: -3 }}
-      className="bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-500/40 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col cursor-pointer"
+      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500/40 dark:hover:border-violet-500/50 overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col cursor-pointer"
       onClick={onSelect}
     >
-      <div className="aspect-[4/3] sm:aspect-square bg-slate-100 relative overflow-hidden">
+      <div className="aspect-[4/3] sm:aspect-square bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
         <img 
           src={product.imageUrl} 
           alt={product.title} 
@@ -164,7 +164,7 @@ function ConsumerProductCard({
             e.stopPropagation();
             toggleFavorite(product.id);
           }}
-          className="absolute top-2.5 right-2.5 p-1.5 bg-white/90 backdrop-blur-sm rounded-xl text-slate-400 hover:text-rose-500 transition-colors shadow-xs"
+          className="absolute top-2.5 right-2.5 p-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-xl text-slate-400 hover:text-rose-500 transition-colors shadow-xs"
         >
           <Heart className={`w-4 h-4 transition-all ${favorited ? "fill-rose-500 text-rose-500 scale-110" : ""}`} />
         </button>
@@ -178,10 +178,10 @@ function ConsumerProductCard({
 
       <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
         <div>
-          <h4 className="font-bold text-xs sm:text-sm text-slate-900 leading-snug line-clamp-1 group-hover:text-indigo-600 transition-colors">
+          <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 leading-snug line-clamp-1 group-hover:text-indigo-600 dark:group-hover:text-violet-400 transition-colors">
             <TranslatedText text={product.title} lang={language} />
           </h4>
-          <p className="text-slate-900 font-extrabold text-base mt-1">₹{product.price}</p>
+          <p className="text-slate-900 dark:text-white font-extrabold text-base mt-1">₹{product.price}</p>
         </div>
         
         <button 

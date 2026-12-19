@@ -67,25 +67,25 @@ export default function ProductPurchaseModal({
     <>
       <AnimatePresence>
         {isOpen && !showUPI && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 dark:bg-black/75 backdrop-blur-sm">
             <div className="fixed inset-0" onClick={onClose} />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-100"
+              className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-100 dark:border-slate-800"
             >
               {/* Header */}
-              <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center">
                     <ShoppingBag className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">Buy craft</h3>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Buy craft</h3>
                 </div>
                 <button
                   onClick={onClose}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-white"
+                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-white dark:hover:bg-slate-800"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -93,43 +93,43 @@ export default function ProductPurchaseModal({
 
               {/* Product Info */}
               <form onSubmit={handlePlaceOrder} className="p-5 space-y-4">
-                <div className="flex gap-3 items-center bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                <div className="flex gap-3 items-center bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-100 dark:border-slate-700/80">
                   <img
                     src={product.imageUrl}
                     alt={product.title}
-                    className="w-16 h-16 rounded-xl object-cover bg-white border border-slate-200"
+                    className="w-16 h-16 rounded-xl object-cover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm text-slate-900 truncate">
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">
                       {product.title}
                     </h4>
-                    <span className="text-xs text-indigo-600 font-semibold">
+                    <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">
                       {product.category}
                     </span>
-                    <p className="text-base font-extrabold text-slate-900 mt-0.5">
+                    <p className="text-base font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
                       ₹{product.price}
                     </p>
                   </div>
                 </div>
 
                 {/* Quantity Selector */}
-                <div className="flex items-center justify-between p-3 bg-white rounded-2xl border border-slate-200">
-                  <span className="text-xs font-bold text-slate-700">Quantity</span>
+                <div className="flex items-center justify-between p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Quantity</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center transition-colors cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="font-extrabold text-sm w-4 text-center">
+                    <span className="font-extrabold text-sm text-slate-900 dark:text-slate-100 w-4 text-center">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(product.stock || 20, q + 1))}
-                      className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center transition-colors cursor-pointer"
                     >
                       +
                     </button>
@@ -138,8 +138,8 @@ export default function ProductPurchaseModal({
 
                 {/* Shipping Address */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                     Delivery address
                   </label>
                   <textarea
@@ -148,18 +148,18 @@ export default function ProductPurchaseModal({
                     value={shippingAddress}
                     onChange={(e) => setShippingAddress(e.target.value)}
                     placeholder="House no, area..."
-                    className="w-full p-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500 bg-white resize-none"
+                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 bg-white dark:bg-slate-800 resize-none"
                   />
                 </div>
 
                 {/* Total */}
-                <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-950">Total bill</span>
-                  <span className="text-xl font-black text-indigo-950">₹{totalPrice}</span>
+                <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-between">
+                  <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">Total bill</span>
+                  <span className="text-xl font-black text-indigo-950 dark:text-indigo-100">₹{totalPrice}</span>
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                  <p className="text-xs font-semibold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2">
                     {errorMsg}
                   </p>
                 )}

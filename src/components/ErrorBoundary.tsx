@@ -19,20 +19,20 @@ function ErrorFallback({ error, resetErrorBoundary }: { error: Error; resetError
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F0] flex items-center justify-center p-4">
-      <div className="bg-white p-8 rounded-3xl border border-[#141414]/10 shadow-xl max-w-md w-full text-center space-y-6">
-        <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto">
-          <AlertTriangle className="w-8 h-8 text-red-500" />
+    <div className="min-h-screen bg-[#F5F5F0] dark:bg-slate-950 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-[#141414]/10 dark:border-slate-800 shadow-xl max-w-md w-full text-center space-y-6">
+        <div className="w-16 h-16 bg-red-50 dark:bg-red-950/50 rounded-full flex items-center justify-center mx-auto">
+          <AlertTriangle className="w-8 h-8 text-red-500 dark:text-red-400" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold tracking-tight">App error</h2>
-          <p className="text-[#141414]/60 text-sm leading-relaxed">
+          <h2 className="text-2xl font-bold tracking-tight text-[#141414] dark:text-slate-100">App error</h2>
+          <p className="text-[#141414]/60 dark:text-slate-400 text-sm leading-relaxed">
             {errorMessage}
           </p>
         </div>
         <button
           onClick={resetErrorBoundary}
-          className="w-full py-4 bg-[#141414] text-white rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-all"
+          className="w-full py-4 bg-[#141414] dark:bg-indigo-600 text-white rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-all"
         >
           Reload app
         </button>

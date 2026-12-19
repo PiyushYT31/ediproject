@@ -336,7 +336,7 @@ function WorkSphereApp() {
   // First-load GPS detection screen (when no saved location in localStorage)
   if (isInitialDetecting) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#FFFFFF] dark:bg-slate-950 flex items-center justify-center p-6">
         <div className="max-w-xs w-full text-center space-y-5">
           <div className="relative mx-auto w-20 h-20 flex items-center justify-center">
             <motion.div
@@ -350,10 +350,10 @@ function WorkSphereApp() {
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-lg font-black text-slate-900 tracking-tight">
+            <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
               Detecting your location...
             </h2>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               Finding nearby workers and local shops
             </p>
           </div>
@@ -365,7 +365,7 @@ function WorkSphereApp() {
   // Auth loading state
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <motion.div
             animate={{ rotate: 360 }}
@@ -489,14 +489,14 @@ function WorkSphereApp() {
             )}
 
             {/* Hyperlocal Discovery Filter Tabs (Workers vs Artisans vs Hardware) */}
-            <div className="flex bg-slate-200/70 p-1 rounded-2xl">
+            <div className="flex bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-2xl">
               <button
                 onClick={() => setDiscoveryMode("workers")}
                 className={cn(
                   "flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
                   discoveryMode === "workers"
-                    ? "bg-white text-indigo-600 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-violet-400 shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 )}
               >
                 Daily workers
@@ -510,8 +510,8 @@ function WorkSphereApp() {
                 className={cn(
                   "flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
                   discoveryMode === "artisans"
-                    ? "bg-white text-indigo-600 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-violet-400 shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 )}
               >
                 Local crafts
@@ -524,8 +524,8 @@ function WorkSphereApp() {
                 className={cn(
                   "flex-1 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
                   discoveryMode === "hardware"
-                    ? "bg-white text-indigo-600 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-violet-400 shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 )}
               >
                 Hardware shops
@@ -534,13 +534,13 @@ function WorkSphereApp() {
 
             {/* Search Header Bar */}
             <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-600 transition-colors" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-600 dark:group-focus-within:text-violet-400 transition-colors" />
               <input
                 type="text"
                 placeholder={t("searchPlaceholder") || "Search plumber, painter..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-24 py-3.5 bg-white border border-slate-200/90 rounded-2xl focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 text-xs sm:text-sm font-medium transition-all shadow-xs"
+                className="w-full pl-11 pr-24 py-3.5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl focus:outline-none focus:border-indigo-500 dark:focus:border-violet-500 focus:ring-4 focus:ring-indigo-500/10 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 transition-all shadow-xs"
               />
               <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {/* Voice Search Button */}
@@ -551,7 +551,7 @@ function WorkSphereApp() {
                     "p-2 rounded-xl transition-all cursor-pointer",
                     isListening
                       ? "bg-rose-500 text-white animate-pulse"
-                      : "hover:bg-slate-100 text-slate-400 hover:text-indigo-600"
+                      : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-indigo-600 dark:hover:text-violet-400"
                   )}
                 >
                   {isListening ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
@@ -564,8 +564,8 @@ function WorkSphereApp() {
                   className={cn(
                     "p-2 rounded-xl transition-all cursor-pointer",
                     showFilters || minRating > 0
-                      ? "bg-indigo-50 text-indigo-600 font-bold"
-                      : "hover:bg-slate-100 text-slate-400 hover:text-slate-700"
+                      ? "bg-indigo-50 dark:bg-violet-950 text-indigo-600 dark:text-violet-400 font-bold"
+                      : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                   )}
                 >
                   <SlidersHorizontal className="w-4 h-4" />
@@ -580,14 +580,14 @@ function WorkSphereApp() {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3 overflow-hidden"
+                  className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">Minimum rating</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Minimum rating</span>
                     {minRating > 0 && (
                       <button
                         onClick={() => setMinRating(0)}
-                        className="text-xs text-indigo-600 hover:underline font-semibold cursor-pointer"
+                        className="text-xs text-indigo-600 dark:text-violet-400 hover:underline font-semibold cursor-pointer"
                       >
                         Reset
                       </button>
@@ -602,7 +602,7 @@ function WorkSphereApp() {
                           "px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer flex items-center gap-1",
                           minRating === rating
                             ? "bg-indigo-600 text-white border-indigo-600"
-                            : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
+                            : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-300"
                         )}
                       >
                         {rating === 0 ? "All" : (
@@ -652,8 +652,8 @@ function WorkSphereApp() {
                         <ShopkeeperCard key={shop.uid} shop={shop} />
                       ))
                   ) : (
-                    <div className="py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
-                      <p className="text-sm font-bold text-slate-700">No shops yet</p>
+                    <div className="py-16 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No shops yet</p>
                       <p className="text-xs text-slate-400">Shops will show here.</p>
                     </div>
                   )}
@@ -708,15 +708,15 @@ function WorkSphereApp() {
                     {/* List / Map Switch */}
                     <button
                       onClick={() => setViewMode(viewMode === "list" ? "map" : "list")}
-                      className="flex items-center gap-1.5 text-xs font-bold bg-white border border-slate-200/90 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-all cursor-pointer shadow-2xs"
+                      className="flex items-center gap-1.5 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer shadow-2xs"
                     >
                       {viewMode === "list" ? (
                         <>
-                          <MapIcon className="w-3.5 h-3.5 text-indigo-600" /> {t("mapView") || "Map view"}
+                          <MapIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-violet-400" /> {t("mapView") || "Map view"}
                         </>
                       ) : (
                         <>
-                          <List className="w-3.5 h-3.5 text-indigo-600" /> {t("listView") || "List view"}
+                          <List className="w-3.5 h-3.5 text-indigo-600 dark:text-violet-400" /> {t("listView") || "List view"}
                         </>
                       )}
                     </button>
@@ -745,8 +745,8 @@ function WorkSphereApp() {
                           />
                         ))
                       ) : (
-                        <div className="py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
-                          <p className="text-sm font-bold text-slate-700">
+                        <div className="py-16 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+                          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                             {t("noWorkers") || "No workers found"}
                           </p>
                           <p className="text-xs text-slate-400">
@@ -785,16 +785,16 @@ function WorkSphereApp() {
           >
             <div className="flex items-center justify-between px-1">
               <div>
-                <h2 className="text-lg font-black text-slate-900 tracking-tight">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                   {t("nearbyWorkers") || "Workers nearby"}
                 </h2>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                   Within 25 km of {userLocation.city || "you"}
                 </p>
               </div>
               <button
                 onClick={() => setNearbyViewMode(nearbyViewMode === "list" ? "map" : "list")}
-                className="w-9 h-9 bg-slate-900 hover:bg-slate-800 text-white rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs"
+                className="w-9 h-9 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs"
               >
                 {nearbyViewMode === "list" ? <MapIcon className="w-4 h-4" /> : <List className="w-4 h-4" />}
               </button>
@@ -817,15 +817,15 @@ function WorkSphereApp() {
                   />
                 ))
               ) : (
-                <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3 shadow-xs">
-                  <div className="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-3 shadow-xs">
+                  <div className="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
                     <MapIcon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-800">
+                    <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
                       {t("noWorkersNearby") || "No workers nearby"}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
                       Try changing your area.
                     </p>
                   </div>
@@ -846,12 +846,12 @@ function WorkSphereApp() {
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
               <div>
-                <h2 className="text-lg font-black text-slate-900 tracking-tight">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                   {userProfile?.role === UserRole.WORKER
                     ? t("jobs") || "My jobs"
                     : "Jobs & orders"}
                 </h2>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                   {userProfile?.role === UserRole.WORKER
                     ? "Manage your jobs"
                     : "Track jobs and orders"}
@@ -859,14 +859,14 @@ function WorkSphereApp() {
               </div>
 
               {userProfile?.role === UserRole.WORKER ? (
-                <div className="flex bg-slate-200/70 p-1 rounded-xl shrink-0">
+                <div className="flex bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl shrink-0">
                   <button
                     onClick={() => setJobsView("bookings")}
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                       jobsView === "bookings"
-                        ? "bg-white text-slate-900 shadow-xs"
-                        : "text-slate-500 hover:text-slate-800"
+                        ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                        : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                     )}
                   >
                     {t("myBookings") || "My bookings"}
@@ -876,27 +876,27 @@ function WorkSphereApp() {
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                       jobsView === "assignments"
-                        ? "bg-white text-slate-900 shadow-xs"
-                        : "text-slate-500 hover:text-slate-800"
+                        ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                        : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                     )}
                   >
                     {t("workAssigned") || "New jobs"}
                   </button>
                 </div>
               ) : (
-                <div className="flex bg-slate-200/70 p-1 rounded-xl shrink-0">
+                <div className="flex bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl shrink-0">
                   <button
                     onClick={() => setCustomerJobsSubTab("services")}
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
                       customerJobsSubTab === "services"
-                        ? "bg-white text-slate-900 shadow-xs"
-                        : "text-slate-500 hover:text-slate-800"
+                        ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                        : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                     )}
                   >
                     <span>My bookings</span>
                     {jobs.filter((j) => j.consumerId === user?.uid).length > 0 && (
-                      <span className="w-4 h-4 rounded-full bg-slate-900 text-white text-[10px] flex items-center justify-center font-bold">
+                      <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-violet-600 text-white text-[10px] flex items-center justify-center font-bold">
                         {jobs.filter((j) => j.consumerId === user?.uid).length}
                       </span>
                     )}
@@ -906,8 +906,8 @@ function WorkSphereApp() {
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5",
                       customerJobsSubTab === "orders"
-                        ? "bg-white text-slate-900 shadow-xs"
-                        : "text-slate-500 hover:text-slate-800"
+                        ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                        : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                     )}
                   >
                     <span>Orders</span>
@@ -947,11 +947,11 @@ function WorkSphereApp() {
                     }
 
                     return (
-                      <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-                        <p className="font-bold text-base text-slate-800">
+                      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-2">
+                        <p className="font-bold text-base text-slate-800 dark:text-slate-100">
                           {t("noJobsFound") || "No jobs yet"}
                         </p>
-                        <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
                           {jobsView === "bookings"
                             ? "Book a worker to start."
                             : "No new jobs yet."}
@@ -989,9 +989,9 @@ function WorkSphereApp() {
                       );
                     })
                   ) : (
-                    <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-                      <p className="font-bold text-base text-slate-800">No craft orders</p>
-                      <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-2">
+                      <p className="font-bold text-base text-slate-800 dark:text-slate-100">No craft orders</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
                         Browse local crafts to order.
                       </p>
                     </div>
@@ -1014,7 +1014,7 @@ function WorkSphereApp() {
             {portalView === "profile" ? (
               <>
                 {/* User Info Card */}
-                <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+                <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
                   <div className="flex items-center gap-4">
                     <ProfileImageUploader
                       currentPhotoURL={userProfile?.photoURL || user.photoURL || undefined}
@@ -1030,15 +1030,15 @@ function WorkSphereApp() {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-slate-900 truncate">
+                        <h3 className="text-lg font-bold text-slate-900 dark:text-white truncate">
                           {user.displayName || t("guestUser") || "User"}
                         </h3>
                         {userProfile?.role === UserRole.WORKER && (
                           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                      <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
+                      <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-violet-950 text-indigo-700 dark:text-violet-300 text-[11px] font-bold uppercase tracking-wider">
                         {t(userProfile?.role || "consumer")}
                       </div>
                     </div>
@@ -1221,25 +1221,25 @@ function WorkSphereApp() {
               initial={{ y: 32, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 32, opacity: 0 }}
-              className="relative z-10 w-full sm:max-w-lg bg-[#FFFFFF] rounded-t-3xl sm:rounded-3xl border border-[#E5E7EB] shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
+              className="relative z-10 w-full sm:max-w-lg bg-[#FFFFFF] dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-[#E5E7EB] dark:border-slate-800 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
             >
-              <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between bg-[#F5F5F5]">
+              <div className="px-5 py-4 border-b border-[#E5E7EB] dark:border-slate-800 flex items-center justify-between bg-[#F5F5F5] dark:bg-slate-950/60">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-[#6E42E5] text-white flex items-center justify-center">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900">
+                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                       Pick your location
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Show services & shops near you
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => dismissLocationFallback()}
-                  className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:bg-[#E5E7EB]/50 text-slate-700 cursor-pointer"
+                  className="p-2 rounded-xl bg-[#FFFFFF] dark:bg-slate-800 border border-[#E5E7EB] dark:border-slate-700 hover:bg-[#E5E7EB]/50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
                   aria-label="Close location picker"
                 >
                   <X className="w-4 h-4" />
@@ -1248,8 +1248,8 @@ function WorkSphereApp() {
 
               <div className="p-5 overflow-y-auto space-y-4">
                 {locationError && (
-                  <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-rose-700">
+                  <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-rose-700 dark:text-rose-300">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{locationError}</span>
                     </div>
@@ -1273,7 +1273,7 @@ function WorkSphereApp() {
                 />
               </div>
 
-              <div className="px-5 py-3.5 border-t border-[#E5E7EB] bg-[#F5F5F5] flex items-center justify-between gap-3">
+              <div className="px-5 py-3.5 border-t border-[#E5E7EB] dark:border-slate-800 bg-[#F5F5F5] dark:bg-slate-950/60 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={async () => {
@@ -1281,7 +1281,7 @@ function WorkSphereApp() {
                     if (ok) setIsLocationModalOpen(false);
                   }}
                   disabled={isLocating}
-                  className="px-3.5 py-2 rounded-xl border border-[#6E42E5] bg-[#FFFFFF] text-[#6E42E5] hover:bg-[#6E42E5] hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-3.5 py-2 rounded-xl border border-[#6E42E5] dark:border-violet-500 bg-[#FFFFFF] dark:bg-slate-900 text-[#6E42E5] dark:text-violet-300 hover:bg-[#6E42E5] hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   {isLocating ? "Detecting..." : "Try Again"}
@@ -1317,10 +1317,10 @@ function ProfileOption({
       className={cn(
         "w-full text-left px-5 py-4 rounded-2xl border transition-all font-bold text-xs flex items-center justify-between group cursor-pointer",
         variant === "default"
-          ? "bg-white border-slate-200/90 text-slate-800 hover:border-indigo-500/40 hover:shadow-xs"
+          ? "bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:border-indigo-500/40 hover:shadow-xs"
           : variant === "accent"
           ? "bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-xs shadow-indigo-600/20"
-          : "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100"
+          : "bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950"
       )}
     >
       <span>{label}</span>

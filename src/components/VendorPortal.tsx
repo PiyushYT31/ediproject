@@ -60,11 +60,11 @@ export default function VendorPortal() {
       {/* Top Header */}
       <div className="flex items-center justify-between px-1">
         <div>
-          <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <Store className="w-5 h-5 text-indigo-600" />
+          <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <Store className="w-5 h-5 text-indigo-600 dark:text-violet-400" />
             {t('inventory') || "Shop dashboard"}
           </h2>
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
             Manage shop items and part orders
           </p>
         </div>
@@ -79,11 +79,11 @@ export default function VendorPortal() {
       </div>
 
       {/* Tabs */}
-      <div className="flex bg-slate-200/60 p-1 rounded-2xl">
+      <div className="flex bg-slate-200/60 dark:bg-slate-800 p-1 rounded-2xl">
         <button
           onClick={() => setActiveTab("stock")}
           className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === "stock" ? "bg-white shadow-xs text-slate-900" : "text-slate-500 hover:text-slate-900"
+            activeTab === "stock" ? "bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
           }`}
         >
           Shop stock ({inventory.length})
@@ -91,7 +91,7 @@ export default function VendorPortal() {
         <button
           onClick={() => setActiveTab("orders")}
           className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === "orders" ? "bg-white shadow-xs text-slate-900" : "text-slate-500 hover:text-slate-900"
+            activeTab === "orders" ? "bg-white dark:bg-slate-900 shadow-xs text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
           }`}
         >
           Orders ({orders.length})
@@ -105,9 +105,9 @@ export default function VendorPortal() {
           ) : orders.length > 0 ? (
             orders.map((order) => <VendorOrderItem key={order.id} order={order} />)
           ) : (
-            <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
-              <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto" />
-              <p className="text-sm font-bold text-slate-700">No orders yet</p>
+            <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+              <ShoppingBag className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No orders yet</p>
               <p className="text-xs text-slate-400">Customer part orders show here.</p>
             </div>
           )}
@@ -122,7 +122,7 @@ export default function VendorPortal() {
           placeholder={t('searchInventory') || "Search items..."}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200/90 rounded-2xl focus:outline-none focus:border-indigo-500 text-xs font-medium transition-all shadow-xs"
+          className="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl focus:outline-none focus:border-indigo-500 text-xs font-medium text-slate-900 dark:text-slate-100 transition-all shadow-xs"
         />
       </div>
 
@@ -137,19 +137,19 @@ export default function VendorPortal() {
               layout
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between shadow-2xs hover:shadow-xs transition-all"
+              className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-2xs hover:shadow-xs transition-all"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-11 h-11 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 bg-indigo-50 dark:bg-violet-950 text-indigo-600 dark:text-violet-400 rounded-xl flex items-center justify-center shrink-0">
                   <Package className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-bold text-sm text-slate-900 truncate">{item.name}</h3>
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">{item.name}</h3>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded-md text-slate-600">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md text-slate-600 dark:text-slate-300">
                       {t(item.category) || item.category}
                     </span>
-                    <span className="text-xs font-extrabold text-slate-800">
+                    <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
                       ₹{item.price} <span className="text-slate-400 font-normal text-[11px]">/ {item.unit}</span>
                     </span>
                   </div>
@@ -158,14 +158,14 @@ export default function VendorPortal() {
               <div className="flex items-center gap-1 shrink-0">
                 <button 
                   onClick={() => setEditingItem(item)}
-                  className="p-2 hover:bg-slate-100 rounded-xl transition-colors text-slate-400 hover:text-indigo-600 cursor-pointer"
+                  className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors text-slate-400 hover:text-indigo-600 dark:hover:text-violet-400 cursor-pointer"
                   title="Edit item"
                 >
                   <Edit3 className="w-4 h-4" />
                 </button>
                 <button 
                   onClick={() => handleDelete(item.id)}
-                  className="p-2 hover:bg-rose-50 rounded-xl transition-colors text-slate-400 hover:text-rose-600 cursor-pointer"
+                  className="p-2 hover:bg-rose-50 dark:hover:bg-rose-950 rounded-xl transition-colors text-slate-400 hover:text-rose-600 cursor-pointer"
                   title="Delete item"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -174,9 +174,9 @@ export default function VendorPortal() {
             </motion.div>
           ))
         ) : (
-          <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200 space-y-2">
-            <Package className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-sm font-bold text-slate-700">{t('noInventory') || "No items yet"}</p>
+          <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+            <Package className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{t('noInventory') || "No items yet"}</p>
             <p className="text-xs text-slate-400">Tap '+ Add item' to add.</p>
           </div>
         )}
@@ -215,33 +215,33 @@ function VendorOrderItem({ order }: { key?: string | number; order: Order }) {
   };
 
   return (
-    <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+    <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 bg-indigo-50 dark:bg-violet-950 text-indigo-600 dark:text-violet-400 rounded-xl flex items-center justify-center shrink-0">
             <ShoppingBag className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-slate-900 truncate">
+            <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
               {order.productTitle || `Item #${order.productId.slice(0, 6)}`}
             </p>
-            <p className="text-xs text-slate-500">
-              Qty: {order.quantity || 1} • Total: <strong className="text-slate-900">₹{order.totalPrice}</strong>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Qty: {order.quantity || 1} • Total: <strong className="text-slate-900 dark:text-white">₹{order.totalPrice}</strong>
             </p>
           </div>
         </div>
-        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
           {order.status}
         </span>
       </div>
 
       {order.shippingAddress && (
-        <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-          <span className="font-bold text-slate-500">Delivery:</span> {order.shippingAddress}
+        <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl border border-slate-100 dark:border-slate-700">
+          <span className="font-bold text-slate-500 dark:text-slate-400">Delivery:</span> {order.shippingAddress}
         </p>
       )}
 
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
         {order.status === OrderStatus.PENDING && (
           <button
             disabled={updating}
@@ -323,20 +323,20 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
         initial={{ scale: 0.95, opacity: 0, y: 15 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 15 }}
-        className="relative z-10 w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl p-6 border border-slate-100"
+        className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl p-6 border border-slate-100 dark:border-slate-800"
       >
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
             {item ? t('editItem') || "Edit item" : t('addItem') || "Add item"}
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-xl text-slate-400 hover:text-slate-700 transition-colors cursor-pointer">
+          <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
               {t('itemName') || "Item name"}
             </label>
             <input
@@ -345,13 +345,13 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
               placeholder="e.g. PVC Pipe 1 inch"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
+              className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:outline-none transition-all"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                 {t('price') || "Price (₹)"}
               </label>
               <input
@@ -360,11 +360,11 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
                 min="0"
                 value={formData.price || ""}
                 onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) || 0 })}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:outline-none transition-all"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                 {t('unit') || "Unit"}
               </label>
               <input
@@ -373,19 +373,19 @@ function InventoryModal({ item, onClose }: { item: InventoryItem | null; onClose
                 placeholder="piece / kg"
                 value={formData.unit}
                 onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:outline-none transition-all"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
               {t('category') || "Category"}
             </label>
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:bg-white focus:border-indigo-500 focus:outline-none transition-all"
+              className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:outline-none transition-all"
             >
               {MATERIAL_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>

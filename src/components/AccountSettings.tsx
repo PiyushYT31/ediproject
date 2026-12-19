@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  X, ChevronLeft, User, Phone, Mail, MapPin, Home, Hash,
-  CheckCircle2, Loader2, AlertCircle, Navigation, Save
+  ChevronLeft, User, Phone, Mail, MapPin, Home, Hash,
+  CheckCircle2, Loader2, AlertCircle, Navigation, Save, Sun, Moon
 } from "lucide-react";
 import { auth, db } from "../firebase";
-import { doc, updateDoc, getDoc } from "firebase/firestore";
-import { useI18n } from "../lib/i18n";
-import { cn } from "../lib/utils";
+import { doc, updateDoc } from "firebase/firestore";
+import { useApp } from "../context/AppContext";
 import { INDIAN_STATES } from "../data/indianGeography";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -46,7 +45,7 @@ function MapClickHandler({
 }
 
 export default function AccountSettings({ onClose, userProfile }: Props) {
-  const { t } = useI18n();
+  const { isDarkMode, toggleDarkMode } = useApp();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -195,24 +194,24 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[80] bg-[#F5F5F0] overflow-y-auto"
+      className="fixed inset-0 z-[80] bg-[#F5F5F0] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-y-auto"
     >
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-[#141414]/10 px-5 py-4 flex items-center gap-4 shadow-sm">
+      <div className="sticky top-0 z-10 bg-white/90 dark:bg-slate-900/95 backdrop-blur-md border-b border-[#141414]/10 dark:border-slate-800 px-5 py-4 flex items-center gap-4 shadow-sm">
         <button
           onClick={onClose}
-          className="w-10 h-10 rounded-full bg-[#141414]/5 hover:bg-[#141414]/10 flex items-center justify-center transition-colors"
+          className="w-10 h-10 rounded-full bg-[#141414]/5 dark:bg-slate-800 hover:bg-[#141414]/10 dark:hover:bg-slate-700 flex items-center justify-center transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
         <div className="flex-1">
           <h1 className="text-lg font-bold tracking-tight">Account settings</h1>
-          <p className="text-xs text-[#141414]/40 font-medium">Update your info</p>
+          <p className="text-xs text-[#141414]/40 dark:text-slate-400 font-medium">Update your info</p>
         </div>
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#141414] text-white rounded-xl font-bold text-sm hover:bg-[#141414]/90 transition-all disabled:opacity-50"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[#141414] dark:bg-[#6E42E5] text-white rounded-xl font-bold text-sm hover:bg-[#141414]/90 dark:hover:bg-[#5B32CF] transition-all disabled:opacity-50"
         >
           {saving ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -257,13 +256,43 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           )}
         </AnimatePresence>
 
+        {/* ── Appearance / Dark Mode Toggle ───────────── */}
+        <section className="bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+              {isDarkMode ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Dark mode</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {isDarkMode ? "Dark theme active" : "Light theme active"}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isDarkMode}
+            onClick={toggleDarkMode}
+            className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer shrink-0 ${
+              isDarkMode ? "bg-[#6E42E5]" : "bg-slate-300"
+            }`}
+          >
+            <span
+              className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                isDarkMode ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
+          </button>
+        </section>
+
         {/* ── Personal Info ───────────────────────────── */}
         <section className="space-y-4">
           <SectionLabel icon={<User className="w-4 h-4" />} title="My details" />
 
           {/* Name — READ ONLY */}
           <FieldGroup label="Your name" hint="Fixed">
-            <div className="w-full px-4 py-4 bg-[#141414]/5 border border-[#141414]/5 rounded-xl font-bold text-sm text-[#141414]/50 cursor-not-allowed select-none">
+            <div className="w-full px-4 py-4 bg-[#141414]/5 dark:bg-slate-900 border border-[#141414]/5 dark:border-slate-800 rounded-xl font-bold text-sm text-[#141414]/50 dark:text-slate-400 cursor-not-allowed select-none">
               {userProfile?.displayName || auth.currentUser?.displayName || "—"}
             </div>
           </FieldGroup>
@@ -271,8 +300,8 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           {/* Email — READ ONLY */}
           <FieldGroup label="Email ID" hint="Fixed">
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/25" />
-              <div className="w-full pl-11 pr-4 py-4 bg-[#141414]/5 border border-[#141414]/5 rounded-xl font-medium text-sm text-[#141414]/50 cursor-not-allowed">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/25 dark:text-slate-500" />
+              <div className="w-full pl-11 pr-4 py-4 bg-[#141414]/5 dark:bg-slate-900 border border-[#141414]/5 dark:border-slate-800 rounded-xl font-medium text-sm text-[#141414]/50 dark:text-slate-400 cursor-not-allowed">
                 {form.email || "—"}
               </div>
             </div>
@@ -281,13 +310,13 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           {/* Phone */}
           <FieldGroup label="Mobile number">
             <div className="relative">
-              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/30" />
+              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/30 dark:text-slate-500" />
               <input
                 type="tel"
                 placeholder="10-digit number"
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="w-full pl-11 pr-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+                className="w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
               />
             </div>
           </FieldGroup>
@@ -298,16 +327,16 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           <SectionLabel icon={<MapPin className="w-4 h-4" />} title="Your area" />
 
           {/* OpenStreetMap */}
-          <div className="bg-white rounded-2xl border border-[#141414]/10 overflow-hidden shadow-sm">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#141414]/10 dark:border-slate-800 overflow-hidden shadow-sm">
             {/* Map controls bar */}
-            <div className="px-4 py-3 border-b border-[#141414]/5 flex items-center justify-between">
-              <p className="text-xs font-bold text-[#141414]/50 uppercase tracking-widest">
+            <div className="px-4 py-3 border-b border-[#141414]/5 dark:border-slate-800 flex items-center justify-between">
+              <p className="text-xs font-bold text-[#141414]/50 dark:text-slate-400 uppercase tracking-widest">
                 Pin on map
               </p>
               <button
                 onClick={handleDetectGPS}
                 disabled={gpsLoading}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141414] text-white rounded-lg text-xs font-bold hover:bg-[#141414]/80 transition-all disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141414] dark:bg-[#6E42E5] text-white rounded-lg text-xs font-bold hover:bg-[#141414]/80 dark:hover:bg-[#5B32CF] transition-all disabled:opacity-50"
               >
                 {gpsLoading ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -336,8 +365,8 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
               </MapContainer>
             </div>
 
-            <div className="px-4 py-2.5 bg-[#141414]/3">
-              <p className="text-[10px] font-medium text-[#141414]/40">
+            <div className="px-4 py-2.5 bg-[#141414]/3 dark:bg-slate-800/70">
+              <p className="text-[10px] font-medium text-[#141414]/40 dark:text-slate-400">
                 📍 Tap map or use GPS.
               </p>
             </div>
@@ -350,7 +379,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="bg-amber-50 border border-amber-200 text-amber-700 px-4 py-3 rounded-xl flex items-center gap-2 text-sm font-medium"
+                className="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 px-4 py-3 rounded-xl flex items-center gap-2 text-sm font-medium"
               >
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 {gpsError}
@@ -361,13 +390,13 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           {/* Address text */}
           <FieldGroup label="Your address">
             <div className="relative">
-              <Home className="absolute left-4 top-4 w-4 h-4 text-[#141414]/30" />
+              <Home className="absolute left-4 top-4 w-4 h-4 text-[#141414]/30 dark:text-slate-500" />
               <textarea
                 placeholder="House no, area"
                 value={form.address}
                 onChange={(e) => update("address", e.target.value)}
                 rows={2}
-                className="w-full pl-11 pr-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm resize-none"
+                className="w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm resize-none text-slate-900 dark:text-slate-100"
               />
             </div>
           </FieldGroup>
@@ -378,7 +407,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
               <select
                 value={form.state}
                 onChange={handleStateChange}
-                className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+                className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
               >
                 <option value="">Pick state</option>
                 {INDIAN_STATES.map((s) => (
@@ -394,7 +423,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
                 value={form.city}
                 onChange={(e) => update("city", e.target.value)}
                 disabled={!form.state}
-                className="w-full px-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm disabled:opacity-40"
+                className="w-full px-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm disabled:opacity-40 text-slate-900 dark:text-slate-100"
               >
                 <option value="">Pick city</option>
                 {availableCities.map((c) => (
@@ -409,22 +438,22 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
           {/* Pincode */}
           <FieldGroup label="Pincode">
             <div className="relative">
-              <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/30" />
+              <Hash className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#141414]/30 dark:text-slate-500" />
               <input
                 type="text"
                 placeholder="6-digit pincode"
                 value={form.pincode}
                 onChange={(e) => update("pincode", e.target.value.replace(/\D/g, "").slice(0, 6))}
-                className="w-full pl-11 pr-4 py-4 bg-white border border-[#141414]/10 rounded-xl focus:outline-none focus:border-[#141414] transition-all font-medium text-sm"
+                className="w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-900 border border-[#141414]/10 dark:border-slate-700 rounded-xl focus:outline-none focus:border-[#141414] dark:focus:border-violet-400 transition-all font-medium text-sm text-slate-900 dark:text-slate-100"
               />
             </div>
           </FieldGroup>
         </section>
 
         {/* Demo Data / Seeding */}
-        <section className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <section className="bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-3">
           <div>
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">Sample data</h3>
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">Sample data</h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
               Add sample workers and shops.
             </p>
@@ -436,7 +465,7 @@ export default function AccountSettings({ onClose, userProfile }: Props) {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full py-5 bg-[#141414] text-white rounded-2xl font-bold text-base hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-[#141414]/20 flex items-center justify-center gap-2 disabled:opacity-60"
+          className="w-full py-5 bg-[#141414] dark:bg-[#6E42E5] text-white rounded-2xl font-bold text-base hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-[#141414]/20 flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {saving ? (
             <Loader2 className="w-5 h-5 animate-spin" />
@@ -463,10 +492,10 @@ function SectionLabel({
 }) {
   return (
     <div className="flex items-center gap-2 px-1">
-      <div className="w-6 h-6 rounded-lg bg-[#141414] text-white flex items-center justify-center">
+      <div className="w-6 h-6 rounded-lg bg-[#141414] dark:bg-[#6E42E5] text-white flex items-center justify-center">
         {icon}
       </div>
-      <h2 className="text-xs font-black uppercase tracking-widest text-[#141414]/50">
+      <h2 className="text-xs font-black uppercase tracking-widest text-[#141414]/50 dark:text-slate-400">
         {title}
       </h2>
     </div>
@@ -485,11 +514,11 @@ function FieldGroup({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between px-1">
-        <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40">
+        <label className="text-xs font-bold uppercase tracking-widest text-[#141414]/40 dark:text-slate-400">
           {label}
         </label>
         {hint && (
-          <span className="text-[10px] text-[#141414]/30 font-medium italic">
+          <span className="text-[10px] text-[#141414]/30 dark:text-slate-500 font-medium italic">
             {hint}
           </span>
         )}

@@ -33,16 +33,16 @@ export default function NotificationDrawer({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="relative z-10 w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[85vh]"
+            className="relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh]"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-950/60">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-violet-950 flex items-center justify-center text-indigo-600 dark:text-violet-400">
                   <Bell className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-800">Updates</h3>
+                  <h3 className="text-sm font-bold text-slate-800 dark:text-white">Updates</h3>
                   <p className="text-[11px] text-slate-400 font-medium">
                     {unreadCount > 0 ? `${unreadCount} new` : "No new updates"}
                   </p>
@@ -53,7 +53,7 @@ export default function NotificationDrawer({
                   <button
                     onClick={markAllNotificationsAsRead}
                     title="Read all"
-                    className="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg hover:bg-white transition-colors"
+                    className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-violet-400 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors"
                   >
                     <CheckCheck className="w-4 h-4" />
                   </button>
@@ -62,14 +62,14 @@ export default function NotificationDrawer({
                   <button
                     onClick={clearNotifications}
                     title="Clear"
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white transition-colors"
+                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 )}
                 <button
                   onClick={onClose}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-white transition-colors ml-1"
+                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors ml-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -77,14 +77,14 @@ export default function NotificationDrawer({
             </div>
 
             {/* List */}
-            <div className="overflow-y-auto divide-y divide-slate-50 p-2 space-y-1">
+            <div className="overflow-y-auto divide-y divide-slate-50 dark:divide-slate-800 p-2 space-y-1">
               {notifications.length === 0 ? (
                 <div className="py-12 px-6 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center mx-auto text-slate-300">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-300 dark:text-slate-600">
                     <Sparkles className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-700">No updates yet</p>
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">No updates yet</p>
                     <p className="text-xs text-slate-400 mt-0.5">
                       Job updates show here.
                     </p>
@@ -103,17 +103,17 @@ export default function NotificationDrawer({
                     }}
                     className={`p-3.5 rounded-2xl transition-all cursor-pointer flex gap-3 text-left ${
                       item.read
-                        ? "hover:bg-slate-50 opacity-80"
-                        : "bg-indigo-50/50 hover:bg-indigo-50/80 border border-indigo-100/60"
+                        ? "hover:bg-slate-50 dark:hover:bg-slate-800 opacity-80"
+                        : "bg-indigo-50/50 dark:bg-violet-950/40 hover:bg-indigo-50/80 dark:hover:bg-violet-950/60 border border-indigo-100/60 dark:border-violet-800"
                     }`}
                   >
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         item.type === "job"
-                          ? "bg-indigo-100 text-indigo-700"
+                          ? "bg-indigo-100 dark:bg-violet-950 text-indigo-700 dark:text-violet-300"
                           : item.type === "order"
-                          ? "bg-amber-100 text-amber-700"
-                          : "bg-slate-100 text-slate-700"
+                          ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                       }`}
                     >
                       {item.type === "job" ? (
@@ -125,14 +125,14 @@ export default function NotificationDrawer({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-xs font-bold text-slate-900 truncate">
+                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                           {item.title}
                         </p>
                         <span className="text-[10px] text-slate-400 shrink-0">
                           {formatTimeAgo(item.timestamp)}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2 leading-relaxed">
                         {item.message}
                       </p>
                     </div>

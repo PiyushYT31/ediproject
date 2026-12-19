@@ -20,37 +20,37 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
     switch (status) {
       case OrderStatus.PENDING:
         return {
-          bg: "bg-amber-50 text-amber-700 border-amber-200/80",
+          bg: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60",
           icon: Clock,
           label: "Order placed",
         };
       case OrderStatus.CONFIRMED:
         return {
-          bg: "bg-blue-50 text-blue-700 border-blue-200/80",
+          bg: "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200/80 dark:border-blue-800/60",
           icon: CheckCircle,
           label: "Confirmed",
         };
       case OrderStatus.SHIPPED:
         return {
-          bg: "bg-purple-50 text-purple-700 border-purple-200/80",
+          bg: "bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200/80 dark:border-purple-800/60",
           icon: Truck,
           label: "On the way",
         };
       case OrderStatus.DELIVERED:
         return {
-          bg: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+          bg: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60",
           icon: CheckCircle,
           label: "Delivered",
         };
       case OrderStatus.CANCELLED:
         return {
-          bg: "bg-rose-50 text-rose-700 border-rose-200/80",
+          bg: "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60",
           icon: AlertCircle,
           label: "Cancelled",
         };
       default:
         return {
-          bg: "bg-slate-50 text-slate-700 border-slate-200",
+          bg: "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700",
           icon: Clock,
           label: status,
         };
@@ -71,12 +71,12 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs hover:shadow-md transition-all space-y-4"
+      className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs hover:shadow-md transition-all space-y-4"
     >
       {/* Top Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100/80 flex items-center justify-center shrink-0 overflow-hidden">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100/80 dark:border-indigo-900/60 flex items-center justify-center shrink-0 overflow-hidden">
             {order.productImage ? (
               <img
                 src={order.productImage}
@@ -84,21 +84,21 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <Package className="w-6 h-6 text-indigo-600" />
+              <Package className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
             )}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
                 #{order.id.slice(0, 8)}
               </span>
-              <span className="text-xs text-slate-400 font-medium">{formattedDate}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">{formattedDate}</span>
             </div>
-            <h3 className="text-sm font-black text-slate-900 mt-0.5 line-clamp-1">
+            <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 mt-0.5 line-clamp-1">
               {order.productTitle || `Craft Product #${order.productId.slice(0, 6)}`}
             </h3>
             {artisanName && (
-              <p className="text-xs text-slate-500 font-medium">By {artisanName}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">By {artisanName}</p>
             )}
           </div>
         </div>
@@ -116,14 +116,14 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
       </div>
 
       {/* Details Bar */}
-      <div className="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center justify-between text-xs">
+      <div className="bg-slate-50/80 dark:bg-slate-800/70 rounded-2xl p-3 border border-slate-100 dark:border-slate-700/80 flex items-center justify-between text-xs">
         <div>
           <span className="text-slate-400 font-medium block text-[11px]">Quantity</span>
-          <span className="font-bold text-slate-800">{order.quantity} item(s)</span>
+          <span className="font-bold text-slate-800 dark:text-slate-200">{order.quantity} item(s)</span>
         </div>
         <div className="text-right">
           <span className="text-slate-400 font-medium block text-[11px]">Total bill</span>
-          <span className="font-black text-slate-900 text-sm text-indigo-600">
+          <span className="font-black text-sm text-indigo-600 dark:text-indigo-400">
             ₹{order.totalPrice.toLocaleString("en-IN")}
           </span>
         </div>
@@ -131,7 +131,7 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
 
       {/* Shipping Address */}
       {order.shippingAddress && (
-        <div className="flex items-start gap-2 text-xs text-slate-500">
+        <div className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
           <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <span className="line-clamp-2">{order.shippingAddress}</span>
         </div>
@@ -142,7 +142,7 @@ export const CustomerOrderCard: React.FC<CustomerOrderCardProps> = ({
         <div className="pt-1 flex items-center justify-end">
           <button
             onClick={() => onOpenChat(order.artisanId, artisanName || "Artisan")}
-            className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100/80 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/60 px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             Chat now

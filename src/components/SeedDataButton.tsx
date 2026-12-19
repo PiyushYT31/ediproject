@@ -70,8 +70,8 @@ export default function SeedDataButton() {
             exit={{ opacity: 0, height: 0 }}
             className={`rounded-2xl overflow-hidden border ${
               status === "success"
-                ? "bg-green-50 border-green-200"
-                : "bg-red-50 border-red-200"
+                ? "bg-green-50 dark:bg-green-950/50 border-green-200 dark:border-green-800/60"
+                : "bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-800/60"
             }`}
           >
             <button
@@ -79,14 +79,14 @@ export default function SeedDataButton() {
               className="w-full flex items-center justify-between px-4 py-3"
             >
               <span className={`text-xs font-bold uppercase tracking-widest ${
-                status === "success" ? "text-green-700" : "text-red-700"
+                status === "success" ? "text-green-700 dark:text-green-300" : "text-red-700 dark:text-red-300"
               }`}>
                 {status === "success" ? "Data added" : "Error info"}
               </span>
               {showDetails ? (
-                <ChevronUp className={`w-4 h-4 ${status === "success" ? "text-green-600" : "text-red-500"}`} />
+                <ChevronUp className={`w-4 h-4 ${status === "success" ? "text-green-600 dark:text-green-400" : "text-red-500 dark:text-red-400"}`} />
               ) : (
-                <ChevronDown className={`w-4 h-4 ${status === "success" ? "text-green-600" : "text-red-500"}`} />
+                <ChevronDown className={`w-4 h-4 ${status === "success" ? "text-green-600 dark:text-green-400" : "text-red-500 dark:text-red-400"}`} />
               )}
             </button>
             <AnimatePresence>
@@ -96,7 +96,7 @@ export default function SeedDataButton() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   className={`px-4 pb-4 text-xs leading-relaxed whitespace-pre-wrap font-medium ${
-                    status === "success" ? "text-green-800" : "text-red-800"
+                    status === "success" ? "text-green-800 dark:text-green-200" : "text-red-800 dark:text-red-200"
                   }`}
                 >
                   {message}

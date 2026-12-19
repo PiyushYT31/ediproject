@@ -49,6 +49,8 @@ interface AppContextType {
   shopTotal: number;
   combinedTotal: number;
   totalCartCount: number;
+  isDarkMode: boolean;
+  toggleDarkMode: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -67,6 +69,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("worksphere_theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("dark", isDarkMode);
+    }
+    try {
+      localStorage.setItem("worksphere_theme", isDarkMode ? "dark" : "light");
+    } catch {
+      // ignore storage errors
+    }
+  }, [isDarkMode]);
+
+  const toggleDarkMode = () => {
+    setIsDarkMode((prev) => !prev);
+  };
 
   const [serviceCart, setServiceCart] = useState<ServiceCartItem[]>(() => {
     try {
@@ -320,6 +345,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         shopTotal,
         combinedTotal,
         totalCartCount,
+        isDarkMode,
+        toggleDarkMode,
       }}
     >
       {children}

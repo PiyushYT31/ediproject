@@ -40,32 +40,32 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
   const STATUS_CONFIG = {
     [JobStatus.PENDING]: {
       icon: Clock,
-      color: "text-amber-600",
-      bg: "bg-amber-50 border-amber-200/60",
+      color: "text-amber-600 dark:text-amber-300",
+      bg: "bg-amber-50 dark:bg-amber-950/50 border-amber-200/60 dark:border-amber-800/60",
       label: t('Pending') || "Waiting",
     },
     [JobStatus.ACCEPTED]: {
       icon: CheckCircle2,
-      color: "text-sky-600",
-      bg: "bg-sky-50 border-sky-200/60",
+      color: "text-sky-600 dark:text-sky-300",
+      bg: "bg-sky-50 dark:bg-sky-950/50 border-sky-200/60 dark:border-sky-800/60",
       label: t('Accepted') || "Accepted",
     },
     [JobStatus.IN_PROGRESS]: {
       icon: AlertCircle,
-      color: "text-indigo-600",
-      bg: "bg-indigo-50 border-indigo-200/60",
+      color: "text-indigo-600 dark:text-indigo-300",
+      bg: "bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200/60 dark:border-indigo-800/60",
       label: t('In Progress') || "Work started",
     },
     [JobStatus.COMPLETED]: {
       icon: CheckCircle2,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50 border-emerald-200/60",
+      color: "text-emerald-600 dark:text-emerald-300",
+      bg: "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200/60 dark:border-emerald-800/60",
       label: t('Completed') || "Job done",
     },
     [JobStatus.CANCELLED]: {
       icon: XCircle,
-      color: "text-rose-600",
-      bg: "bg-rose-50 border-rose-200/60",
+      color: "text-rose-600 dark:text-rose-300",
+      bg: "bg-rose-50 dark:bg-rose-950/50 border-rose-200/60 dark:border-rose-800/60",
       label: t('Cancelled') || "Cancelled",
     },
   };
@@ -119,16 +119,16 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs hover:shadow-md transition-all"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4 shadow-xs hover:shadow-md transition-all"
       >
         {/* Top Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <h3 className="font-extrabold text-base text-slate-900 tracking-tight">
+            <h3 className="font-extrabold text-base text-slate-900 dark:text-slate-100 tracking-tight">
               {workerName}
             </h3>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-md">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-md">
                 {t(job.category) || job.category}
               </span>
               <span className="text-[11px] text-slate-400 font-medium">
@@ -144,7 +144,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
 
         {/* Location / Scheduled Date info if present */}
         {(job.location?.address || (job as any).scheduledDate) && (
-          <div className="flex flex-wrap gap-3 text-xs text-slate-500 pt-1">
+          <div className="flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400 pt-1">
             {job.location?.address && (
               <div className="flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -163,8 +163,8 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
         )}
 
         {/* Description */}
-        <div className="bg-slate-50 border border-slate-100 p-3.5 rounded-xl">
-          <p className="text-xs text-slate-700 leading-relaxed italic">
+        <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/80 p-3.5 rounded-xl">
+          <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed italic">
             "<TranslatedText text={job.description} lang={language} />"
           </p>
         </div>
@@ -178,17 +178,17 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                 {t('materialsRequested') || "Items added"}
               </span>
             </div>
-            <div className="space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div className="space-y-1 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-700/80">
               {job.materials.map((m, idx) => (
                 <div key={idx} className="flex items-center justify-between text-xs py-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-slate-800">{m.name}</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{m.name}</span>
                     <span className="text-slate-400">x{m.quantity}</span>
                   </div>
-                  <span className="font-bold text-slate-700">₹{m.pricePerUnit * m.quantity}</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300">₹{m.pricePerUnit * m.quantity}</span>
                 </div>
               ))}
-              <div className="flex items-center justify-between pt-2 border-t border-slate-200/70 text-xs font-bold text-slate-600">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">
                 <span>Items total</span>
                 <span>₹{materialsTotal}</span>
               </div>
@@ -198,16 +198,16 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
 
         {/* Total & Action Buttons */}
         {errorMsg && (
-          <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          <p className="text-xs font-semibold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2">
             {errorMsg}
           </p>
         )}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               {t('totalQuote') || "Total bill"}
             </p>
-            <div className="flex items-center text-lg font-extrabold text-slate-900">
+            <div className="flex items-center text-lg font-extrabold text-slate-900 dark:text-slate-100">
               ₹{job.quotedPrice || 350}
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
                 <button 
                   onClick={() => setShowMaterialSelector(true)}
                   title="Add items"
-                  className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all cursor-pointer"
+                  className="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -269,7 +269,7 @@ export default function JobCard({ job, workerName, userRole }: JobCardProps) {
               <button 
                 disabled={loading}
                 onClick={() => updateStatus(JobStatus.CANCELLED)}
-                className="px-4 py-2.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl font-bold text-xs transition-all cursor-pointer"
+                className="px-4 py-2.5 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-xl font-bold text-xs transition-all cursor-pointer"
               >
                 {t('cancel') || "Cancel"}
               </button>

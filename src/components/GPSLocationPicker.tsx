@@ -112,10 +112,10 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
         <button
           onClick={handleDetectLocation}
           disabled={loading}
-          className="flex-1 w-full py-4 bg-[#141414]/5 hover:bg-[#141414]/10 text-[#141414] rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+          className="flex-1 w-full py-4 bg-[#141414]/5 dark:bg-slate-800 hover:bg-[#141414]/10 dark:hover:bg-slate-700 text-[#141414] dark:text-slate-100 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
         >
           {loading ? (
-            <div className="animate-spin w-5 h-5 border-2 border-[#141414] border-t-transparent rounded-full" />
+            <div className="animate-spin w-5 h-5 border-2 border-[#141414] dark:border-white border-t-transparent rounded-full" />
           ) : (
             <Navigation className="w-5 h-5" />
           )}
@@ -123,14 +123,14 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
         </button>
         <button
           onClick={onFallback}
-          className="w-full sm:w-auto px-6 py-4 border border-[#141414]/10 rounded-xl font-bold text-[#141414]/60 hover:text-[#141414] hover:border-[#141414]/30 transition-all text-sm"
+          className="w-full sm:w-auto px-6 py-4 border border-[#141414]/10 dark:border-slate-700 rounded-xl font-bold text-[#141414]/60 dark:text-slate-300 hover:text-[#141414] dark:hover:text-white hover:border-[#141414]/30 dark:hover:border-slate-500 transition-all text-sm"
         >
           Pick city
         </button>
       </div>
 
       {error && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold">
+        <div className="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 p-3 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
@@ -138,7 +138,7 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
           <button
             type="button"
             onClick={handleDetectLocation}
-            className="px-2.5 py-1 rounded-lg bg-white border border-rose-200 hover:bg-rose-100 text-rose-700 font-bold shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-700 hover:bg-rose-100 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300 font-bold shrink-0 cursor-pointer"
           >
             Try Again
           </button>
@@ -147,7 +147,7 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
 
       {position && (
         <div className="space-y-3">
-          <div className="h-[200px] w-full rounded-2xl overflow-hidden border border-[#141414]/10 relative z-0">
+          <div className="h-[200px] w-full rounded-2xl overflow-hidden border border-[#141414]/10 dark:border-slate-700 relative z-0">
             <MapContainer
               center={position}
               zoom={13}
@@ -163,11 +163,11 @@ export default function GPSLocationPicker({ onLocationFound, onFallback }: GPSLo
           </div>
 
           {addressInfo && (
-            <div className="bg-green-50 border border-green-100 p-3 rounded-xl flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+            <div className="bg-green-50 dark:bg-emerald-950/60 border border-green-100 dark:border-emerald-800 p-3 rounded-xl flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-bold text-green-900">{addressInfo.city}, {addressInfo.state}</p>
-                <p className="text-xs text-green-700 mt-1 line-clamp-2">{addressInfo.address}</p>
+                <p className="text-sm font-bold text-green-900 dark:text-emerald-200">{addressInfo.city}, {addressInfo.state}</p>
+                <p className="text-xs text-green-700 dark:text-emerald-300 mt-1 line-clamp-2">{addressInfo.address}</p>
               </div>
             </div>
           )}
